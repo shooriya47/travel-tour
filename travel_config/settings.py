@@ -8,7 +8,7 @@ or OS environment variables — never hardcoded in source control.
 
 import os
 import ipaddress
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote, parse_qs
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -168,10 +168,11 @@ WSGI_APPLICATION = "travel_config.wsgi.application"
 # ==========================================
 # DATABASE & PERFORMANCE
 # ==========================================
-
 _DATABASE_ENGINE = os.environ.get("DJANGO_DATABASE_ENGINE", "sqlite").strip().lower()
+
 if _DATABASE_ENGINE == "sqlite":
     _DATABASE_NAME = os.environ.get("DJANGO_DATABASE_NAME", "").strip()
+
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
@@ -180,23 +181,53 @@ if _DATABASE_ENGINE == "sqlite":
             "OPTIONS": {"timeout": 20},
         }
     }
+
 elif _DATABASE_ENGINE == "postgresql":
-    _POSTGRES_NAME = os.environ.get("DJANGO_DATABASE_NAME", "").strip()
-    if IS_PRODUCTION and not _POSTGRES_NAME:
-        raise RuntimeError("Production PostgreSQL requires DJANGO_DATABASE_NAME.")
+
+    # Direct URL can be supplied separately for migrations.
+    # Otherwise, use Prisma's pooled connection for website traffic.
+    _POSTGRES_URL = (
+        os.environ.get("DJANGO_DATABASE_URL", "").strip()
+        or os.environ.get("TRAVEL_TOUR_POSTGRES_DATABASE_URL_POOLED", "").strip()
+        or os.environ.get("TRAVEL_TOUR_POSTGRES_PRISMA_DATABASE_URL", "").strip()
+        or os.environ.get("TRAVEL_TOUR_POSTGRES_DATABASE_URL", "").strip()
+    )
+
+    if not _POSTGRES_URL:
+        raise RuntimeError("Prisma PostgreSQL connection URL is missing.")
+
+    _DB_URL = urlsplit(_POSTGRES_URL)
+
+    if _DB_URL.scheme not in {"postgres", "postgresql"}:
+        raise RuntimeError("Invalid PostgreSQL connection URL.")
+
+    if not _DB_URL.hostname or not _DB_URL.path.strip("/"):
+        raise RuntimeError("PostgreSQL connection URL is incomplete.")
+
+    _DB_QUERY = parse_qs(_DB_URL.query)
+
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
-            "NAME": _POSTGRES_NAME,
-            "USER": os.environ.get("DJANGO_DATABASE_USER", "").strip(),
-            "PASSWORD": os.environ.get("DJANGO_DATABASE_PASSWORD", ""),
-            "HOST": os.environ.get("DJANGO_DATABASE_HOST", "").strip(),
-            "PORT": os.environ.get("DJANGO_DATABASE_PORT", "").strip(),
-            "CONN_MAX_AGE": 60,
+            "NAME": unquote(_DB_URL.path.lstrip("/")),
+            "USER": unquote(_DB_URL.username or ""),
+            "PASSWORD": unquote(_DB_URL.password or ""),
+            "HOST": _DB_URL.hostname,
+            "PORT": str(_DB_URL.port or 5432),
+            "CONN_MAX_AGE": 0,
+            "CONN_HEALTH_CHECKS": True,
+            "DISABLE_SERVER_SIDE_CURSORS": True,
+            "OPTIONS": {
+                "sslmode": _DB_QUERY.get("sslmode", ["require"])[0],
+                "connect_timeout": 10,
+            },
         }
     }
+
 else:
-    raise RuntimeError("DJANGO_DATABASE_ENGINE must be 'sqlite' or 'postgresql'.")
+    raise RuntimeError(
+        "DJANGO_DATABASE_ENGINE must be 'sqlite' or 'postgresql'."
+    )
 
 # Cache backend — LocMemCache locally; environment-driven shared cache in production
 _CACHE_BACKEND = os.environ.get("DJANGO_CACHE_BACKEND", "").strip()
