@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Hunza Valley, original destination illustration</title><desc id="desc">A stylized Hunza Valley view with snow-lined peaks, Attabad Lake, and a hillside fort.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#dff3fc"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#0e7fc0"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="790" cy="118" r="55" fill="#f4f8fc" opacity=".85"/>
+  <path d="m0 405 130-185 88 84 160-232 144 206 114-143 141 185 76-77 107 147v230H0Z" fill="#17214b"/><path d="m263 287 115-215 91 159-52-33-43 25-41-32z" fill="#f4f8fc"/><path d="m507 278 99-143 90 138-54-26-41 23-42-26z" fill="#dff3fc"/>
+  <path d="M0 432q150-60 320-13t310-9q175-63 330 22v188H0Z" fill="#0e7fc0"/><path d="M0 493q260-32 440 0t520-4v131H0Z" fill="url(#lake)"/>
+  <path d="M61 405v-90h87v90zm-15-90 59-48 58 48z" fill="#f4f8fc" stroke="#17214b" stroke-width="5"/><path d="M82 405v-44h25v44m26 0v-44h24v44" fill="#2ea0d9"/>
+  <g fill="#080f26"><path d="m690 436 30-98 32 98zm58 0 23-72 25 72zm120 5 30-101 32 101z"/></g><path d="M105 540h240m310 34h210" stroke="#dff3fc" stroke-width="5" opacity=".78"/>
+</svg>

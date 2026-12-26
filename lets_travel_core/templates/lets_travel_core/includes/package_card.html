@@ -1,0 +1,116 @@
+{% load static travel_extras %}
+<article
+    class="pkg-card"
+    data-package-card
+    data-dest="{{ package.destination|lower }}"
+    data-category="{{ package.category|lower }}"
+    data-price="{% if package.display_price_active %}{{ package.price_from|floatformat:0 }}{% endif %}"
+>
+    {% with g1=package.primary_gallery_image g2=package.secondary_gallery_image d1=package.destination_page.primary_gallery_image url1=package.image_url|safe_url url2=package.secondary_image_url|safe_url fallback=package.destination_page.image_url|safe_url has_local_photo=package.destination_page.slug|has_local_destination_photo %}
+    <div class="pkg-media {% if g1 and g2 or url1 and url2 %}pkg-media--dual{% endif %}">
+        {% if g1 and g2 %}
+            <img src="{{ g1.image.url }}" alt="{{ g1.alt_text }}" loading="lazy" decoding="async" width="1200" height="800">
+            <img src="{{ g2.image.url }}" alt="{{ g2.alt_text }}" loading="lazy" decoding="async" width="1200" height="800">
+        {% elif g1 %}
+            <img src="{{ g1.image.url }}" alt="{{ g1.alt_text }}" loading="lazy" decoding="async" width="800" height="500">
+        {% elif d1 %}
+            <img src="{{ d1.image.url }}" alt="{{ d1.alt_text }}" loading="lazy" decoding="async" width="1200" height="800">
+        {% elif package.destination_page and has_local_photo %}
+            {% with photo_1200="lets_travel_core/images/travel/destinations/"|add:package.destination_page.slug|add:"-1200.webp" photo_1920="lets_travel_core/images/travel/destinations/"|add:package.destination_page.slug|add:"-1920.webp" %}
+                <img src="{% static photo_1200 %}" srcset="{% static photo_1200 %} 1200w, {% static photo_1920 %} 1920w" sizes="(min-width: 1200px) 30vw, (min-width: 700px) 50vw, 100vw" alt="{{ package.destination_page.name }}, {{ package.destination_page.country }} destination photograph" loading="lazy" decoding="async" width="1200" height="800">
+            {% endwith %}
+        {% elif url1 and url2 %}
+            <img src="{{ url1 }}" alt="{{ package.title }}" loading="lazy" decoding="async" width="1200" height="800">
+            <img src="{{ url2 }}" alt="{{ package.destination }}" loading="lazy" decoding="async" width="1200" height="800">
+        {% elif url1 %}
+            <img src="{{ url1 }}" alt="{{ package.title }}" loading="lazy" decoding="async" width="800" height="500">
+        {% elif fallback %}
+            <img src="{{ fallback }}" alt="{{ package.destination_page.name }}" loading="lazy" decoding="async" width="800" height="500">
+        {% else %}
+            <div class="pkg-placeholder">
+                <span>Discover</span>
+                <strong>{{ package.destination }}</strong>
+            </div>
+        {% endif %}
+
+        {% if package.has_expired_price %}
+            <span class="pkg-badge pkg-badge--recheck">Price recheck required</span>
+        {% elif package.validity_end %}
+            <span class="pkg-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                {{ package.validity_label }} {{ package.validity_end|date:"d M Y" }}
+            </span>
+        {% elif package.is_featured %}
+            <span class="pkg-badge">Featured Journey</span>
+        {% endif %}
+
+        <a href="{% url 'package_detail' package.slug %}" class="pkg-arrow-btn" aria-label="Open {{ package.title }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+    </div>
+    {% endwith %}
+
+    <div class="pkg-body">
+        <div class="pkg-meta">
+            <span>
+                {% if package.destination_page and package.destination_page.is_active %}
+                    <a href="{% url 'destination_detail' package.destination_page.slug %}">{{ package.destination_page.name }}</a>
+                {% else %}
+                    {{ package.destination }}
+                {% endif %}
+                {% for pkg_country in package.canonical_countries %}
+                    &middot; <a href="{% url 'country_detail' pkg_country.slug %}">{{ pkg_country.name }}</a>
+                {% endfor %}
+                {% if package.star_rating %}
+                    &nbsp;|&nbsp; <span class="pkg-stars">{{ package.star_rating|star_string }}</span>
+                {% endif %}
+            </span>
+            {% if package.nights or package.duration_days %}
+                <span class="pkg-duration">
+                    {% if package.nights %}{{ package.nights }} Nights{% endif %}
+                    {% if package.nights and package.duration_days %} &middot; {% endif %}
+                    {% if package.duration_days %}{{ package.duration_days }} Days{% endif %}
+                </span>
+            {% endif %}
+        </div>
+
+        <h3>{{ package.title }}</h3>
+        <p class="pkg-desc">{{ package.short_description }}</p>
+
+        {% with city_list=package.cities|split_csv %}
+            {% if city_list %}
+                <div class="pkg-cities">
+                    {% for city in city_list %}
+                        <span>{{ city }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="pkg-price-box">
+            <div class="pkg-price-label">Package Price</div>
+            {% if package.display_price_active %}
+                <div class="pkg-price">{{ package.currency }} {{ package.price_from|format_price }}</div>
+                <div class="pkg-price-note">
+                    {% if package.price_basis %}{{ package.get_price_basis_display }} &middot; {% endif %}Starting rate, confirmed by consultant
+                </div>
+            {% elif package.has_expired_price %}
+                <div class="pkg-price">Price on Request</div>
+                <div class="pkg-price-note">Previous quote ended {{ package.validity_end|date:"d M Y" }} &middot; ask for a fresh rate</div>
+            {% else %}
+                <div class="pkg-price">Price on Request</div>
+                <div class="pkg-price-note">Contact us for the latest quotation</div>
+            {% endif %}
+        </div>
+
+        {% with safe_flyer=package.flyer_url|safe_url %}
+        <div class="pkg-actions {% if safe_flyer %}pkg-actions--three{% endif %}">
+            <a href="{{ brand.whatsapp_url }}?text=I%20am%20interested%20in%20{{ package.title|urlencode }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">Enquire</a>
+            <a href="{% url 'package_detail' package.slug %}" class="btn btn--outline-cyan">Details</a>
+            {% if safe_flyer %}
+                <a href="{{ safe_flyer }}" class="btn btn--outline-light" target="_blank" rel="noopener noreferrer">Flyer</a>
+            {% endif %}
+        </div>
+        {% endwith %}
+    </div>
+</article>

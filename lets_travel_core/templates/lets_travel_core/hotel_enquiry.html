@@ -1,0 +1,83 @@
+{% extends "lets_travel_core/base.html" %}
+
+{% block title %}Hotel Enquiry | Let's Travel & Tours{% endblock %}
+{% block meta_description %}Request worldwide hotel accommodation quotes with Let's Travel & Tours, Karachi.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--compact service-hero service-hero--hotel">
+    <div class="container">
+        <div class="page-hero__content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <span aria-hidden="true">&rsaquo;</span>
+                <span class="breadcrumb__current">Hotels</span>
+            </nav>
+            <span class="eyebrow eyebrow--light eyebrow--rule">Worldwide Accommodation</span>
+            <h1>Find Your <span class="accent">Perfect Stay.</span></h1>
+            <p>Tell us your destination, travel dates, and room preference. Our team will source suitable hotel options and rates.</p>
+        </div>
+    </div>
+</section>
+
+<div class="form-shell">
+    <div class="form-card">
+        <div class="form-card__head">
+            <span class="eyebrow">Hotel Services</span>
+            <h2>Submit Hotel Enquiry</h2>
+            <p>Fields marked with * are required.</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="form-alert" role="alert" aria-live="polite">
+                <strong>Please correct the highlighted fields below.</strong>
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'hotel_enquiry' %}" novalidate>
+            {% csrf_token %}
+            {{ form.website }}
+
+            <h3 class="form-section-title">Guest Information</h3>
+            <div class="form-grid">
+                {% for field in form %}
+                    {% if field.name == "full_name" or field.name == "email" or field.name == "phone" %}
+                        <div class="field">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                            {{ field }}
+                            {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <h3 class="form-section-title">Hotel Requirements</h3>
+            <div class="form-grid">
+                {% for field in form %}
+                    {% if field.name == "destination" or field.name == "hotel_name" or field.name == "check_in_date" or field.name == "check_out_date" or field.name == "number_of_rooms" or field.name == "number_of_adults" or field.name == "number_of_children" or field.name == "room_preference" %}
+                        <div class="field">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                            {{ field }}
+                            {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <h3 class="form-section-title">Additional Requests</h3>
+            <div class="field">
+                <label for="{{ form.message.id_for_label }}">Special Requests</label>
+                {{ form.message }}
+                {% for error in form.message.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            {% include "lets_travel_core/includes/consent_fields.html" with form=form %}
+
+            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit Hotel Enquiry &rarr;</button>
+            <p class="form-disclaimer">Your enquiry is a request only. Hotel availability and pricing will be confirmed by our team.</p>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

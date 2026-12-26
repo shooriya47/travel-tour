@@ -1,0 +1,14 @@
+{{ brand.name }}
+
+Thank you for getting in touch. We have received your {{ enquiry_type|lower }} enquiry.
+Your reference number is #{{ enquiry_reference }}.
+
+Our team will review your request and follow up with the next steps.
+
+This message acknowledges receipt of your enquiry only. It is not a booking,
+reservation, quote, or confirmation of availability or services.
+
+{{ brand.phone_display }}
+{{ brand.landline_display }}
+{{ brand.email }}
+{{ brand.address }}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Swat Valley, original destination illustration</title><desc id="desc">A river and forested mountains frame the alpine scenery of Pakistan's Swat Valley.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="river" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><path d="m0 395 138-190 112 127 163-244 179 248 116-154 252 215v223H0Z" fill="#17214b"/><path d="m320 273 91-185 91 152-52-23-39 26-41-28z" fill="#f4f8fc"/>
+  <path d="M0 431q205-65 420 0t540-12v201H0Z" fill="#0e7fc0"/><g fill="#080f26"><path d="m42 450 34-113 36 113zm74 0 28-88 30 88zm654 0 34-114 36 114zm83 0 27-88 30 88z"/></g>
+  <path d="M0 507q170-40 334 14 135 46 288 0t338-10" fill="none" stroke="#7dd5f7" stroke-width="16"/><path d="M0 560q198-28 371 8t589-13" fill="none" stroke="#dff3fc" stroke-width="5"/>
+</svg>

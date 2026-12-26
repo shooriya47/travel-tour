@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Madinah, original destination illustration</title><desc id="desc">Al-Masjid an-Nabawi's green dome and slender minarets stand against a tranquil sky.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="760" cy="122" r="55" fill="#f4f8fc" opacity=".85"/><path d="M0 450q240-26 480 0t480-8v178H0Z" fill="#17214b"/>
+  <g fill="#f4f8fc" stroke="#17214b" stroke-width="5"><path d="M205 451V310h550v141z"/><path d="M390 311q90-104 180 0-90 55-180 0z" fill="#2ea0d9"/><path d="M220 310V166h25v285zm-8-144 20-72 20 72zm490 144V166h25v285zm-8-144 20-72 20 72z"/></g>
+  <g stroke="#7dd5f7" stroke-width="7"><path d="M275 367h410M275 401h410"/><path d="M300 337v94m65-94v94m230-94v94m65-94v94"/></g>
+  <path d="M0 478h960" stroke="#2ea0d9" stroke-width="8"/><path d="M150 525h660m-560 42h360" stroke="#7dd5f7" stroke-width="5" stroke-linecap="round"/>
+</svg>

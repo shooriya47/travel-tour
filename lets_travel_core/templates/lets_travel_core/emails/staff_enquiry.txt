@@ -1,0 +1,10 @@
+{{ brand.name }} — staff enquiry notification
+
+{{ subject }}
+
+{{ message }}
+
+{{ brand.phone_display }}
+{{ brand.landline_display }}
+{{ brand.email }}
+{{ brand.address }}

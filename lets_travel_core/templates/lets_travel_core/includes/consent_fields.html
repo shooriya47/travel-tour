@@ -1,0 +1,25 @@
+<div class="consent-box">
+    <div class="consent-item">
+        <label class="consent-check" for="{{ form.privacy_acknowledged.id_for_label }}">
+            {{ form.privacy_acknowledged }}
+            <span>
+                I acknowledge the <a href="{% url 'privacy_policy' %}" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and understand my details will be used to review and respond to this enquiry. *
+            </span>
+        </label>
+        {% for error in form.privacy_acknowledged.errors %}
+            <span class="field-error" role="alert">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="consent-item consent-item--optional">
+        <label class="consent-check" for="{{ form.marketing_consent.id_for_label }}">
+            {{ form.marketing_consent }}
+            <span>
+                Optional: send me future travel offers and new package updates (you can opt out anytime).
+            </span>
+        </label>
+        {% for error in form.marketing_consent.errors %}
+            <span class="field-error" role="alert">{{ error }}</span>
+        {% endfor %}
+    </div>
+</div>

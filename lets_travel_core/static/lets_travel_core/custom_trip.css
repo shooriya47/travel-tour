@@ -1,0 +1,322 @@
+/* 6-Step Custom Trip Builder — Official Cyan/Navy Brand System */
+.wizard-hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(var(--nav-height) + 46px) 0 78px;
+    background:
+        linear-gradient(90deg, rgba(8, 15, 38, 0.9), rgba(8, 15, 38, 0.52) 72%),
+        url("images/travel/destinations/hunza-1920.webp") center 48%/cover no-repeat;
+    color: var(--white);
+}
+.wizard-hero h1 {
+    color: var(--white);
+    font-size: clamp(36px, 5vw, 58px);
+    margin: 12px 0 12px;
+}
+.wizard-hero p {
+    max-width: 660px;
+    color: rgba(230, 241, 252, 0.88);
+    font-size: 16px;
+}
+
+.wizard-shell {
+    max-width: 980px;
+    margin: -42px auto 84px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 4;
+}
+
+.wizard-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: 0 24px 68px rgba(8, 15, 38, 0.14);
+}
+
+/* Progress rail (only interactive when JS active) */
+.wizard-progress {
+    display: none;
+    margin-bottom: 30px;
+}
+.wizard-card.js-enhanced .wizard-progress {
+    display: block;
+}
+.wizard-progress__bar {
+    height: 6px;
+    background: var(--ice-100);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+.wizard-progress__fill {
+    height: 100%;
+    width: 16.66%;
+    background: linear-gradient(90deg, var(--cyan-600), var(--cyan-400));
+    border-radius: 999px;
+    transition: width 0.28s ease;
+}
+.wizard-steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+}
+.wizard-step-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--ice-50);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    transition: all var(--ease);
+}
+.wizard-step-btn__num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--navy-900);
+    font-size: 12px;
+}
+.wizard-step-btn.is-active {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: var(--white);
+}
+.wizard-step-btn.is-active .wizard-step-btn__num {
+    background: var(--cyan-400);
+    border-color: var(--cyan-400);
+    color: var(--navy-950);
+}
+.wizard-step-btn.is-done {
+    border-color: var(--cyan-500);
+    background: var(--cyan-50);
+    color: var(--navy-900);
+}
+.wizard-step-btn.is-done .wizard-step-btn__num {
+    background: var(--cyan-600);
+    border-color: var(--cyan-600);
+    color: var(--white);
+}
+
+/* Fieldset panels: all visible without JS; toggled cleanly with JS */
+.wizard-panel {
+    border: 0;
+    padding: 0;
+    margin: 0 0 32px;
+}
+.wizard-panel legend {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    color: var(--navy-900);
+    margin-bottom: 6px;
+    width: 100%;
+    padding: 0;
+}
+.wizard-panel__lead {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+.wizard-card.js-enhanced .wizard-panel {
+    display: none;
+    margin-bottom: 12px;
+}
+.wizard-card.js-enhanced .wizard-panel.is-current {
+    display: block;
+    animation: wizard-fade 0.24s ease;
+}
+@keyframes wizard-fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Destination checkbox grid */
+.dest-group-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan-600);
+    margin: 18px 0 10px;
+}
+.dest-pick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+}
+.dest-pick {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--ice-50);
+    cursor: pointer;
+    transition: all var(--ease);
+}
+.dest-pick:hover {
+    border-color: var(--cyan-500);
+    background: var(--cyan-50);
+}
+.dest-pick input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--cyan-600);
+    flex-shrink: 0;
+}
+.dest-pick:has(input:checked) {
+    border-color: var(--navy-900);
+    background: var(--navy-900);
+    color: var(--white);
+}
+.dest-pick:has(input:checked) small {
+    color: var(--cyan-300);
+}
+.dest-pick__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+.dest-pick__text strong { font-size: 13px; }
+.dest-pick__text small { font-size: 11px; color: var(--muted); }
+
+/* Travel style cards */
+.style-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+.style-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    min-height: 92px;
+    padding: 14px 12px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--ice-50);
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy-900);
+    transition: all var(--ease);
+}
+.style-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.style-option:hover {
+    border-color: var(--cyan-500);
+    background: var(--cyan-50);
+}
+.style-option:has(input:checked) {
+    border-color: var(--cyan-500);
+    background: var(--navy-900);
+    color: var(--white);
+    box-shadow: 0 10px 24px rgba(8, 15, 38, 0.16);
+}
+.style-option:has(input:focus-visible) {
+    outline: 3px solid rgba(46, 160, 217, 0.4);
+    outline-offset: 2px;
+}
+
+/* Currency quick pills */
+.currency-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+.currency-chip {
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--navy-900);
+    font-size: 12px;
+    font-weight: 800;
+    transition: all var(--ease);
+}
+.currency-chip:hover,
+.currency-chip.is-active {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: var(--white);
+}
+
+/* Inline validation alert for current step */
+.wizard-step-error {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: var(--error);
+    font-size: 13px;
+    font-weight: 700;
+}
+.wizard-step-error.is-visible { display: block; }
+
+/* Navigation footer inside wizard */
+.wizard-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+.wizard-card:not(.js-enhanced) .wizard-js-only {
+    display: none;
+}
+
+.wizard-summary {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--cyan-50);
+    border: 1px solid var(--cyan-100);
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+.wizard-summary strong { color: var(--navy-900); }
+
+@media (max-width: 820px) {
+    .wizard-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .wizard-shell { padding: 0 14px; margin-top: -28px; }
+    .wizard-step-btn__label { display: none; }
+    .dest-pick-grid { grid-template-columns: 1fr; }
+    .wizard-nav { flex-direction: column-reverse; align-items: stretch; }
+    .wizard-nav .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wizard-panel.is-current { animation: none; }
+    .wizard-progress__fill { transition: none; }
+}

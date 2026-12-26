@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Travel journey, original brand illustration</title><desc id="desc">A quiet, illustrative horizon combines a mountain ridge, distant city, and a plane in flight.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="1600" height="900" fill="url(#sky)"/><circle cx="1280" cy="190" r="112" fill="#f4f8fc" opacity=".72"/>
+  <path d="M0 560 240 320l150 150 210-290 260 350 185-210 210 245 170-146 175 170v311H0Z" fill="#17214b"/>
+  <path d="m470 282 128-102 91 152-78-44-50 36-45-29z" fill="#f4f8fc"/><path d="M0 596q260-99 520 0t540-10q270-71 540 8v306H0Z" fill="#0e7fc0"/>
+  <path d="M0 694q250-43 490 0t530-2q290-38 580 4v204H0Z" fill="url(#water)"/><path d="M85 742h370m560 18h420m-1030 84h260" stroke="#dff3fc" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+  <g fill="#f4f8fc" stroke="#17214b" stroke-width="9"><path d="m874 173 163 31 97-41 24 12-61 64 149 28-11 22-187-6-103 66-25-5 44-70-101-73z"/></g>
+  <g fill="#080f26"><path d="M1220 598V428h80v170zm94 0V492h71v106zm86 0V381h93v217z"/></g><path d="M1180 437q178-117 379 0" fill="none" stroke="#17214b" stroke-width="9"/>
+</svg>

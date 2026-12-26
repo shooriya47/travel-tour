@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Langkawi, original destination illustration</title><desc id="desc">A calm tropical shore, island silhouettes, and palms evoke Langkawi's coastal scenery.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="765" cy="124" r="60" fill="#f4f8fc" opacity=".9"/><path d="M0 348q190-145 380 0t370-5q110-86 210 0v86H0Z" fill="#17214b"/>
+  <path d="M0 390q230-34 480 0t480-5v230H0Z" fill="url(#sea)"/><path d="M0 483q190-20 400 0t560-2v139H0Z" fill="#dff3fc"/>
+  <path d="M0 470q160-35 310 5-80 61-310 55z" fill="#f4f8fc"/><path d="M125 468q-6-110-29-173m28 172q32-116 85-160m-86 159q-63-82-111-99" fill="none" stroke="#17214b" stroke-width="13" stroke-linecap="round"/>
+  <path d="M76 297q-55-38-89-10 41 5 82 22m66-15q44-53 93-42-33 29-80 52m-75-16q-22-69-64-73 19 37 44 85" fill="#0e7fc0"/>
+  <path d="M492 520h290m-370 45h390" stroke="#7dd5f7" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Bangkok, original destination illustration</title><desc id="desc">Wat Arun's porcelain-inspired central tower overlooks the Chao Phraya River.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="river" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="785" cy="120" r="55" fill="#f4f8fc"/><path d="M0 390q240-35 480 0t480-4v230H0Z" fill="#dff3fc"/>
+  <g fill="#f4f8fc" stroke="#17214b" stroke-width="5">
+    <path d="M366 418 480 126l114 292z"/><path d="m416 418 64-375 64 375z" fill="#2ea0d9"/><path d="m445 262 35-218 35 218z" fill="#f4f8fc"/>
+    <path d="M243 418 322 228l78 190zm374 0 78-190 79 190z"/>
+    <path d="M190 418V350l48-38 48 38v68zm484 0v-68l48-38 48 38v68z"/>
+  </g><g stroke="#7dd5f7" stroke-width="9"><path d="m393 351 174 0M422 280h116M449 208h62"/></g>
+  <path d="M0 450q240-27 480 3t480-3v170H0Z" fill="url(#river)"/><path d="M73 505q90-28 180 0-90 24-180 0zm560 42q110-32 220 0-110 26-220 0z" fill="#f4f8fc" opacity=".75"/>
+  <path d="M153 448q65-28 140 0l-22 21H175z" fill="#080f26"/><path d="M208 445v-80l36 80" fill="#f4f8fc" stroke="#17214b" stroke-width="4"/><path d="M180 472h123" stroke="#7dd5f7" stroke-width="5"/>
+</svg>

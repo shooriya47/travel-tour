@@ -1,0 +1,15 @@
+<article class="destination-card">
+  <a class="destination-card__photo" href="{% url 'destination_detail' destination.slug %}" aria-label="Explore {{ destination.name }}, {{ destination.country }}">
+    {% with lead_image=destination.primary_gallery_image %}
+      {% include "lets_travel_core/includes/destination_photo.html" with destination=destination lead_image=lead_image photo_sizes="(min-width: 1200px) 30vw, (min-width: 700px) 45vw, 100vw" %}
+      {% if lead_image %}<span class="destination-card__credit">Image: {{ lead_image.source_creator|default:"Source credited" }} · {{ lead_image.licence_name }}</span>{% endif %}
+    {% endwith %}
+  </a>
+  <div class="destination-card__body">
+    <div class="destination-card__eyebrow"><span>{{ destination.region_label|default:destination.get_region_display }}</span>{% if destination.category %}<span>{{ destination.get_category_display }}</span>{% endif %}</div>
+    <h3><a href="{% url 'destination_detail' destination.slug %}">{{ destination.name }}</a></h3>
+    <p class="destination-card__place">{% if destination.city %}{{ destination.city }}, {% endif %}{{ destination.country }}</p>
+    <p class="destination-card__summary">{{ destination.short_description|default:"Explore this destination and ask about a custom trip." }}</p>
+    <a class="destination-card__link" href="{% url 'destination_detail' destination.slug %}">Explore destination <span aria-hidden="true">↗</span></a>
+  </div>
+</article>

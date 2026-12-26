@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Abu Dhabi, original destination illustration</title>
+  <desc id="desc">A stylized view of the Sheikh Zayed Grand Mosque beside calm blue water.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="760" cy="145" r="66" fill="#f4f8fc" opacity=".7"/><path d="M0 390Q220 355 440 390T960 380V620H0Z" fill="#dff3fc"/>
+  <path d="M0 475H960V620H0Z" fill="url(#water)"/><path d="M0 476Q200 457 390 478T960 470" fill="none" stroke="#7dd5f7" stroke-width="5" opacity=".8"/>
+  <g fill="#f4f8fc" stroke="#17214b" stroke-width="5">
+    <path d="M225 444V300h30v144zm-9-145 24-82 24 82zM704 444V300h30v144zm-9-145 24-82 24 82z"/>
+    <path d="M285 444V348q0-91 195-112 195 21 195 112v96z"/>
+    <path d="M388 253q92-132 184 0-92 35-184 0z" fill="#fff"/><path d="M362 335q118-95 236 0" fill="none"/>
+    <path d="M450 442v-77q30-34 60 0v77z" fill="#2ea0d9"/>
+    <path d="M321 442v-48q22-25 44 0v48m274 0v-48q22-25 44 0v48" fill="#2ea0d9"/>
+  </g><path d="M425 509h110m-155 30h200m-280 31h360" stroke="#7dd5f7" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</svg>

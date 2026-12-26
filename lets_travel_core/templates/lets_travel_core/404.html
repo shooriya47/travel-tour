@@ -1,0 +1,19 @@
+{% extends "lets_travel_core/base.html" %}
+
+{% block title %}Page Not Found | Let's Travel & Tours{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block header_class %}is-solid{% endblock %}
+
+{% block content %}
+<section class="status-page">
+    <div class="status-card">
+        <span class="eyebrow eyebrow--center">Error 404</span>
+        <h1>Page Not <span class="accent-dark">Found.</span></h1>
+        <p>The page you are looking for may have moved or is no longer active. Explore our destinations or return home.</p>
+        <div class="final-cta__actions">
+            <a href="{% url 'home' %}" class="btn btn--navy">Return Home</a>
+            <a href="{% url 'destinations' %}" class="btn btn--cyan">Explore Destinations</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "lets_travel_core/base.html" %}
+{% load static %}
+{% block title %}Browse Countries | Let's Travel & Tours{% endblock %}
+{% block meta_description %}Browse destination inspiration by country. Explore active destination pages and enquire about a custom trip with Let's Travel & Tours.{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">{% endblock %}
+{% block content %}
+<section class="catalogue-hero catalogue-hero--compact"><div class="container catalogue-hero__inner"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><a href="{% url 'destinations' %}">Destinations</a><span aria-hidden="true">/</span><span aria-current="page">Countries</span></nav><span class="eyebrow eyebrow--light eyebrow--rule">Browse by country</span><h1>Places, grouped by country</h1><p>Explore countries represented by active destination pages. Listings are destination inspiration and do not confirm a tour package.</p></div></section>
+<section class="section"><div class="container"><div class="country-card-grid">{% for country in countries %}<a class="country-card" href="{% url 'country_detail' country.slug %}">
+  <span class="country-card__flag">{% if country.flag_asset %}<img src="{{ country.flag_asset.image.url }}" alt="{{ country.name }} flag" width="80" height="54" loading="lazy">{% else %}<span class="country-card__flag-fallback" aria-hidden="true">{{ country.iso_code|default:"✦" }}</span>{% endif %}</span>
+  <span class="country-card__content"><span class="eyebrow">{{ country.region_label|default:"Destination collection" }}</span><strong>{{ country.name }}</strong><span>{{ country.active_destinations|length }} destination{{ country.active_destinations|length|pluralize }}</span></span><span class="country-card__arrow" aria-hidden="true">↗</span>
+</a>{% empty %}<div class="empty-state"><h2>Country pages are being prepared</h2><p>Check the destination catalogue for current listings.</p><a class="btn btn--cyan" href="{% url 'destinations' %}">View destinations</a></div>{% endfor %}</div></div></section>
+{% endblock %}

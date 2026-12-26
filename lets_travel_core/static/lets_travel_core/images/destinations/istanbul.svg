@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Istanbul, original destination illustration</title><desc id="desc">A skyline of domes and minarets spans the Bosphorus beneath a graceful bridge.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="190" cy="125" r="53" fill="#f4f8fc" opacity=".8"/><path d="M0 388q230-42 475 0t485-4v236H0Z" fill="#dff3fc"/>
+  <g fill="#17214b" stroke="#080f26" stroke-width="4"><path d="M240 417V301l102-79 102 79v116z"/><path d="M280 301q62-98 124 0-62 33-124 0z"/><path d="M319 240V112l17-39 17 39v145z"/><path d="M431 417V336l69-54 70 54v81z"/><path d="M454 337q46-74 93 0-47 24-93 0z"/><path d="M475 287V195l14-31 14 31v96z"/></g>
+  <path d="M0 417q220 15 480 0t480 0" fill="none" stroke="#17214b" stroke-width="12"/><path d="M45 417q180-140 435 0t435 0" fill="none" stroke="#17214b" stroke-width="7"/>
+  <path d="M0 449h960v171H0Z" fill="url(#water)"/><path d="M100 499h220m170 41h280m-570 37h205" stroke="#7dd5f7" stroke-width="5" stroke-linecap="round"/>
+</svg>

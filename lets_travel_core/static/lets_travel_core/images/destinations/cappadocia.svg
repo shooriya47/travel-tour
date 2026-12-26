@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Cappadocia, original destination illustration</title><desc id="desc">Fairy chimneys and hot-air balloons rise over Cappadocia's sculpted valleys.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#dff3fc"/></linearGradient><linearGradient id="land" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="165" cy="145" r="60" fill="#f4f8fc" opacity=".82"/>
+  <path d="M0 385q160-92 315 0t300-8q170-120 345 0v243H0Z" fill="#17214b"/><path d="M0 445q190-96 360 0t300-12q140-83 300 5v182H0Z" fill="url(#land)"/>
+  <g fill="#f4f8fc" stroke="#080f26" stroke-width="5">
+    <path d="M92 455q9-96 42-145l-7-67q20-43 45 0l-9 67q34 53 41 145zm170-10q8-81 36-123l-4-55q20-39 40 0l-6 55q29 43 37 123zm420 8q10-106 46-160l-8-75q24-47 48 0l-9 75q35 54 44 160zm138-14q7-76 31-112l-4-50q19-34 37 0l-5 50q24 38 31 112z"/>
+  </g>
+  <g stroke="#17214b" stroke-width="4"><path d="M404 150q39-60 78 0l-8 55q-31 33-62 0z" fill="#f4f8fc"/><path d="M426 210h36l-9 24h-18z" fill="#2ea0d9"/><path d="M574 219q29-46 58 0l-6 42q-23 26-46 0z" fill="#2ea0d9"/><path d="M590 261h26l-7 19h-13z" fill="#f4f8fc"/></g>
+  <path d="M0 548q220-25 480 0t480-3" fill="none" stroke="#7dd5f7" stroke-width="5" opacity=".7"/>
+</svg>

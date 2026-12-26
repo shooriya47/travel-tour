@@ -1,0 +1,140 @@
+{% extends "lets_travel_core/base.html" %}
+{% load travel_extras %}
+
+{% block title %}Visa Assistance & Enquiry | Let's Travel & Tours{% endblock %}
+{% block meta_description %}Request international visa assistance and check available visa categories with Let's Travel & Tours, Karachi.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--compact service-hero service-hero--visa">
+    <div class="container">
+        <div class="page-hero__content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <span aria-hidden="true">&rsaquo;</span>
+                <span class="breadcrumb__current">Visa Assistance</span>
+            </nav>
+            <span class="eyebrow eyebrow--light eyebrow--rule">Travel Beyond Borders</span>
+            <h1>Visa <span class="accent">Assistance.</span></h1>
+            <p>Tell us your nationality and destination country. Our visa consultants will guide you through requirements, documents, and next steps.</p>
+        </div>
+    </div>
+</section>
+
+{% if visa_countries %}
+<section class="section section--sm section--ivory">
+    <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+            <div>
+                <span class="eyebrow eyebrow--rule">Visa Directory</span>
+                <h2 style="font-size: 32px;">Available Visa <span class="accent-dark">Categories.</span></h2>
+            </div>
+        </div>
+        <div class="visa-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+            {% for vc in visa_countries %}
+                <div class="visa-card">
+                    <div>
+                        <strong>{{ vc.country }}</strong>
+                        <small>{{ vc.visa_type|default:"Visa Assistance" }}{% if vc.processing_time %} &middot; {{ vc.processing_time }}{% endif %}</small>
+                    </div>
+                    <div class="visa-card__price">{% if vc.price %}{{ vc.currency }} {{ vc.price|format_price }}{% else %}Ask Fee{% endif %}</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<div class="form-shell" {% if visa_countries %}style="margin-top: 24px;"{% endif %}>
+    <div class="form-card">
+        <div class="form-card__head">
+            <span class="eyebrow">Visa Services</span>
+            <h2>Submit Your Visa Enquiry</h2>
+            <p>Share your travel details below so our team can prepare an accurate requirement checklist.</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="form-alert" role="alert" aria-live="polite">
+                <strong>Please correct the highlighted fields below.</strong>
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <datalist id="visa-countries">
+            {% for vc in visa_countries %}<option value="{{ vc.country }}">{% endfor %}
+        </datalist>
+        <datalist id="visa-types">
+            {% for vt in visa_types %}<option value="{{ vt }}">{% endfor %}
+        </datalist>
+
+        <form method="POST" action="{% url 'visa_enquiry' %}" novalidate>
+            {% csrf_token %}
+            {{ form.website }}
+
+            <h3 class="form-section-title">Personal Information</h3>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="{{ form.full_name.id_for_label }}">Full Name *</label>
+                    {{ form.full_name }}
+                    {% for error in form.full_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.phone.id_for_label }}">Phone Number *</label>
+                    {{ form.phone }}
+                    {% for error in form.phone.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.email.id_for_label }}">Email Address</label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.nationality.id_for_label }}">Nationality *</label>
+                    {{ form.nationality }}
+                    {% for error in form.nationality.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+            </div>
+
+            <h3 class="form-section-title">Visa Details</h3>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="{{ form.destination_country.id_for_label }}">Destination Country *</label>
+                    {{ form.destination_country }}
+                    {% for error in form.destination_country.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.visa_type.id_for_label }}">Visa Type</label>
+                    {{ form.visa_type }}
+                    {% for error in form.visa_type.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.travel_purpose.id_for_label }}">Travel Purpose *</label>
+                    {{ form.travel_purpose }}
+                    {% for error in form.travel_purpose.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.intended_travel_date.id_for_label }}">Intended Travel Date</label>
+                    {{ form.intended_travel_date }}
+                    {% for error in form.intended_travel_date.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.number_of_applicants.id_for_label }}">Number of Applicants *</label>
+                    {{ form.number_of_applicants }}
+                    {% for error in form.number_of_applicants.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field field--full">
+                    <label for="{{ form.message.id_for_label }}">Additional Requirements</label>
+                    {{ form.message }}
+                    {% for error in form.message.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+            </div>
+
+            {% include "lets_travel_core/includes/consent_fields.html" with form=form %}
+
+            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit Visa Enquiry &rarr;</button>
+            <p class="form-disclaimer">Visa approval is solely at the discretion of the respective embassy or consulate.</p>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

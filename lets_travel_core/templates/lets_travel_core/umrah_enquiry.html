@@ -1,0 +1,226 @@
+{% extends "lets_travel_core/base.html" %}
+{% load static travel_extras %}
+
+{% block title %}Umrah Services & Enquiry | Let's Travel & Tours{% endblock %}
+{% block meta_description %}Plan your Umrah journey with Let's Travel & Tours (GL.3943, Karachi). Group, individual, and executive Umrah enquiries with Makkah and Madinah accommodation guidance.{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">
+<link rel="stylesheet" href="{% static 'lets_travel_core/umrah.css' %}">
+{% breadcrumb_schema request "Home" "/" "Umrah" "" as bc_schema %}
+{{ bc_schema|json_script:"breadcrumb-jsonld" }}
+{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--compact service-hero service-hero--umrah">
+    <div class="container">
+        <div class="page-hero__content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <span aria-hidden="true">&rsaquo;</span>
+                <span class="breadcrumb__current">Umrah</span>
+            </nav>
+            <span class="eyebrow eyebrow--light eyebrow--rule">Sacred Journeys &middot; Enquiry Desk</span>
+            <h1>Umrah <span class="accent">With Care &amp; Clarity.</span></h1>
+            <p>Whether you are planning a group pilgrimage, a family Umrah on custom dates, or closer stays in Makkah and Madinah, share your requirements and our Karachi team will respond with tailored options.</p>
+            <div class="hero-actions" style="margin-top: 24px;">
+                <a href="#umrah-form" class="btn btn--cyan">Submit Umrah Enquiry &rarr;</a>
+                <a href="{{ brand.whatsapp_url }}?text=Assalam-o-Alaikum%2C%20I%20would%20like%20to%20enquire%20about%20Umrah." class="btn btn--outline-light" target="_blank" rel="noopener noreferrer">Discuss on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3 HONEST UMRAH PATHWAYS (NO fabricated schedules/prices) -->
+<section class="section section--ivory" aria-labelledby="umrah-options-title">
+    <div class="container">
+        <div class="section-header section-header--center">
+            <span class="eyebrow eyebrow--center">How We Assist</span>
+            <h2 id="umrah-options-title">Three Ways to Plan Your <span class="accent-dark">Umrah.</span></h2>
+            <p>No fixed schedules or rates are assumed until our team checks current availability, visas, flights, and hotel options for your dates.</p>
+        </div>
+
+        <div class="umrah-options-grid">
+            <article class="umrah-option-card">
+                <div class="umrah-option-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>Group Umrah</h3>
+                <p>Enquire about upcoming group departures when published, or register your interest for family and community group planning.</p>
+                <a href="#umrah-form">Ask about group options &rarr;</a>
+            </article>
+
+            <article class="umrah-option-card">
+                <div class="umrah-option-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <h3>Individual &amp; Family Umrah</h3>
+                <p>Flexible departure dates, custom nights in Makkah and Madinah, preferred room sharing, and flight routing suited to your family.</p>
+                <a href="#umrah-form">Request custom quotation &rarr;</a>
+            </article>
+
+            <article class="umrah-option-card">
+                <div class="umrah-option-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                </div>
+                <h3>Premium &amp; Five-Star Stays</h3>
+                <p>Share your hotel preference, proximity needs, and private ground-transfer requirements so our consultants can check current options.</p>
+                <a href="#umrah-form">Enquire about premium stays &rarr;</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- UPCOMING DEPARTURES (ONLY real active future departures; honest empty state otherwise) -->
+<section class="section section--navy" aria-labelledby="departures-title">
+    <div class="container">
+        <div class="section-header" style="margin-bottom: 26px;">
+            <div>
+                <span class="eyebrow eyebrow--light eyebrow--rule">Scheduled Departures</span>
+                <h2 id="departures-title" style="font-size: clamp(28px, 3.6vw, 40px);">Upcoming <span class="accent">Umrah Departures.</span></h2>
+                <p>Only active future departures saved in our system appear here. Past departures are automatically hidden.</p>
+            </div>
+        </div>
+
+        {% if departures %}
+            <div class="umrah-list">
+                {% for dep in departures %}
+                    <div class="umrah-row">
+                        <div>
+                            <strong>{{ dep.package.title|default:"Umrah Departure" }}</strong>
+                            <span>
+                                {{ dep.departure_date|date:"d M Y" }}{% if dep.return_date %} &ndash; {{ dep.return_date|date:"d M Y" }}{% endif %}
+                                {% if dep.makkah_hotel %} &middot; Makkah: {{ dep.makkah_hotel }}{% endif %}
+                                {% if dep.madinah_hotel %} &middot; Madinah: {{ dep.madinah_hotel }}{% endif %}
+                                {% if dep.room_sharing %} &middot; {{ dep.room_sharing }}{% endif %}
+                            </span>
+                        </div>
+                        <div class="umrah-price">{% if dep.price_per_person %}{{ dep.currency }} {{ dep.price_per_person|format_price }}{% else %}On Request{% endif %}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="umrah-row" style="padding: 28px; justify-content: space-between; flex-wrap: wrap;">
+                <div>
+                    <strong>No fixed group departures are published right now</strong>
+                    <span>Individual, family, and custom-date Umrah enquiries are open year-round. Tell us your preferred dates and our team will prepare current options.</span>
+                </div>
+                <a href="#umrah-form" class="btn btn--cyan">Request Custom Dates &rarr;</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- MAKKAH & MADINAH DESTINATION LINKS (real database pages!) -->
+{% if holy_cities %}
+<section class="section section--white" aria-labelledby="holy-cities-title">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="eyebrow eyebrow--rule">The Two Holy Cities</span>
+                <h2 id="holy-cities-title">Makkah &amp; <span class="accent-dark">Madinah.</span></h2>
+                <p>Explore our source-reviewed destination guides before sending your Umrah enquiry.</p>
+            </div>
+        </div>
+        <div class="umrah-holy-grid">
+            {% for destination in holy_cities %}
+                {% include "lets_travel_core/includes/destination_card.html" with destination=destination %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ROOM SHARING GUIDE (concept only — zero invented rates) -->
+<section class="section section--ivory" aria-labelledby="sharing-title">
+    <div class="container">
+        <div class="section-header section-header--center">
+            <span class="eyebrow eyebrow--center">Accommodation Options</span>
+            <h2 id="sharing-title">Room Sharing <span class="accent-dark">Options.</span></h2>
+            <p>Select your preferred sharing arrangement in the enquiry form below. Exact hotel availability and rates are confirmed per quotation.</p>
+        </div>
+        <div class="sharing-grid">
+            <div class="sharing-card"><span>4 Guests</span><strong>Quad Sharing</strong><p>Common option for families or groups seeking value accommodation.</p></div>
+            <div class="sharing-card"><span>3 Guests</span><strong>Triple Sharing</strong><p>Balanced choice for small families or three travellers together.</p></div>
+            <div class="sharing-card"><span>2 Guests</span><strong>Double Sharing</strong><p>Private room for couples or two travellers sharing a stay.</p></div>
+            <div class="sharing-card"><span>1 Guest</span><strong>Single Room</strong><p>Dedicated private accommodation subject to hotel availability.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- UMRAH ENQUIRY FORM -->
+<section class="section section--white" id="umrah-form" aria-labelledby="umrah-form-title">
+    <div class="container" style="max-width: 960px;">
+        <div class="form-card">
+            <div class="form-card__head">
+                <span class="eyebrow">Umrah Desk</span>
+                <h2 id="umrah-form-title">Plan Your Umrah Journey</h2>
+                <p>Submitting this enquiry does not hold or confirm a seat, visa, or hotel room. Our staff will follow up personally.</p>
+            </div>
+
+            {% if form.errors %}
+                <div class="form-alert" role="alert" aria-live="polite">
+                    <strong>Please correct the highlighted fields below.</strong>
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'umrah_enquiry' %}" novalidate>
+                {% csrf_token %}
+                {{ form.website }}
+
+                <div class="form-grid">
+                    {% for field in form %}
+                        {% if not field.is_hidden and field.name != 'privacy_acknowledged' and field.name != 'marketing_consent' %}
+                            {% if field.name == 'umrah_departure' and not departures %}
+                                {# Hide empty dropdown cleanly when no scheduled departures exist #}
+                            {% else %}
+                                <div class="field {% if field.name == 'message' or field.name == 'umrah_departure' %}field--full{% endif %}">
+                                    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                                    {{ field }}
+                                    {% if field.help_text %}<span class="field-help">{{ field.help_text }}</span>{% endif %}
+                                    {% for error in field.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                                </div>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                {% include "lets_travel_core/includes/consent_fields.html" with form=form %}
+
+                <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 22px;">Submit Umrah Enquiry &rarr;</button>
+                <p class="form-disclaimer">Availability, hotel proximity, and rates are confirmed manually by our Umrah team.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ACCESSIBLE NATIVE FAQ ACCORDION (zero JS required) -->
+<section class="section section--sand" aria-labelledby="umrah-faq-title">
+    <div class="container">
+        <div class="section-header section-header--center">
+            <span class="eyebrow eyebrow--center">Common Questions</span>
+            <h2 id="umrah-faq-title">Umrah <span class="accent-dark">FAQs.</span></h2>
+        </div>
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>Does submitting this form confirm my Umrah booking or seat?</summary>
+                <div class="faq-item__body">No. Submitting an enquiry notifies our Karachi team of your preferences. Prices, visa requirements, flights, and hotel availability are checked and confirmed manually with you before anything is finalized.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Can I enquire even when no scheduled group departures are listed?</summary>
+                <div class="faq-item__body">Yes. Most travellers request custom-date individual or family Umrah arrangements. Simply enter your preferred departure date, number of travellers, and hotel preferences in the form above.</div>
+            </details>
+            <details class="faq-item">
+                <summary>What information helps your team prepare a faster quotation?</summary>
+                <div class="faq-item__body">Sharing your approximate travel month or dates, number of adults/children/infants, preferred room sharing (Quad, Triple, Double, or Single), and any Makkah or Madinah hotel preference helps us check suitable options accurately.</div>
+            </details>
+            <details class="faq-item">
+                <summary>How can I speak directly with your office?</summary>
+                <div class="faq-item__body">You can message us on WhatsApp or call {{ brand.phone_display }} / {{ brand.landline_display }}, email {{ brand.email }}, or visit {{ brand.address }}</div>
+            </details>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

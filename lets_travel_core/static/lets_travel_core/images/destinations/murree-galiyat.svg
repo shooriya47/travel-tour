@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Murree and Galiyat, original destination illustration</title><desc id="desc">Pine-covered hills, a cable car, and a cool mountain sky represent Murree and Galiyat.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="765" cy="110" r="53" fill="#f4f8fc" opacity=".8"/><path d="M0 408q200-150 390 0t310-25q130-86 260 12v225H0Z" fill="#17214b"/><path d="M0 461q230-110 450 0t510-4v163H0Z" fill="#0e7fc0"/>
+  <g fill="#080f26"><path d="m45 478 46-142 49 142zm95-5 36-111 38 111zm535 7 49-151 51 151zm111-4 37-117 40 117zm88 7 49-145 51 145z"/></g>
+  <path d="M110 164 823 350" fill="none" stroke="#17214b" stroke-width="5"/><path d="M420 243v120" stroke="#f4f8fc" stroke-width="5"/><path d="M386 270h68v52h-68z" fill="#2ea0d9" stroke="#17214b" stroke-width="5"/><path d="M386 270q34-31 68 0" fill="#f4f8fc" stroke="#17214b" stroke-width="5"/>
+  <path d="M150 530h260m240 43h180" stroke="#7dd5f7" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,63 @@
+{% extends "lets_travel_core/base.html" %}
+
+{% block title %}Worldwide E-SIM Enquiry | Let's Travel & Tours{% endblock %}
+{% block meta_description %}Stay connected wherever you travel. Request international eSIM data plans with Let's Travel & Tours.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--compact service-hero service-hero--esim">
+    <div class="container">
+        <div class="page-hero__content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <span aria-hidden="true">&rsaquo;</span>
+                <span class="breadcrumb__current">Worldwide E-Sims</span>
+            </nav>
+            <span class="eyebrow eyebrow--light eyebrow--rule">Global Connectivity</span>
+            <h1>Worldwide <span class="accent">E-Sims.</span></h1>
+            <p>Stay connected abroad without roaming surprises. Share your destination, travel dates, and data allowance requirements.</p>
+        </div>
+    </div>
+</section>
+
+<div class="form-shell">
+    <div class="form-card">
+        <div class="form-card__head">
+            <span class="eyebrow">E-SIM Services</span>
+            <h2>Request an International E-SIM</h2>
+            <p>Fields marked with * are required.</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="form-alert" role="alert" aria-live="polite">
+                <strong>Please correct the highlighted fields below.</strong>
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'esim_enquiry' %}" novalidate>
+            {% csrf_token %}
+            {{ form.website }}
+
+            <div class="form-grid">
+                {% for field in form %}
+                    {% if not field.is_hidden and field.name != 'privacy_acknowledged' and field.name != 'marketing_consent' %}
+                        <div class="field {% if field.name == 'message' %}field--full{% endif %}">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                            {{ field }}
+                            {% if field.help_text %}<span class="field-help">{{ field.help_text }}</span>{% endif %}
+                            {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            {% include "lets_travel_core/includes/consent_fields.html" with form=form %}
+
+            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit E-SIM Enquiry &rarr;</button>
+            <p class="form-disclaimer">Our team will confirm plan compatibility, pricing, and activation instructions.</p>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "lets_travel_core/base.html" %}
+
+{% block title %}Enquiry Received | Let's Travel & Tours{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block header_class %}is-solid{% endblock %}
+
+{% block content %}
+<section class="status-page">
+    <div class="status-card">
+        <div class="status-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <span class="eyebrow eyebrow--center">{{ brand.name }}</span>
+        <h1>Thank You For <span class="accent-dark">Choosing Us.</span></h1>
+        <p>Your travel enquiry has been received safely. Our Karachi team will review your request and contact you using the details you provided.</p>
+        <p style="font-size: 13px; background: var(--ice-50); padding: 14px; border-radius: 10px; border: 1px solid var(--border);">
+            Please note: submitting an enquiry does not confirm a reservation. Availability and pricing are confirmed manually by our consultants.
+        </p>
+        <div class="final-cta__actions" style="margin-top: 24px;">
+            <a href="{% url 'home' %}" class="btn btn--navy">Return Home</a>
+            <a href="{{ brand.whatsapp_url }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

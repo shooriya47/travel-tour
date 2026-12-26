@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Baku, original destination illustration</title><desc id="desc">Baku's Flame Towers rise above the Caspian waterfront and old city.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#dff3fc"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="180" cy="120" r="58" fill="#f4f8fc" opacity=".85"/><path d="M0 410q250-56 490 0t470-8v218H0Z" fill="#17214b"/>
+  <g fill="#f4f8fc" stroke="#080f26" stroke-width="6">
+    <path d="M352 404 384 130q6-62 56-95 13 78-8 139l-31 230z"/><path d="M452 404 477 80q7-45 42-70 16 81 3 156l-20 238z"/><path d="M538 404 568 135q4-54 48-87 13 77-7 145l-31 211z"/>
+  </g><g fill="none" stroke="#2ea0d9" stroke-width="10" opacity=".8"><path d="m384 212 50-18m-39 85 34-12m58-80 45-16m-48 86 40-13m57-3 44-17m-54 90 43-15"/></g>
+  <path d="M0 442q220-40 480 0t480-10v188H0Z" fill="url(#sea)"/><g fill="#080f26"><path d="M65 440v-88l30-20 30 20v88zm76 0v-66l27-17 27 17v66zm-88-89 42-28 43 28zM742 440v-60l28-18 28 18v60zm78 0v-89l32-24 32 24v89zm-83-62 45-32 45 32z"/></g>
+  <path d="M180 500h600M250 545h490M310 585h390" stroke="#7dd5f7" stroke-width="5" opacity=".75"/>
+</svg>

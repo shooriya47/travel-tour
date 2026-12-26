@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Fairy Meadows, original destination illustration</title><desc id="desc">A high alpine meadow opens toward the dramatic peak of Nanga Parbat.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><path d="m0 390 185-205 87 93 197-222 185 237 88-103 218 223v207H0Z" fill="#17214b"/><path d="m382 244 87-188 80 150-43-22-37 31-39-18z" fill="#f4f8fc"/><path d="m0 390 185-205 87 93 105-80-80 146-135 78zm570-75 84-43 88 69 63-69 155 118v160H555Z" fill="#0e7fc0"/>
+  <path d="M0 430q190-105 410 8t550-2v184H0Z" fill="url(#meadow)"/><g fill="#080f26"><path d="m70 460 35-112 37 112zm72 2 26-82 30 82zm672-2 35-112 37 112zm74 3 25-82 30 82z"/></g>
+  <path d="M381 493q100-65 198 0v105H381Z" fill="#f4f8fc" stroke="#17214b" stroke-width="5"/><path d="M368 503 480 436l112 67" fill="#2ea0d9" stroke="#17214b" stroke-width="6"/><path d="M0 548q230-35 460 0t500 0" fill="none" stroke="#7dd5f7" stroke-width="5"/>
+</svg>

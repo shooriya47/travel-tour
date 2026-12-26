@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Skardu, original destination illustration</title><desc id="desc">The still waters and island lodge of Shangrila Lake rest beneath Skardu's mountain peaks.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="785" cy="120" r="58" fill="#f4f8fc"/><path d="m0 395 165-172 88 95 185-254 157 230 119-160 246 272v214H0Z" fill="#17214b"/><path d="m330 268 103-204 83 160-49-29-42 27-43-27z" fill="#f4f8fc"/><path d="m528 293 66-159 98 141-52-27-41 22-34-22z" fill="#dff3fc"/>
+  <path d="M0 438q210-46 430 0t530-8v190H0Z" fill="url(#lake)"/><path d="M335 474q150-44 300 0-23 82-150 78-125 2-150-78z" fill="#0e7fc0" stroke="#dff3fc" stroke-width="5"/>
+  <path d="M418 475v-49h134v49z" fill="#f4f8fc" stroke="#17214b" stroke-width="5"/><path d="m405 429 80-55 80 55z" fill="#2ea0d9" stroke="#17214b" stroke-width="5"/><path d="M450 475v-26h22v26m49 0v-26h22v26" fill="#17214b"/>
+  <path d="M85 525h230m410 30h150" stroke="#dff3fc" stroke-width="5"/>
+</svg>

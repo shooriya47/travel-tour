@@ -1,0 +1,548 @@
+{% extends "lets_travel_core/base.html" %}
+{% load static travel_extras %}
+
+{% block title %}Let's Travel & Tours | The World, Beautifully Within Reach{% endblock %}
+{% block meta_description %}Let's Travel & Tours (GL.3943, Karachi) — TAAP & IATA accredited travel agency for flights, visas, hotels, Umrah, holiday packages, worldwide eSIMs, travel insurance, B2B and aviation consultancy.{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-home" id="home" aria-labelledby="hero-title">
+    <img class="hero-home__image" src="{% static 'lets_travel_core/images/travel/destinations/hunza-1920.webp' %}" srcset="{% static 'lets_travel_core/images/travel/destinations/hunza-1200.webp' %} 1200w, {% static 'lets_travel_core/images/travel/destinations/hunza-1920.webp' %} 1920w" sizes="100vw" alt="Panoramic Hunza Valley in Pakistan with the Karakoram mountains" fetchpriority="high" width="1920" height="1080">
+    <div class="container">
+        <div class="hero-home__inner">
+            <div class="hero-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                {{ brand.accreditations }} &middot; {{ brand.license }}
+            </div>
+
+            <h1 id="hero-title">
+                Beyond Destinations.
+                <span>Into Experiences.</span>
+            </h1>
+
+            <p class="hero-lead">
+                {{ brand.tagline }}. From international flights and visas to tailored holiday packages, hotels, Umrah, worldwide eSIMs, and corporate travel — handled personally from Karachi.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'custom_trip_wizard' %}" class="btn btn--cyan">Plan My Journey &rarr;</a>
+                <a href="{% url 'destinations' %}" class="btn btn--outline-light">Explore Destinations &amp; Packages</a>
+            </div>
+
+            <div class="hero-trust-row">
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Govt. License {{ brand.license }}
+                </span>
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                    Personal Consultant Confirmation
+                </span>
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    PECHS Block 2, Karachi
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OVERLAPPING 3-FACT HIGHLIGHTS STRIP -->
+<div class="facts-wrap">
+    <div class="container">
+        <div class="facts-strip">
+            <div class="fact-item">
+                <div class="fact-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div>
+                    <strong>Pakistan &amp; Worldwide</strong>
+                    <span>International escapes, domestic valleys &amp; Umrah journeys</span>
+                </div>
+            </div>
+            <div class="fact-item">
+                <div class="fact-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div>
+                    <strong>9 Complete Services</strong>
+                    <span>Flights, visas, hotels, eSIMs, Umrah, tours, insurance, B2B &amp; aviation</span>
+                </div>
+            </div>
+            <div class="fact-item">
+                <div class="fact-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                </div>
+                <div>
+                    <strong>Clear Enquiry Process</strong>
+                    <span>Submit your request — our Karachi team confirms availability &amp; pricing</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ALL 9 OFFICIAL SERVICES (matches back of business card) -->
+<section class="section section--white" id="services" aria-labelledby="services-title">
+    <div class="container">
+        <div class="section-header section-header--center">
+            <span class="eyebrow eyebrow--center">What We Offer</span>
+            <h2 id="services-title">Travel Solutions, <span class="accent-dark">All In One Place.</span></h2>
+            <p>Every service listed on our official travel management desk, with dedicated enquiry forms for fast consultant follow-up.</p>
+        </div>
+
+        <div class="services-grid">
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                </div>
+                <h3>Flights</h3>
+                <p>One-way, return, and multi-city domestic &amp; international flight quotation requests.</p>
+                <a href="{% url 'flight_enquiry' %}" class="service-card__link">Request Flight Quote &rarr;</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg>
+                </div>
+                <h3>Visas</h3>
+                <p>International visa guidance, documentation assistance, and country-specific requirements.</p>
+                <a href="{% url 'visa_enquiry' %}" class="service-card__link">Explore Visa Desk &rarr;</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h.01M9 13h.01M9 17h.01"/></svg>
+                </div>
+                <h3>Hotels</h3>
+                <p>Hand-matched stays worldwide based on your destination, dates, and room preferences.</p>
+                <a href="{% url 'hotel_enquiry' %}" class="service-card__link">Request Hotel Stay &rarr;</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
+                </div>
+                <h3>Worldwide E-Sims</h3>
+                <p>International mobile data eSIM options to stay connected the moment you land abroad.</p>
+                <a href="{% url 'esim_enquiry' %}" class="service-card__link">Enquire About eSIMs &rarr;</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </div>
+                <h3>Umrah</h3>
+                <p>Tailored and group Umrah enquiries with Makkah &amp; Madinah accommodation preferences.</p>
+                <a href="{% url 'umrah_enquiry' %}" class="service-card__link">Plan Umrah Journey &rarr;</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <h3>Holidays</h3>
+                <p>Curated international and Pakistan holiday packages with full itinerary details.</p>
+                <a href="{% url 'destinations' %}" class="service-card__link">Browse Destinations &rarr;</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>B2B Services</h3>
+                <p>Travel trade, agency partnerships, and corporate travel management desk.</p>
+                <a href="{% url 'b2b_enquiry' %}" class="service-card__link">Partner With Us &rarr;</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-5 5M14.5 14.5l-2-2M9.5 9.5l2 2"/></svg>
+                </div>
+                <h3>Aviation Consultancy</h3>
+                <p>Airline startups, airport operations, route planning, compliance &amp; training advisory.</p>
+                <a href="{% url 'aviation_consultancy_enquiry' %}" class="service-card__link">Consult Our Desk &rarr;</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <h3>Travel Insurance</h3>
+                <p>Comprehensive, medical, cancellation, and baggage protection enquiry options.</p>
+                <a href="{% url 'travel_insurance_enquiry' %}" class="service-card__link">Get Coverage Info &rarr;</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED TOUR PACKAGES (Dark navy catalog cards) -->
+<section class="section section--ivory" id="destinations" aria-labelledby="packages-title">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="eyebrow eyebrow--rule">Featured Packages</span>
+                <h2 id="packages-title">Journeys Ready for <span class="accent-dark">Your Enquiry.</span></h2>
+                <p>Explore our latest published packages. Prices and availability are always confirmed personally by our team.</p>
+            </div>
+            <a href="{% url 'destinations' %}" class="btn btn--navy">View All Destinations &rarr;</a>
+        </div>
+
+        <div class="pkg-grid">
+            {% for package in featured_packages %}
+                {% include "lets_travel_core/includes/package_card.html" with package=package %}
+            {% empty %}
+                <div class="empty-state">
+                    <h3>New Packages Are Being Prepared</h3>
+                    <p>Our travel consultants are updating upcoming packages. Tell us where you want to go and we will prepare a custom quotation.</p>
+                    <a href="#contact" class="btn btn--cyan">Request Custom Package &rarr;</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- UMRAH BAND (Deep Navy editorial highlight) -->
+<section class="section section--navy home-umrah" aria-labelledby="umrah-title">
+    <div class="container">
+        <div class="split-grid">
+            <div>
+                <span class="eyebrow eyebrow--light eyebrow--rule">Sacred Journeys</span>
+                <h2 id="umrah-title" style="font-size: clamp(34px, 4.4vw, 50px); margin: 12px 0 16px;">
+                    A Journey of <span class="accent">Faith &amp; Peace.</span>
+                </h2>
+                <p style="color: rgba(226, 238, 250, 0.85); max-width: 490px; margin-bottom: 26px;">
+                    Share your preferred travel dates, Makkah &amp; Madinah hotel category, and room-sharing needs. Our dedicated desk arranges personalized quotations with care.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'umrah_enquiry' %}" class="btn btn--cyan">Plan Your Umrah &rarr;</a>
+                    <a href="{{ brand.whatsapp_url }}" class="btn btn--outline-light" target="_blank" rel="noopener noreferrer">Discuss on WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="umrah-list">
+                {% for dep in umrah_departures %}
+                    <a href="{% url 'umrah_enquiry' %}" class="umrah-row">
+                        <div>
+                            <strong>{{ dep.package.title|default:"Umrah Departure" }}</strong>
+                            <span>
+                                {{ dep.departure_date|date:"d M Y" }}
+                                {% if dep.makkah_hotel %} &middot; {{ dep.makkah_hotel }}{% endif %}
+                                {% if dep.room_sharing %} &middot; {{ dep.room_sharing }}{% endif %}
+                            </span>
+                        </div>
+                        <div class="umrah-price">
+                            {% if dep.price_per_person %}{{ dep.currency }} {{ dep.price_per_person|format_price }}{% else %}On Request{% endif %}
+                        </div>
+                    </a>
+                {% empty %}
+                    <a href="{% url 'umrah_enquiry' %}" class="umrah-row">
+                        <div>
+                            <strong>Group Umrah Enquiries</strong>
+                            <span>Scheduled group options &amp; guided arrangements</span>
+                        </div>
+                        <span class="accent">&rarr;</span>
+                    </a>
+                    <a href="{% url 'umrah_enquiry' %}" class="umrah-row">
+                        <div>
+                            <strong>Individual &amp; Family Umrah</strong>
+                            <span>Custom dates, flights &amp; room-sharing flexibility</span>
+                        </div>
+                        <span class="accent">&rarr;</span>
+                    </a>
+                    <a href="{% url 'umrah_enquiry' %}" class="umrah-row">
+                        <div>
+                            <strong>Executive &amp; 5-Star Stays</strong>
+                            <span>Preferred proximity to Haram in Makkah &amp; Madinah</span>
+                        </div>
+                        <span class="accent">&rarr;</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VISA PREVIEW GRID (Admin-managed VisaCountry records) -->
+<section class="section section--white" aria-labelledby="visa-title">
+    <div class="container">
+        <div class="split-grid">
+            <div>
+                <span class="eyebrow eyebrow--rule">Visa Assistance</span>
+                <h2 id="visa-title" style="font-size: clamp(32px, 4vw, 46px); margin: 12px 0 14px;">
+                    Clear Guidance for <span class="accent-dark">International Visas.</span>
+                </h2>
+                <p style="color: var(--muted); max-width: 470px; margin-bottom: 24px;">
+                    Avoid guesswork with document checklists, processing expectations, and application assistance from our Karachi team. Final visa decisions remain with the respective embassy.
+                </p>
+                <a href="{% url 'visa_enquiry' %}" class="btn btn--navy">Open Visa Enquiry Desk &rarr;</a>
+            </div>
+
+            <div class="visa-grid">
+                {% for vc in visa_countries %}
+                    <a href="{% url 'visa_enquiry' %}" class="visa-card">
+                        <div>
+                            <strong>{{ vc.country }}</strong>
+                            <small>{{ vc.visa_type|default:"Visa Assistance" }}{% if vc.processing_time %} &middot; {{ vc.processing_time }}{% endif %}</small>
+                        </div>
+                        <div class="visa-card__price">
+                            {% if vc.price %}{{ vc.currency }} {{ vc.price|format_price }}{% else %}Ask Fee{% endif %}
+                        </div>
+                    </a>
+                {% empty %}
+                    <a href="{% url 'visa_enquiry' %}" class="visa-card">
+                        <div><strong>Visa Guidance</strong><small>Submit your destination country</small></div>
+                        <div class="visa-card__price">&rarr;</div>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DESTINATIONS SPOTLIGHT (Pakistan + International portrait grids) -->
+{% if pakistan_destinations or international_destinations %}
+<section class="section section--sand" aria-labelledby="dest-spotlight-title">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="eyebrow eyebrow--rule">Destinations Catalog</span>
+                <h2 id="dest-spotlight-title">Places We Help You <span class="accent-dark">Discover.</span></h2>
+                <p>Explore active destinations across Pakistan and worldwide, each linked to available tour packages.</p>
+            </div>
+            <a href="{% url 'destinations' %}" class="btn btn--outline-navy">All Destinations &rarr;</a>
+        </div>
+
+        <div class="dest-grid">
+            {% for dest in international_destinations|slice:":4" %}
+                <a href="{% url 'destination_detail' dest.slug %}" class="dest-card">
+                    {% with lead_image=dest.primary_gallery_image %}
+                        <span class="dest-card__media">
+                            {% include "lets_travel_core/includes/destination_photo.html" with destination=dest lead_image=lead_image photo_sizes="(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw" %}
+                        </span>
+                    {% endwith %}
+                    <div class="dest-card__body">
+                        <span class="dest-card__region">{{ dest.region_label|default:dest.country }}</span>
+                        <h3>{{ dest.name }}</h3>
+                        <span class="dest-card__country">{{ dest.city }}{% if dest.city %}, {% endif %}{{ dest.country }}</span>
+                        <p>{{ dest.short_description|default:dest.description|default:"Explore packages and travel assistance for this destination." }}</p>
+                        <span class="dest-card__link">Explore Destination &nearr;</span>
+                    </div>
+                </a>
+            {% endfor %}
+            {% for dest in pakistan_destinations|slice:":4" %}
+                <a href="{% url 'destination_detail' dest.slug %}" class="dest-card">
+                    {% with lead_image=dest.primary_gallery_image %}
+                        <span class="dest-card__media">
+                            {% include "lets_travel_core/includes/destination_photo.html" with destination=dest lead_image=lead_image photo_sizes="(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw" %}
+                        </span>
+                    {% endwith %}
+                    <div class="dest-card__body">
+                        <span class="dest-card__region">{{ dest.region_label|default:"Pakistan" }}</span>
+                        <h3>{{ dest.name }}</h3>
+                        <span class="dest-card__country">{{ dest.city }}{% if dest.city %}, {% endif %}{{ dest.country }}</span>
+                        <p>{{ dest.short_description|default:dest.description|default:"Discover scenic journeys across Pakistan." }}</p>
+                        <span class="dest-card__link">Explore Destination &nearr;</span>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- APPROVED CUSTOMER REVIEWS (shown strictly when real approved records exist) -->
+{% if approved_reviews %}
+<section class="section section--white" aria-labelledby="reviews-title">
+    <div class="container">
+        <div class="section-header section-header--center">
+            <span class="eyebrow eyebrow--center">Client Stories</span>
+            <h2 id="reviews-title">Trusted by <span class="accent-dark">Real Travellers.</span></h2>
+        </div>
+        <div class="reviews-grid">
+            {% for review in approved_reviews %}
+                <article class="review-card">
+                    <div class="review-stars" aria-label="{{ review.rating }} out of 5 stars">{{ review.rating|star_string }}</div>
+                    <p>&ldquo;{{ review.review_text }}&rdquo;</p>
+                    <div class="review-author">{{ review.customer_name }}</div>
+                    {% if review.source %}<div class="review-source">{{ review.source }}</div>{% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ABOUT SECTION (Verified business card facts) -->
+<section class="section section--white" id="about" aria-labelledby="about-title">
+    <div class="container">
+        <div class="split-grid">
+            <div>
+                <span class="eyebrow eyebrow--rule">About Our Company</span>
+                <h2 id="about-title" style="font-size: clamp(34px, 4.2vw, 48px); margin: 12px 0 16px;">
+                    A Travel Partner <span class="accent-dark">You Can Connect With.</span>
+                </h2>
+                <p style="color: var(--muted); margin-bottom: 14px;">
+                    {{ brand.name }} is a Karachi-based travel and tourism management company led by {{ brand.ceo }} (CEO), supporting individuals, families, pilgrims, and corporate partners across nine specialized services.
+                </p>
+                <p style="color: var(--muted); margin-bottom: 24px;">
+                    Every enquiry on our website is reviewed personally by our staff so you receive accurate options, transparent quotations, and dependable confirmation before any booking is finalized.
+                </p>
+                <a href="#contact" class="btn btn--navy">Speak With Our Team &rarr;</a>
+            </div>
+
+            <div>
+                <div class="accreditation-box">
+                    <div class="accred-chip">
+                        <strong>TAAP &amp; IATA</strong>
+                        <span>Recognized industry affiliations</span>
+                    </div>
+                    <div class="accred-chip">
+                        <strong>{{ brand.license }}</strong>
+                        <span>Official Government License No.</span>
+                    </div>
+                    <div class="accred-chip">
+                        <strong>Karachi Office</strong>
+                        <span>PECHS Block 2, Shayan Business Corner</span>
+                    </div>
+                    <div class="accred-chip">
+                        <strong>Direct Support</strong>
+                        <span>Mobile, landline, email &amp; WhatsApp desk</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT & GENERAL ENQUIRY FORM -->
+<section class="section section--navy" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+        <div class="contact-grid">
+            <div>
+                <span class="eyebrow eyebrow--light eyebrow--rule">Let's Talk Travel</span>
+                <h2 id="contact-title" style="font-size: clamp(34px, 4.2vw, 48px); margin: 12px 0 14px;">
+                    Where Would You <span class="accent">Like To Go?</span>
+                </h2>
+                <p style="color: rgba(226, 238, 250, 0.82); max-width: 440px;">
+                    Send us your requirements and our team will contact you to review options, availability, and pricing.
+                </p>
+
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <div class="contact-item__icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <div>
+                            <small>Mobile / WhatsApp</small>
+                            <a href="{{ brand.phone_href }}">{{ brand.phone_display }}</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item__icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12v4H6zM4 6h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M12 14h.01M8 14h.01M16 14h.01"/></svg>
+                        </div>
+                        <div>
+                            <small>Landline</small>
+                            <a href="{{ brand.landline_href }}">{{ brand.landline_display }}</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item__icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                        </div>
+                        <div>
+                            <small>Email</small>
+                            <a href="mailto:{{ brand.email }}">{{ brand.email }}</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item__icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <small>Office</small>
+                            <span>{{ brand.address }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ brand.whatsapp_url }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">
+                    Chat on WhatsApp &rarr;
+                </a>
+            </div>
+
+            <div class="form-card">
+                <div class="form-card__head">
+                    <span class="eyebrow">Plan Your Journey</span>
+                    <h3>Send Us An Enquiry</h3>
+                    <p>Fields marked with * are required.</p>
+                </div>
+
+                <form method="POST" action="{% url 'submit_enquiry' %}">
+                    {% csrf_token %}
+                    {{ enquiry_form.website }}
+
+                    {% if enquiry_form.non_field_errors %}
+                        <div class="form-alert">{{ enquiry_form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="{{ enquiry_form.full_name.id_for_label }}">Full Name *</label>
+                            {{ enquiry_form.full_name }}
+                            {% for error in enquiry_form.full_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ enquiry_form.phone.id_for_label }}">Phone Number *</label>
+                            {{ enquiry_form.phone }}
+                            {% for error in enquiry_form.phone.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ enquiry_form.email.id_for_label }}">Email Address</label>
+                            {{ enquiry_form.email }}
+                            {% for error in enquiry_form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ enquiry_form.service.id_for_label }}">Required Service *</label>
+                            {{ enquiry_form.service }}
+                            {% for error in enquiry_form.service.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ enquiry_form.destination.id_for_label }}">Destination</label>
+                            {{ enquiry_form.destination }}
+                            {% for error in enquiry_form.destination.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ enquiry_form.departure_date.id_for_label }}">Departure Date</label>
+                            {{ enquiry_form.departure_date }}
+                            {% for error in enquiry_form.departure_date.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div class="field field--full">
+                            <label for="{{ enquiry_form.number_of_travellers.id_for_label }}">Number of Travellers *</label>
+                            {{ enquiry_form.number_of_travellers }}
+                            {% for error in enquiry_form.number_of_travellers.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div class="field field--full">
+                            <label for="{{ enquiry_form.message.id_for_label }}">Additional Requirements</label>
+                            {{ enquiry_form.message }}
+                            {% for error in enquiry_form.message.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                    </div>
+
+                    {% include "lets_travel_core/includes/consent_fields.html" with form=enquiry_form %}
+
+                    <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 20px;">
+                        Submit Travel Enquiry &rarr;
+                    </button>
+                    <p class="form-disclaimer">
+                        Submitting this form does not confirm a reservation. Our team will contact you to confirm availability and pricing.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

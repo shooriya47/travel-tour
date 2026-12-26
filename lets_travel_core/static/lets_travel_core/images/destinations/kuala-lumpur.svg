@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Kuala Lumpur, original destination illustration</title><desc id="desc">The Petronas Twin Towers and skybridge rise above Kuala Lumpur's city center.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#dff3fc"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="790" cy="120" r="54" fill="#f4f8fc" opacity=".8"/><path d="M0 412q240-40 480 0t480-10v218H0Z" fill="#17214b"/>
+  <g fill="#f4f8fc" stroke="#080f26" stroke-width="6"><path d="M250 430 280 175l38-63 37 63 30 255z"/><path d="M580 430 610 175l38-63 37 63 30 255z"/><path d="M284 279h382v35H284z"/></g>
+  <g stroke="#2ea0d9" stroke-width="10"><path d="M283 213h97m-104 55h111m-116 60h126m-131 61h139M613 213h60m-67 55h74m-80 60h87m-93 61h100"/></g>
+  <g fill="#080f26"><path d="M93 430V310h65v120zm77 0V345h50v85zm552 0V328h57v102zm70 0V285h74v145z"/></g>
+  <path d="M0 479h960v141H0Z" fill="#0e7fc0"/><path d="M95 520h220m190 35h250m-520 36h180" stroke="#7dd5f7" stroke-width="5" stroke-linecap="round"/>
+</svg>

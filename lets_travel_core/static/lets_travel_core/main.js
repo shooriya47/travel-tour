@@ -1,0 +1,207 @@
+/* Let's Travel & Tours — lightweight zero-dependency UI interactions */
+(function () {
+  "use strict";
+
+  // 1. Sticky navbar solid-state transition on scroll
+  const header = document.getElementById("siteHeader");
+  if (header && !header.classList.contains("is-solid")) {
+    const syncHeader = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 36);
+    };
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+
+  // 2. Full-screen mobile navigation drawer
+  const openBtn = document.getElementById("navToggle");
+  const closeBtn = document.getElementById("drawerClose");
+  const drawer = document.getElementById("mobileDrawer");
+  let lastFocus = null;
+
+  const getDrawerFocusable = () => {
+    if (!drawer) return [];
+    return Array.from(drawer.querySelectorAll(
+      'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter((element) => element.getClientRects().length > 0);
+  };
+
+  const focusDrawerStart = () => {
+    if (!drawer || !drawer.classList.contains("is-open")) return;
+    const target = closeBtn || getDrawerFocusable()[0] || drawer;
+    target.focus({ preventScroll: true });
+  };
+
+  const setDrawer = (isOpen) => {
+    if (!drawer) return;
+    const wasOpen = drawer.classList.contains("is-open");
+    if (wasOpen === isOpen) return;
+
+    if (isOpen) {
+      lastFocus = document.activeElement;
+      drawer.classList.add("is-open");
+      drawer.setAttribute("aria-hidden", "false");
+      drawer.setAttribute("aria-modal", "true");
+      document.body.style.overflow = "hidden";
+      if (openBtn) {
+        openBtn.setAttribute("aria-expanded", "true");
+        openBtn.setAttribute("aria-label", "Close menu");
+      }
+
+      // Let keyboard activation finish before moving focus into the dialog.
+      window.setTimeout(() => {
+        if (!drawer.classList.contains("is-open")) return;
+        const target = closeBtn || getDrawerFocusable()[0] || drawer;
+        target.focus({ preventScroll: true });
+      });
+      return;
+    }
+
+    drawer.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.setAttribute("aria-modal", "false");
+    document.body.style.overflow = "";
+    if (openBtn) {
+      openBtn.setAttribute("aria-expanded", "false");
+      openBtn.setAttribute("aria-label", "Open menu");
+    }
+    const restoreTarget = lastFocus;
+    lastFocus = null;
+    if (restoreTarget && restoreTarget.isConnected && typeof restoreTarget.focus === "function") {
+      restoreTarget.focus({ preventScroll: true });
+    }
+  };
+
+  if (openBtn) {
+    openBtn.addEventListener("click", () => setDrawer(true));
+    openBtn.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        setDrawer(true);
+      } else if (event.key === " ") {
+        event.preventDefault();
+      }
+    });
+    openBtn.addEventListener("keyup", (event) => {
+      if (event.key === " " && drawer && !drawer.classList.contains("is-open")) {
+        setDrawer(true);
+      }
+      if ((event.key === "Enter" || event.key === " ") && drawer && drawer.classList.contains("is-open")) {
+        window.setTimeout(focusDrawerStart, 0);
+      }
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener("click", () => setDrawer(false));
+  if (drawer) {
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setDrawer(false));
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (!drawer || !drawer.classList.contains("is-open")) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setDrawer(false);
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusable = getDrawerFocusable();
+      if (!focusable.length) {
+        e.preventDefault();
+        drawer.focus({ preventScroll: true });
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const activeIndex = focusable.indexOf(document.activeElement);
+      if (e.shiftKey && (activeIndex <= 0)) {
+        e.preventDefault();
+        last.focus({ preventScroll: true });
+      } else if (!e.shiftKey && (activeIndex === -1 || activeIndex === focusable.length - 1)) {
+        e.preventDefault();
+        first.focus({ preventScroll: true });
+      }
+    }
+  });
+
+  // 3. Instant client-side package filters on /destinations/
+  const filterRoot = document.getElementById("packageFilters");
+  const cards = Array.from(document.querySelectorAll("[data-package-card]"));
+  const countEl = document.getElementById("filterCount");
+  const emptyEl = document.getElementById("filterEmpty");
+
+  if (filterRoot && cards.length) {
+    const state = {
+      dest: "all",
+      category: filterRoot.dataset.initialCategory || "all",
+      price: "any",
+    };
+
+    const applyFilters = () => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const dest = (card.dataset.dest || "").toLowerCase();
+        const cat = (card.dataset.category || "").toLowerCase();
+        const priceRaw = card.dataset.price;
+        const price = priceRaw ? Number(priceRaw) : null;
+
+        const matchDest = state.dest === "all" || dest === state.dest;
+        const matchCat = state.category === "all" || cat === state.category;
+        let matchPrice = true;
+        if (state.price === "under-100k") {
+          matchPrice = price !== null && price < 100000;
+        } else if (state.price === "100k-200k") {
+          matchPrice = price !== null && price >= 100000 && price <= 200000;
+        } else if (state.price === "over-200k") {
+          matchPrice = price !== null && price > 200000;
+        } else if (state.price === "request") {
+          matchPrice = price === null;
+        }
+
+        const show = matchDest && matchCat && matchPrice;
+        card.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent =
+          visible === 1 ? "Showing 1 package" : `Showing ${visible} packages`;
+      }
+      if (emptyEl) emptyEl.style.display = visible === 0 ? "block" : "none";
+    };
+
+    filterRoot.querySelectorAll("[data-filter-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.dataset.filterGroup;
+        const value = (btn.dataset.filterValue || "all").toLowerCase();
+        state[group] = value;
+
+        filterRoot
+          .querySelectorAll(`[data-filter-group="${group}"]`)
+          .forEach((other) => other.classList.toggle("is-active", other === btn));
+
+        applyFilters();
+      });
+    });
+
+    applyFilters();
+  }
+
+  // 4. Conditional sections on Flight Enquiry form
+  const tripType = document.getElementById("id_trip_type");
+  const returnBox = document.getElementById("return-section");
+  const returnInput = document.getElementById("id_return_date");
+  const multiBox = document.getElementById("multi-city-section");
+  const multiInput = document.getElementById("id_multi_city_routes");
+
+  if (tripType) {
+    const syncTripFields = () => {
+      const val = tripType.value;
+      if (returnBox) returnBox.classList.toggle("is-visible", val === "return");
+      if (returnInput) returnInput.required = val === "return";
+      if (multiBox) multiBox.classList.toggle("is-visible", val === "multi_city");
+      if (multiInput) multiInput.required = val === "multi_city";
+    };
+    tripType.addEventListener("change", syncTripFields);
+    syncTripFields();
+  }
+})();

@@ -1,0 +1,268 @@
+{% extends "lets_travel_core/base.html" %}
+{% load static travel_extras %}
+
+{% block title %}Plan Your Custom Trip | Let's Travel & Tours{% endblock %}
+{% block meta_description %}Design your custom Pakistan or international holiday with Let's Travel & Tours in six simple steps. Enquiry-based personal planning from Karachi.{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'lets_travel_core/custom_trip.css' %}">
+{% breadcrumb_schema request "Home" "/" "Plan Your Trip" "" as bc_schema %}
+{{ bc_schema|json_script:"breadcrumb-jsonld" }}
+{% endblock %}
+
+{% block content %}
+<section class="wizard-hero">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="breadcrumb__current" aria-current="page">Plan Your Trip</span>
+        </nav>
+        <span class="eyebrow eyebrow--light eyebrow--rule">Custom Holiday Planner</span>
+        <h1>Plan Your <span class="accent">Custom Trip.</span></h1>
+        <p>Tell us where you want to go, when you'd like to travel, and how you prefer to journey. Our Karachi team reviews every request personally and prepares a tailored quotation.</p>
+    </div>
+</section>
+
+<div class="wizard-shell">
+    <div class="wizard-card" id="customTripCard" data-initial-step="{{ initial_step }}">
+        <!-- Interactive Progress Rail (shown automatically when JS enhances the form) -->
+        <div class="wizard-progress" aria-label="Trip planner progress">
+            <div class="wizard-progress__bar" aria-hidden="true">
+                <div class="wizard-progress__fill" id="wizardProgressFill"></div>
+            </div>
+            <div class="wizard-steps">
+                <button type="button" class="wizard-step-btn" data-step-jump="1">
+                    <span class="wizard-step-btn__num">1</span>
+                    <span class="wizard-step-btn__label">Destinations</span>
+                </button>
+                <button type="button" class="wizard-step-btn" data-step-jump="2">
+                    <span class="wizard-step-btn__num">2</span>
+                    <span class="wizard-step-btn__label">Dates</span>
+                </button>
+                <button type="button" class="wizard-step-btn" data-step-jump="3">
+                    <span class="wizard-step-btn__num">3</span>
+                    <span class="wizard-step-btn__label">Travellers</span>
+                </button>
+                <button type="button" class="wizard-step-btn" data-step-jump="4">
+                    <span class="wizard-step-btn__num">4</span>
+                    <span class="wizard-step-btn__label">Style</span>
+                </button>
+                <button type="button" class="wizard-step-btn" data-step-jump="5">
+                    <span class="wizard-step-btn__num">5</span>
+                    <span class="wizard-step-btn__label">Budget</span>
+                </button>
+                <button type="button" class="wizard-step-btn" data-step-jump="6">
+                    <span class="wizard-step-btn__num">6</span>
+                    <span class="wizard-step-btn__label">Contact</span>
+                </button>
+            </div>
+        </div>
+
+        {% if form.errors %}
+            <div class="form-alert" role="alert" aria-live="polite">
+                <strong>Please correct the highlighted fields below.</strong>
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'custom_trip_wizard' %}" id="customTripForm" novalidate>
+            {% csrf_token %}
+            {{ form.website_check }}
+
+            <!-- STEP 1: DESTINATIONS -->
+            <fieldset class="wizard-panel" data-wizard-step="1">
+                <legend>1. Where would you like to go?</legend>
+                <p class="wizard-panel__lead" id="custom-trip-destinations-help">Select one or more destinations below, or type a custom multi-city route or unlisted place.</p>
+
+                {% if international_destinations %}
+                    <div class="dest-group-label">International Destinations</div>
+                    <div class="dest-pick-grid">
+                        {% for dest in international_destinations %}
+                            <label class="dest-pick">
+                                <input type="checkbox" name="destinations" value="{{ dest.pk }}" data-label="{{ dest.name }}" {% if dest.pk|stringformat:"s" in selected_dest_ids %}checked{% endif %}>
+                                <span class="dest-pick__text">
+                                    <strong>{{ dest.name }}</strong>
+                                    <small>{{ dest.country }}</small>
+                                </span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if pakistan_destinations %}
+                    <div class="dest-group-label">Pakistan Destinations</div>
+                    <div class="dest-pick-grid">
+                        {% for dest in pakistan_destinations %}
+                            <label class="dest-pick">
+                                <input type="checkbox" name="destinations" value="{{ dest.pk }}" data-label="{{ dest.name }}" {% if dest.pk|stringformat:"s" in selected_dest_ids %}checked{% endif %}>
+                                <span class="dest-pick__text">
+                                    <strong>{{ dest.name }}</strong>
+                                    <small>{{ dest.region_label|default:"Pakistan" }}</small>
+                                </span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% for error in form.destinations.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+
+                <div class="field" style="margin-top: 20px;">
+                    <label for="{{ form.destination_details.id_for_label }}">Other destination or route details</label>
+                    {{ form.destination_details }}
+                    <span class="field-help">Required only if you didn't tick a destination above.</span>
+                    {% for error in form.destination_details.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                </div>
+            </fieldset>
+
+            <!-- STEP 2: DATES & FLEXIBILITY -->
+            <fieldset class="wizard-panel" data-wizard-step="2">
+                <legend>2. When are you planning to travel?</legend>
+                <p class="wizard-panel__lead">Dates are optional if you are still exploring seasons. If your dates are fixed, include both start and return dates.</p>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="{{ form.travel_start_date.id_for_label }}">Start Date</label>
+                        {{ form.travel_start_date }}
+                        {% for error in form.travel_start_date.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field">
+                        <label for="{{ form.travel_end_date.id_for_label }}">Return Date</label>
+                        {{ form.travel_end_date }}
+                        {% for error in form.travel_end_date.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field field--full">
+                        <label for="{{ form.date_flexibility.id_for_label }}">Date Flexibility *</label>
+                        {{ form.date_flexibility }}
+                        {% for error in form.date_flexibility.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- STEP 3: TRAVELLERS & ROOMS -->
+            <fieldset class="wizard-panel" data-wizard-step="3">
+                <legend>3. Who is travelling &amp; room preferences?</legend>
+                <p class="wizard-panel__lead">Help us match the right hotel rooms, transfers, and vehicle size for your group.</p>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="{{ form.number_of_adults.id_for_label }}">Adults (12+) *</label>
+                        {{ form.number_of_adults }}
+                        {% for error in form.number_of_adults.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field">
+                        <label for="{{ form.number_of_children.id_for_label }}">Children (2–11)</label>
+                        {{ form.number_of_children }}
+                        {% for error in form.number_of_children.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field">
+                        <label for="{{ form.number_of_infants.id_for_label }}">Infants (under 2)</label>
+                        {{ form.number_of_infants }}
+                        {% for error in form.number_of_infants.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field">
+                        <label for="{{ form.number_of_rooms.id_for_label }}">Rooms Needed (optional)</label>
+                        {{ form.number_of_rooms }}
+                        {% for error in form.number_of_rooms.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field field--full">
+                        <label for="{{ form.room_requirements.id_for_label }}">Accommodation &amp; room notes (optional)</label>
+                        {{ form.room_requirements }}
+                        {% for error in form.room_requirements.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- STEP 4: TRAVEL STYLE -->
+            <fieldset class="wizard-panel" data-wizard-step="4">
+                <legend>4. What style of journey fits you best?</legend>
+                <p class="wizard-panel__lead">Choose a travel style (optional) so our consultants tailor experiences and pace accordingly.</p>
+
+                <div class="style-grid">
+                    {% for value, label in form.fields.travel_style.choices %}
+                        {% if value %}
+                            <label class="style-option">
+                                <input type="radio" name="travel_style" value="{{ value }}" data-label="{{ label }}" {% if form.travel_style.value == value %}checked{% endif %}>
+                                <span>{{ label }}</span>
+                            </label>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                {% for error in form.travel_style.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+            </fieldset>
+
+            <!-- STEP 5: BUDGET & CURRENCY -->
+            <fieldset class="wizard-panel" data-wizard-step="5">
+                <legend>5. What is your estimated budget?</legend>
+                <p class="wizard-panel__lead">Completely optional. Providing a rough target helps us suggest realistic hotels and itineraries. If you enter an amount, select a currency too.</p>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="{{ form.budget_amount.id_for_label }}">Estimated Budget Amount</label>
+                        {{ form.budget_amount }}
+                        {% for error in form.budget_amount.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field">
+                        <label for="{{ form.budget_currency.id_for_label }}">Currency (3-letter code)</label>
+                        {{ form.budget_currency }}
+                        <div class="currency-presets wizard-js-only" aria-label="Quick currency selection">
+                            {% for code in currency_presets %}
+                                <button type="button" class="currency-chip" data-currency-preset="{{ code }}">{{ code }}</button>
+                            {% endfor %}
+                        </div>
+                        {% for error in form.budget_currency.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- STEP 6: CONTACT & CONSENT -->
+            <fieldset class="wizard-panel" data-wizard-step="6">
+                <legend>6. How should our team reach you?</legend>
+                <p class="wizard-panel__lead">Share your contact details so a consultant from our Karachi office can follow up with tailored options.</p>
+
+                <div class="wizard-summary wizard-js-only" id="wizardSummary" aria-live="polite"></div>
+
+                <div class="form-grid" style="margin-top: 20px;">
+                    <div class="field">
+                        <label for="{{ form.full_name.id_for_label }}">Full Name *</label>
+                        {{ form.full_name }}
+                        {% for error in form.full_name.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field">
+                        <label for="{{ form.phone.id_for_label }}">Phone / WhatsApp *</label>
+                        {{ form.phone }}
+                        {% for error in form.phone.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field field--full">
+                        <label for="{{ form.email.id_for_label }}">Email Address (optional)</label>
+                        {{ form.email }}
+                        {% for error in form.email.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="field field--full">
+                        <label for="{{ form.additional_requests.id_for_label }}">Additional Requirements (optional)</label>
+                        {{ form.additional_requests }}
+                        {% for error in form.additional_requests.errors %}<span class="field-error" role="alert">{{ error }}</span>{% endfor %}
+                    </div>
+                </div>
+
+                {% include "lets_travel_core/includes/consent_fields.html" with form=form %}
+            </fieldset>
+
+            <div class="wizard-step-error" id="wizardStepError" role="alert" aria-live="assertive"></div>
+
+            <div class="wizard-nav">
+                <button type="button" class="btn btn--outline-navy wizard-js-only" id="wizardBack">&larr; Back</button>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn--cyan wizard-js-only" id="wizardNext">Next Step &rarr;</button>
+                    <button type="submit" class="btn btn--cyan" id="wizardSubmit">Submit Custom Trip Enquiry &rarr;</button>
+                </div>
+            </div>
+
+            <p class="form-disclaimer">Submitting this planner does not confirm a booking or process payment. Availability and pricing are confirmed manually by our team.</p>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'lets_travel_core/custom_trip.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "lets_travel_core/base.html" %}
+
+{% block title %}Too Many Requests | Let's Travel & Tours{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block header_class %}is-solid{% endblock %}
+
+{% block content %}
+<section class="status-page">
+    <div class="status-card">
+        <span class="eyebrow eyebrow--center">Security Protection &middot; 429</span>
+        <h1>Please Wait a <span class="accent-dark">Moment.</span></h1>
+        <p>To protect our team from automated spam, we received too many submissions from your connection in a short time. Please try again in a few minutes or message us directly on WhatsApp.</p>
+        <div class="final-cta__actions">
+            <a href="{% url 'home' %}" class="btn btn--navy">Return Home</a>
+            <a href="{{ brand.whatsapp_url }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

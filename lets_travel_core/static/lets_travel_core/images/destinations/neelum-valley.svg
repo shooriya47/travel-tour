@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Neelum Valley, original destination illustration</title><desc id="desc">A mountain river winds between pine forests in Pakistan's Neelum Valley.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="river" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><path d="M0 379q210-115 410-6t300-3q125-68 250 3v247H0Z" fill="#17214b"/><path d="M0 432q210-85 405-4t555-20v212H0Z" fill="#0e7fc0"/>
+  <g fill="#080f26"><path d="m60 427 42-139 42 139zm79 5 31-102 33 102zm647-8 44-145 45 145zm88 2 33-108 36 108z"/></g>
+  <path d="M0 492q180-33 325 8t236 28q-115 39-225 28T0 583z" fill="url(#river)"/><path d="M0 519q166-22 309 12m205 15q111 9 232-27" fill="none" stroke="#7dd5f7" stroke-width="9"/>
+  <path d="M410 430q35 52 88 58m-26-65q34 33 84 34" fill="none" stroke="#f4f8fc" stroke-width="5" opacity=".8"/>
+</svg>

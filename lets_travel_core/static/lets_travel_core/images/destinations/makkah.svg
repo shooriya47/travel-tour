@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Makkah, original destination illustration</title><desc id="desc">The Kaaba stands in the Grand Mosque courtyard framed by the Abraj Al Bait skyline.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="760" cy="115" r="54" fill="#f4f8fc"/><path d="M0 418q220-30 480 0t480-8v210H0Z" fill="#dff3fc"/>
+  <g fill="#17214b" stroke="#080f26" stroke-width="5"><path d="M118 420V171h66v249zm-14-249 47-46 47 46z"/><path d="M183 420V220h46v200zm-10-200 33-34 33 34z"/><path d="M777 420V167h67v253zm-14-253 48-48 48 48z"/><path d="M728 420V224h46v196zm-10-196 33-33 33 33z"/></g>
+  <path d="M315 432V307l165-70 165 70v125z" fill="#080f26" stroke="#17214b" stroke-width="6"/><path d="M315 317h330v35H315Z" fill="#2ea0d9"/><path d="M0 450h960v170H0Z" fill="#f4f8fc"/>
+  <path d="M50 490q180-32 360 0t500-3M120 550q190-28 380 0t360-2" fill="none" stroke="#7dd5f7" stroke-width="5"/>
+</svg>

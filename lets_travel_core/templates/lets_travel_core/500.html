@@ -1,0 +1,19 @@
+{% extends "lets_travel_core/base.html" %}
+
+{% block title %}Temporary Error | Let's Travel & Tours{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block header_class %}is-solid{% endblock %}
+
+{% block content %}
+<section class="status-page">
+    <div class="status-card">
+        <span class="eyebrow eyebrow--center">Error 500</span>
+        <h1>Something Went <span class="accent-dark">Wrong.</span></h1>
+        <p>We ran into a temporary technical issue. Please try again shortly or reach our Karachi team directly on WhatsApp.</p>
+        <div class="final-cta__actions">
+            <a href="{% url 'home' %}" class="btn btn--navy">Return Home</a>
+            <a href="{{ brand.whatsapp_url }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

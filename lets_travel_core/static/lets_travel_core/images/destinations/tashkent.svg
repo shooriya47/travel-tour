@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Tashkent, original destination illustration</title><desc id="desc">A blue-domed madrasa and ornamental arch evoke Tashkent's historic architecture.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="770" cy="119" r="58" fill="#f4f8fc" opacity=".84"/><path d="M0 455h960v165H0Z" fill="#17214b"/>
+  <path d="M198 456V264l282-138 282 138v192z" fill="#f4f8fc" stroke="#17214b" stroke-width="6"/><path d="M359 245q121-178 242 0-121 68-242 0z" fill="#2ea0d9" stroke="#17214b" stroke-width="6"/><path d="M390 455V333q90-123 180 0v122z" fill="#0e7fc0" stroke="#17214b" stroke-width="6"/>
+  <path d="M220 268V139h36v317zm-10-129 28-75 28 75zm466 129V139h36v317zm-10-129 28-75 28 75z" fill="#dff3fc" stroke="#17214b" stroke-width="5"/>
+  <g fill="#7dd5f7"><path d="M279 300h45v45h-45zm358 0h45v45h-45zM279 367h45v45h-45zm358 0h45v45h-45z"/></g>
+  <path d="M0 482h960" stroke="#2ea0d9" stroke-width="9"/><path d="M145 526h670m-570 46h370" stroke="#7dd5f7" stroke-width="5" stroke-linecap="round"/>
+</svg>

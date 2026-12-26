@@ -1,0 +1,38 @@
+{% extends "lets_travel_core/base.html" %}
+
+{% block title %}Privacy Policy | Let's Travel & Tours{% endblock %}
+{% block meta_description %}How Let's Travel & Tours collects, protects, and uses customer enquiry information. Draft policy version 2026-12-v1.{% endblock %}
+{% block header_class %}is-solid{% endblock %}
+
+{% block content %}
+<section class="section section--ivory" style="padding-top: calc(var(--nav-height) + 52px);">
+    <div class="container" style="max-width: 820px;">
+        <div class="detail-card">
+            <span class="eyebrow">Legal &amp; Trust &middot; Version 2026-12-v1</span>
+            <h1 style="font-size: clamp(32px, 4vw, 44px); margin: 10px 0 18px;">Privacy Policy</h1>
+            <p style="margin-bottom: 18px;">Last updated: December 2026</p>
+
+            <h2>1. Information We Collect</h2>
+            <p style="margin-bottom: 18px;">When you submit an enquiry form on {{ brand.website }}, we collect only the details you choose to provide (such as your name, phone number, email address, destination preferences, travel dates, traveller counts, room preferences, and enquiry notes). We also record whether you acknowledged this Privacy Policy and whether you opted into optional marketing updates, along with the policy version shown.</p>
+
+            <h2>2. Why We Collect It (Enquiry vs. Optional Marketing)</h2>
+            <p style="margin-bottom: 18px;">Required details are used strictly to review your request, prepare travel quotations, and contact you via phone, email, or WhatsApp regarding that specific enquiry. Promotional or new-package marketing updates are sent <strong>only</strong> if you separately tick the optional marketing consent checkbox, and you may withdraw that consent at any time. We do not sell or rent customer personal information to third parties.</p>
+
+            <h2>3. WhatsApp &amp; External Links</h2>
+            <p style="margin-bottom: 18px;">When you choose to open a WhatsApp chat link, your message is handled under WhatsApp's own terms and privacy practices. Third-party flyer or source reference links open in a new tab and are governed by their respective sites.</p>
+
+            <h2>4. Data Retention &amp; Deletion Requests</h2>
+            <p style="margin-bottom: 18px;">Enquiry records are stored so our Karachi team can respond to your request and manage follow-up. <em>Note for owner/legal review: the specific retention duration and statutory archiving period should be confirmed by Let's Travel &amp; Tours management and legal counsel before final publication.</em> You may request access to, correction of, or deletion of your enquiry information by contacting us using the details below.</p>
+
+            <h2>5. Security &amp; Staff Access</h2>
+            <p style="margin-bottom: 18px;">Our website uses CSRF protection, strict Content Security Policy headers, per-IP rate limiting, honeypot spam checks, 8-hour staff sessions, and staff-only Django Admin access to help safeguard submitted records. Internal staff notes are never publicly displayed. Email alerts sent to staff avoid including unnecessary full personal message details.</p>
+
+            <h2>6. Enquiry vs. Confirmed Booking</h2>
+            <p style="margin-bottom: 18px;">Submitting a form on this site does not process payments or confirm reservations. All bookings, prices, visas, and availability are confirmed directly by our Karachi office team.</p>
+
+            <h2>7. Contact Us</h2>
+            <p>For privacy questions or deletion requests, contact {{ brand.name }} at <a href="mailto:{{ brand.email }}" style="color: var(--cyan-600); font-weight: 700;">{{ brand.email }}</a>, call <a href="{{ brand.phone_href }}" style="color: var(--cyan-600); font-weight: 700;">{{ brand.phone_display }}</a>, or visit {{ brand.address }}</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

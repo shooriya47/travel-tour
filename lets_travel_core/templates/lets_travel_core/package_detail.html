@@ -1,0 +1,168 @@
+{% extends "lets_travel_core/base.html" %}
+{% load static travel_extras %}
+
+{% block title %}{{ package.title }} | Let's Travel & Tours{% endblock %}
+{% block meta_description %}{% if package.short_description %}{{ package.short_description }}{% else %}Explore the {{ package.title }} tour package to {{ package.destination }} with Let's Travel & Tours.{% endif %}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">
+{% breadcrumb_schema request "Home" "/" "Packages" "/tour-packages/" package.title "" as bc_schema %}
+{{ bc_schema|json_script:"breadcrumb-jsonld" }}
+{% endblock %}
+
+{% block content %}
+{% with lead_img=package.primary_gallery_image dest_img=package.destination_page.primary_gallery_image url_img=package.image_url|safe_url dest_url=package.destination_page.image_url|safe_url has_local_photo=package.destination_page.slug|has_local_destination_photo %}
+<section class="package-hero {% if not lead_img and not url_img and not dest_img and not dest_url and not has_local_photo %}package-hero--no-photo{% endif %}" aria-labelledby="package-title">
+    {% if lead_img %}
+        <img class="package-hero__image" src="{{ lead_img.image.url }}" alt="{{ lead_img.alt_text }}" fetchpriority="high" width="1600" height="900">
+    {% elif url_img %}
+        <img class="package-hero__image" src="{{ url_img }}" alt="{{ package.title }} in {{ package.destination }}" fetchpriority="high">
+    {% elif dest_img %}
+        <img class="package-hero__image" src="{{ dest_img.image.url }}" alt="{{ dest_img.alt_text }}" fetchpriority="high" width="1600" height="900">
+    {% elif package.destination_page and has_local_photo %}
+        {% with photo_1200="lets_travel_core/images/travel/destinations/"|add:package.destination_page.slug|add:"-1200.webp" photo_1920="lets_travel_core/images/travel/destinations/"|add:package.destination_page.slug|add:"-1920.webp" %}
+            <img class="package-hero__image" src="{% static photo_1920 %}" srcset="{% static photo_1200 %} 1200w, {% static photo_1920 %} 1920w" sizes="100vw" alt="{{ package.destination_page.name }}, {{ package.destination_page.country }} destination photograph" fetchpriority="high" width="1920" height="1080">
+        {% endwith %}
+    {% elif dest_url %}
+        <img class="package-hero__image" src="{{ dest_url }}" alt="{{ package.destination_page.name }}" fetchpriority="high">
+    {% endif %}
+    <div class="package-hero__scrim" aria-hidden="true"></div>
+    <div class="container package-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span>
+            <a href="{% url 'package_catalogue' %}">Packages</a>
+            {% if package.destination_page and package.destination_page.is_active %}<span aria-hidden="true">/</span><a href="{% url 'destination_detail' package.destination_page.slug %}">{{ package.destination_page.name }}</a>{% endif %}
+            <span aria-hidden="true">/</span><span class="breadcrumb__current" aria-current="page">{{ package.title }}</span>
+        </nav>
+        <div class="package-hero__copy">
+            <span class="eyebrow eyebrow--light eyebrow--rule">{{ package.destination }}{% if package.destination_page %}, {{ package.destination_page.country }}{% endif %}{% if package.star_rating %} &middot; {{ package.star_rating|star_string }}{% endif %}</span>
+            <h1 id="package-title">{{ package.title }}</h1>
+            {% if package.short_description %}<p class="package-hero__lead">{{ package.short_description }}</p>{% endif %}
+            <div class="package-hero__facts" aria-label="Package summary">
+                {% if package.duration_days or package.nights %}<span>{% if package.duration_days %}{{ package.duration_days }} days{% endif %}{% if package.duration_days and package.nights %}<span aria-hidden="true"> · </span>{% endif %}{% if package.nights %}{{ package.nights }} nights{% endif %}</span>{% endif %}
+                {% if package.cities %}<span>{{ package.cities }}</span>{% endif %}
+                <span>{{ package.get_category_display }}</span>
+            </div>
+            <div class="package-hero__actions">
+                <a href="{{ brand.whatsapp_url }}?text=I%20am%20interested%20in%20{{ package.title|urlencode }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">Enquire about this package <span aria-hidden="true">→</span></a>
+                <a href="#package-details" class="btn btn--outline-light">Explore package details</a>
+            </div>
+        </div>
+        {% if not lead_img and not url_img and not dest_img and not dest_url and not has_local_photo %}
+            <p class="package-hero__photo-note">Package photography is not yet available.</p>
+        {% elif lead_img %}
+            <p class="package-hero__photo-note">Photo: {{ lead_img.source_creator|default:"Source credited" }} &middot; {{ lead_img.licence_name }} &middot; <a href="{{ lead_img.source_url }}" target="_blank" rel="noopener noreferrer">source</a></p>
+        {% endif %}
+    </div>
+</section>
+{% endwith %}
+
+<section class="section package-content" id="package-details">
+    <div class="container package-content__layout">
+        <div class="package-content__main">
+            <article class="detail-card package-overview">
+                <span class="eyebrow eyebrow--rule">Your journey</span>
+                <h2>Package overview</h2>
+                {% if package.description %}<div class="package-copy">{{ package.description|linebreaks }}</div>{% else %}<p class="package-copy package-copy--empty">More package details are being prepared. Contact our team for information about this journey.</p>{% endif %}
+            </article>
+
+            {% if gallery_images|length > 1 %}
+            <article class="detail-card">
+                <span class="eyebrow eyebrow--rule">Photographs</span>
+                <h2>Package gallery</h2>
+                <div class="destination-gallery__grid">
+                    {% for item in gallery_images %}
+                        <figure>
+                            <img src="{{ item.image.url }}" alt="{{ item.alt_text }}" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>Photo: {{ item.source_creator|default:"Source credited" }} &middot; {{ item.licence_name }}{% if item.source_url %} &middot; <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">source</a>{% endif %}</figcaption>
+                        </figure>
+                    {% endfor %}
+                </div>
+            </article>
+            {% endif %}
+
+            <article class="detail-card">
+                <span class="eyebrow eyebrow--rule">At a glance</span>
+                <h2>Package details</h2>
+                <div class="info-grid package-info-grid">
+                    <div class="info-tile"><span>Destination</span><strong>{{ package.destination }}{% if package.destination_page %}, {{ package.destination_page.country }}{% endif %}</strong></div>
+                    {% if package.duration_days or package.nights %}<div class="info-tile"><span>Duration</span><strong>{% if package.duration_days %}{{ package.duration_days }} days{% endif %}{% if package.duration_days and package.nights %} / {% endif %}{% if package.nights %}{{ package.nights }} nights{% endif %}</strong></div>{% endif %}
+                    <div class="info-tile"><span>Category</span><strong>{{ package.get_category_display }}</strong></div>
+                    {% if package.star_rating %}<div class="info-tile"><span>Hotel Category</span><strong>{{ package.star_rating }} Star</strong></div>{% endif %}
+                    {% if package.cities %}<div class="info-tile package-info-grid__wide"><span>Cities</span><strong>{{ package.cities }}</strong></div>{% endif %}
+                    {% if package.validity_start or package.validity_end %}
+                        <div class="info-tile package-info-grid__wide">
+                            <span>{{ package.validity_label|default:"Package validity" }}</span>
+                            <strong>{% if package.validity_start %}{{ package.validity_start|date:"d M Y" }}{% endif %}{% if package.validity_start and package.validity_end %} – {% endif %}{% if package.validity_end %}{{ package.validity_end|date:"d M Y" }}{% endif %}</strong>
+                        </div>
+                    {% endif %}
+                    {% if package.price_verified_at %}
+                        <div class="info-tile package-info-grid__wide"><span>Price last verified</span><strong>{{ package.price_verified_at|date:"d M Y" }}</strong></div>
+                    {% endif %}
+                </div>
+            </article>
+
+            {% if itinerary_days %}
+                <article class="detail-card package-copy-card">
+                    <span class="eyebrow eyebrow--rule">Day by day</span>
+                    <h2>Itinerary</h2>
+                    <ol class="itinerary-timeline">
+                        {% for day in itinerary_days %}
+                            <li class="itinerary-step">
+                                <span class="itinerary-step__day">Day {{ day.day_number }}</span>
+                                <div class="itinerary-step__body">
+                                    <h3>{{ day.title }}</h3>
+                                    {% if day.location %}<small class="itinerary-step__loc">{{ day.location }}</small>{% endif %}
+                                    {% if day.description %}<p>{{ day.description|linebreaksbr }}</p>{% endif %}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                </article>
+            {% elif package.itinerary %}
+                <article class="detail-card package-copy-card"><span class="eyebrow eyebrow--rule">Planned route</span><h2>Itinerary</h2><div class="package-copy">{{ package.itinerary|linebreaks }}</div></article>
+            {% endif %}
+
+            {% if package.inclusions %}<article class="detail-card package-copy-card"><span class="eyebrow eyebrow--rule">Included</span><h2>What's included</h2><div class="package-copy">{{ package.inclusions|linebreaks }}</div></article>{% endif %}
+            {% if package.exclusions %}<article class="detail-card package-copy-card"><span class="eyebrow eyebrow--rule">Please note</span><h2>What's not included</h2><div class="package-copy">{{ package.exclusions|linebreaks }}</div></article>{% endif %}
+
+            {% with safe_flyer=package.flyer_url|safe_url %}{% if safe_flyer %}
+                <article class="detail-card package-flyer"><div><span class="eyebrow eyebrow--rule">More information</span><h2>Package flyer</h2><p>Open the package flyer for its published details.</p></div><a href="{{ safe_flyer }}" class="btn btn--navy" target="_blank" rel="noopener noreferrer">View flyer <span aria-hidden="true">↗</span></a></article>
+            {% endif %}{% endwith %}
+
+            {% if content_sources %}
+                <article class="detail-card">
+                    <span class="eyebrow eyebrow--rule">Verification</span>
+                    <h2>Content sources</h2>
+                    <ul class="source-list">
+                        {% for src in content_sources %}
+                            <li><a href="{{ src.source_url }}" target="_blank" rel="noopener noreferrer">{{ src.title }}</a>{% if src.publisher %} &middot; {{ src.publisher }}{% endif %} &middot; reviewed {{ src.reviewed_on|date:"d M Y" }}</li>
+                        {% endfor %}
+                    </ul>
+                </article>
+            {% endif %}
+        </div>
+
+        <aside class="package-price-panel" aria-label="Package price and enquiry">
+            <span class="package-price-panel__label">Package price</span>
+            {% if package.display_price_active %}
+                <p class="package-price-panel__amount">{{ package.currency }} {{ package.price_from|format_price }}</p>
+                <p class="package-price-panel__basis">
+                    {% if package.price_basis %}{{ package.get_price_basis_display }}. {% endif %}
+                    Starting price{% if package.duration_days or package.nights %} for the listed package duration{% endif %}. Final quotation is confirmed by the travel team.
+                </p>
+            {% elif package.has_expired_price %}
+                <p class="package-price-panel__amount package-price-panel__amount--request">Price on Request</p>
+                <p class="package-price-panel__basis">The previous quotation expired on {{ package.validity_end|date:"d M Y" }}. Request a fresh quote from our travel team.</p>
+            {% else %}
+                <p class="package-price-panel__amount package-price-panel__amount--request">Price on Request</p>
+                <p class="package-price-panel__basis">Contact the travel team for a current quotation.</p>
+            {% endif %}
+            <a href="{{ brand.whatsapp_url }}?text=I%20am%20interested%20in%20{{ package.title|urlencode }}" class="btn btn--cyan btn--block" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span aria-hidden="true">→</span></a>
+            <a href="{% url 'custom_trip_wizard' %}{% if package.destination_page %}?destination={{ package.destination_page.slug }}{% endif %}" class="btn btn--outline-light btn--block">Customize this trip</a>
+            <a href="{% url 'package_catalogue' %}" class="package-price-panel__back">Explore more packages</a>
+        </aside>
+    </div>
+</section>
+
+{% if related_packages %}<section class="section section--ivory package-related" aria-labelledby="related-title"><div class="container"><div class="section-header"><div><span class="eyebrow eyebrow--rule">More journeys</span><h2 id="related-title">Explore other <span class="accent-dark">packages.</span></h2></div></div><div class="pkg-grid">{% for item in related_packages %}{% include "lets_travel_core/includes/package_card.html" with package=item %}{% endfor %}</div></div></section>{% endif %}
+{% endblock %}

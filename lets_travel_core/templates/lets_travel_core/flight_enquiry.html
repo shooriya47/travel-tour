@@ -1,0 +1,141 @@
+{% extends "lets_travel_core/base.html" %}
+
+{% block title %}Flight Enquiry | Let's Travel & Tours{% endblock %}
+{% block meta_description %}Request domestic and international flight quotations with Let's Travel & Tours, Karachi.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--compact service-hero service-hero--flight">
+    <div class="container">
+        <div class="page-hero__content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <span aria-hidden="true">&rsaquo;</span>
+                <span class="breadcrumb__current">Flight Enquiry</span>
+            </nav>
+            <span class="eyebrow eyebrow--light eyebrow--rule">Ticketing Desk</span>
+            <h1>Flight <span class="accent">Enquiry.</span></h1>
+            <p>Request domestic or international one-way, return, and multi-city flight quotations. Our consultants respond with available options.</p>
+        </div>
+    </div>
+</section>
+
+<div class="form-shell">
+    <div class="form-card">
+        <div class="form-card__head">
+            <span class="eyebrow">Flight Services</span>
+            <h2>Plan Your Flight</h2>
+            <p>Complete the details below and our travel team will contact you with available fares.</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="form-alert" role="alert" aria-live="polite">
+                <strong>Please correct the highlighted fields below.</strong>
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'flight_enquiry' %}" novalidate>
+            {% csrf_token %}
+            {{ form.website }}
+
+            <h3 class="form-section-title">Journey Type</h3>
+            <div class="field">
+                <label for="{{ form.trip_type.id_for_label }}">Trip Type *</label>
+                {{ form.trip_type }}
+                {% for error in form.trip_type.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <h3 class="form-section-title">Your Route</h3>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="{{ form.origin.id_for_label }}">From / Departure City *</label>
+                    {{ form.origin }}
+                    {% for error in form.origin.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.destination.id_for_label }}">To / Destination City *</label>
+                    {{ form.destination }}
+                    {% for error in form.destination.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.departure_date.id_for_label }}">Departure Date *</label>
+                    {{ form.departure_date }}
+                    {% for error in form.departure_date.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+            </div>
+
+            <div class="conditional-box" id="return-section">
+                <div class="field">
+                    <label for="{{ form.return_date.id_for_label }}">Return Date *</label>
+                    {{ form.return_date }}
+                    {% for error in form.return_date.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+            </div>
+
+            <div class="conditional-box" id="multi-city-section">
+                <div class="field">
+                    <label for="{{ form.multi_city_routes.id_for_label }}">Additional City Routes *</label>
+                    {{ form.multi_city_routes }}
+                    {% for error in form.multi_city_routes.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                    <span class="field-help">Enter each additional stop/route on a separate line.</span>
+                </div>
+            </div>
+
+            <h3 class="form-section-title">Passengers &amp; Cabin</h3>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="{{ form.number_of_adults.id_for_label }}">Adults *</label>
+                    {{ form.number_of_adults }}
+                    {% for error in form.number_of_adults.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.number_of_children.id_for_label }}">Children</label>
+                    {{ form.number_of_children }}
+                    {% for error in form.number_of_children.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.number_of_infants.id_for_label }}">Infants</label>
+                    {{ form.number_of_infants }}
+                    {% for error in form.number_of_infants.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.cabin_class.id_for_label }}">Cabin Class *</label>
+                    {{ form.cabin_class }}
+                    {% for error in form.cabin_class.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+            </div>
+
+            <h3 class="form-section-title">Contact Details</h3>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="{{ form.full_name.id_for_label }}">Full Name *</label>
+                    {{ form.full_name }}
+                    {% for error in form.full_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.phone.id_for_label }}">Phone Number *</label>
+                    {{ form.phone }}
+                    {% for error in form.phone.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field field--full">
+                    <label for="{{ form.email.id_for_label }}">Email Address</label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="field field--full">
+                    <label for="{{ form.message.id_for_label }}">Additional Requirements</label>
+                    {{ form.message }}
+                    {% for error in form.message.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+            </div>
+
+            {% include "lets_travel_core/includes/consent_fields.html" with form=form %}
+
+            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit Flight Enquiry &rarr;</button>
+            <p class="form-disclaimer">This is an enquiry, not a confirmed flight booking. Our team will contact you with available options.</p>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

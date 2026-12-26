@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Dubai, original destination illustration</title><desc id="desc">The Burj Khalifa stands above Dubai's modern skyline and waterfront.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2ea0d9"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#7dd5f7"/><stop offset="1" stop-color="#17214b"/></linearGradient></defs>
+  <rect width="960" height="620" fill="url(#sky)"/><circle cx="780" cy="124" r="61" fill="#f4f8fc" opacity=".9"/><path d="M0 430q220-55 470 0t490-10v200H0Z" fill="#dff3fc"/>
+  <path d="M456 430 477 92l18-49 14 49 18 338z" fill="#f4f8fc" stroke="#17214b" stroke-width="6"/><path d="M474 180h39m-43 60h47m-51 65h55m-60 67h65" stroke="#2ea0d9" stroke-width="9"/>
+  <g fill="#17214b" stroke="#080f26" stroke-width="4"><path d="M205 430V292l44-38 45 38v138zm91 0V330l37-25 37 25v100zm330 0V286l46-41 46 41v144zm97 0V327l37-26 38 26v103z"/></g>
+  <path d="M0 459h960v161H0Z" fill="url(#sea)"/><path d="M110 500h230m155 28h245m-535 36h175m200 32h170" stroke="#7dd5f7" stroke-width="5" stroke-linecap="round"/>
+</svg>

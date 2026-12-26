@@ -1,0 +1,10 @@
+{% load static travel_extras %}
+{% with photo_1200="lets_travel_core/images/travel/destinations/"|add:destination.slug|add:"-1200.webp" photo_1920="lets_travel_core/images/travel/destinations/"|add:destination.slug|add:"-1920.webp" has_local_photo=destination.slug|has_local_destination_photo %}
+  {% if lead_image %}
+    <img src="{{ lead_image.image.url }}" alt="{{ lead_image.alt_text }}" loading="{{ photo_loading|default:'lazy' }}" decoding="async" width="1200" height="800">
+  {% elif has_local_photo %}
+    <img src="{% static photo_1200 %}" srcset="{% static photo_1200 %} 1200w, {% static photo_1920 %} 1920w" sizes="{{ photo_sizes|default:'(min-width: 1024px) 33vw, 100vw' }}" alt="{{ destination.name }}, {{ destination.country }} travel photograph" loading="{{ photo_loading|default:'lazy' }}" decoding="async" width="1200" height="800">
+  {% else %}
+    <span class="destination-card__fallback" role="img" aria-label="Photography is not yet available for {{ destination.name }}, {{ destination.country }}"><span aria-hidden="true">Discover</span><small>Photography is being prepared</small></span>
+  {% endif %}
+{% endwith %}

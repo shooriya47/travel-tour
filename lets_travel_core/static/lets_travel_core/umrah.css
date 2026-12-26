@@ -1,0 +1,115 @@
+/* Dedicated Umrah experience — Official Cyan/Navy Brand System */
+.umrah-options-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+.umrah-option-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.umrah-option-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+    color: var(--cyan-300);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+.umrah-option-card h3 { font-size: 24px; color: var(--navy-900); }
+.umrah-option-card p { font-size: 14px; color: var(--muted); flex: 1; }
+.umrah-option-card a { font-size: 13px; font-weight: 800; color: var(--cyan-600); margin-top: 8px; }
+
+.sharing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.sharing-card {
+    background: var(--ice-50);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+}
+.sharing-card strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--navy-900);
+    margin-bottom: 4px;
+}
+.sharing-card span {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan-600);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.sharing-card p { font-size: 13px; color: var(--muted); }
+
+.faq-list {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.faq-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+.faq-item summary {
+    padding: 18px 22px;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--navy-900);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+    content: "+";
+    font-size: 22px;
+    color: var(--cyan-600);
+    font-weight: 400;
+}
+.faq-item[open] summary::after { content: "−"; }
+.faq-item__body {
+    padding: 0 22px 20px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.umrah-holy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+@media (max-width: 960px) {
+    .umrah-options-grid { grid-template-columns: 1fr; }
+    .sharing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .umrah-holy-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .sharing-grid { grid-template-columns: 1fr; }
+}
