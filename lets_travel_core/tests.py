@@ -86,7 +86,7 @@ class PublicSiteRegressionTests(TestCase):
 
     def test_shared_shell_links_and_reduced_motion_hook(self):
         response = self.client.get(reverse("home"))
-        self.assertContains(response, "Skip to content")
+        self.assertContains(response, "Skip to main content")
         self.assertContains(response, 'aria-label="Primary navigation"')
         self.assertContains(response, "lets_travel_core/style.css")
         from django.conf import settings

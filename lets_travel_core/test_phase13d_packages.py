@@ -63,7 +63,7 @@ class PackageCatalogueTests(TestCase):
         self.assertEqual(international_response.status_code, 200)
         self.assertContains(international_response, "Dubai Explorer")
         self.assertEqual(pakistan_response.status_code, 200)
-        self.assertContains(pakistan_response, "No active packages published here yet")
+        self.assertContains(pakistan_response, "Pakistan trips, planned individually")
         self.assertNotContains(pakistan_response, "Dubai Explorer")
 
     def test_country_destination_category_and_search_filters(self):
@@ -85,7 +85,7 @@ class PackageCatalogueTests(TestCase):
         self.dubai_package.is_active = False
         self.dubai_package.save(update_fields=["is_active"])
         response = self.client.get(reverse("international_packages"))
-        self.assertContains(response, "No active packages published here yet")
+        self.assertContains(response, "International trips, planned individually")
         self.assertNotContains(response, "Dubai Explorer")
         self.assertEqual(
             self.client.get(reverse("package_detail", args=["dubai-explorer"])).status_code,
@@ -98,7 +98,7 @@ class PackageCatalogueTests(TestCase):
         self.assertContains(response, reverse("international_packages"))
         self.assertContains(response, reverse("home") + "#contact")
         self.assertContains(response, "International Tours")
-        self.assertContains(response, "Destination inspiration pages do not confirm a package")
+        self.assertContains(response, "We confirm the final price and availability when you enquire")
         self.assertContains(response, reverse("destination_detail", args=["dubai"]))
         self.assertContains(response, reverse("country_detail", args=[self.uae.slug]))
 
