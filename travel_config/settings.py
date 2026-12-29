@@ -402,6 +402,12 @@ LOGGING = {
         },
     },
     "loggers": {
+        # Unhandled errors, so a 500 page always leaves a traceback in the host's logs
+        "django.request": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": False,
+        },
         "django.security": {
             "handlers": ["console"],
             "level": "WARNING",
