@@ -284,4 +284,57 @@
     tripType.addEventListener("change", syncTripFields);
     syncTripFields();
   }
+
+  // 5. Homepage search tabs. Without JavaScript each tab is a plain link to its form page.
+  document.querySelectorAll("[data-finder]").forEach((finder) => {
+    const tabs = Array.from(finder.querySelectorAll('[role="tab"]'));
+    const select = (tab, moveFocus) => {
+      tabs.forEach((other) => {
+        const isCurrent = other === tab;
+        other.setAttribute("aria-selected", String(isCurrent));
+        other.tabIndex = isCurrent ? 0 : -1;
+        document.getElementById(other.getAttribute("aria-controls")).hidden = !isCurrent;
+      });
+      if (moveFocus) tab.focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+      tab.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        select(tab, false);
+      });
+      tab.addEventListener("keydown", (event) => {
+        const next = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+          " ": index,
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(tabs[next], true);
+      });
+    });
+  });
+
+  // 6. A return, check-out or end date can never be before the first date.
+  [
+    ["departure_date", "return_date"],
+    ["check_in_date", "check_out_date"],
+    ["travel_start_date", "travel_end_date"],
+  ].forEach(([startName, endName]) => {
+    document.querySelectorAll(`input[type="date"][name="${startName}"]`).forEach((start) => {
+      const end = start.form && start.form.elements[endName];
+      if (!end) return;
+      const earliest = end.min;
+      const sync = () => {
+        end.min = start.value || earliest;
+        if (end.value && end.value < end.min) end.value = "";
+      };
+      start.addEventListener("change", sync);
+      if (start.value) end.min = start.value;
+    });
+  });
 })();

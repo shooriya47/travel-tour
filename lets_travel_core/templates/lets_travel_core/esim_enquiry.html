@@ -9,21 +9,20 @@
     <div class="container">
         <div class="page-hero__content">
             {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Worldwide eSIMs" section_label="Services" section_url=home_url|add:"#services" only %}
-            <span class="eyebrow eyebrow--light eyebrow--rule">Global Connectivity</span>
             <h1>Worldwide <span class="accent">eSIMs</span></h1>
             <p>Stay connected abroad without roaming surprises. Share your destination, travel dates, and data allowance requirements.</p>
         </div>
     </div>
 </section>
 
-<div class="form-shell">
+<div class="form-shell form-shell--with-aside">
     <div class="form-card">
         <div class="form-card__head">
-            <span class="eyebrow">eSIM Services</span>
             <h2>Request an International eSIM</h2>
             <p>Fields marked with * are required.</p>
         </div>
 
+        {% if is_prefilled %}<p class="form-note" role="status">We have filled in your trip details. Check them and add your name and phone number.</p>{% endif %}
         {% if form.errors %}
             <div class="form-alert" role="alert" aria-live="polite">
                 <strong>Please correct the highlighted fields below.</strong>
@@ -54,6 +53,7 @@
             <p class="form-disclaimer">Our team will confirm plan compatibility, pricing, and activation instructions.</p>
         </form>
     </div>
+    {% include "lets_travel_core/includes/enquiry_aside.html" %}
 </div>
 
 {% endblock %}

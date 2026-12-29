@@ -30,13 +30,19 @@
 ## Design
 
 - Header: logo, pill menu, phone and email, "Plan a trip" button, and wide menus for Tourism and Services.
-- Homepage: a trip finder opens the planner with the visitor's choices already filled in. Main services use photos.
+- Homepage search: tabs for Flights, Umrah, Holidays, Visas and Hotels. Each opens its own form with the details already
+  filled in. Only travel details go in the address, never names or phone numbers.
+- Destination cards are photo-led. On phones the homepage row swipes sideways.
+- Destination pages link to flights, hotels, visas and eSIMs for that place, and suggest four other places.
+- Service forms sit beside "What happens next" and the contact details.
+- WhatsApp buttons open with a message about the page the visitor is on.
+- Common questions on the homepage repeat what the Terms already say. Change both together.
 - Type: Archivo for headings and Manrope for text, both served from this site instead of Google.
 
 ## Putting it live
 
-Check first which server answers for www.letstravels.com. A push to `main` starts a Vercel build, but that does not
-update the site if the domain points to another host. Without a terminal, the destination text can be updated in
+The domain stays on Spaceship (cPanel), so www.letstravels.com changes only when the files there are updated. A push to
+`main` updates the preview at https://travel-tour-plum.vercel.app, which has its own database. Without a terminal, the destination text can be updated in
 Django Admin: Destinations, select all, "Use the new website text". On a cPanel host:
 
 1. Back up the live database and the current site files.

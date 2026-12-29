@@ -10,7 +10,6 @@
     <div class="container">
         <div class="page-hero__content">
             {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Visa Assistance" section_label="Services" section_url=home_url|add:"#services" only %}
-            <span class="eyebrow eyebrow--light eyebrow--rule">Travel Beyond Borders</span>
             <h1>Visa <span class="accent">Assistance</span></h1>
             <p>Tell us your nationality and destination country. Our visa consultants will guide you through requirements, documents, and next steps.</p>
         </div>
@@ -41,14 +40,14 @@
 </section>
 {% endif %}
 
-<div class="form-shell" {% if visa_countries %}style="margin-top: 24px;"{% endif %}>
+<div class="form-shell form-shell--with-aside" {% if visa_countries %}style="margin-top: 24px;"{% endif %}>
     <div class="form-card">
         <div class="form-card__head">
-            <span class="eyebrow">Visa Services</span>
             <h2>Submit Your Visa Enquiry</h2>
             <p>Share your travel details below so our team can prepare an accurate requirement checklist.</p>
         </div>
 
+        {% if is_prefilled %}<p class="form-note" role="status">We have filled in your trip details. Check them and add your name and phone number.</p>{% endif %}
         {% if form.errors %}
             <div class="form-alert" role="alert" aria-live="polite">
                 <strong>Please correct the highlighted fields below.</strong>
@@ -131,6 +130,7 @@
             <p class="form-disclaimer">Visa approval is solely at the discretion of the respective embassy or consulate.</p>
         </form>
     </div>
+    {% include "lets_travel_core/includes/enquiry_aside.html" %}
 </div>
 
 {% endblock %}

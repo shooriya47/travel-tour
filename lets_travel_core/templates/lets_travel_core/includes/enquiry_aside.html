@@ -1,0 +1,17 @@
+{# Beside every service form: what happens after sending, and how to talk to a person instead. #}
+<aside class="enquiry-aside" aria-label="How we help">
+    <h2>What happens next</h2>
+    <ol class="enquiry-steps">
+        <li>Our Karachi team reads your enquiry and checks the options.</li>
+        <li>We contact you with the options and answer your questions.</li>
+        <li>You decide. Nothing is booked until you agree.</li>
+    </ol>
+    <h2>Prefer to talk?</h2>
+    <a class="btn btn--whatsapp btn--block" href="{{ whatsapp_page_url }}" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+    <ul class="enquiry-contacts">
+        <li><a href="{{ brand.phone_href }}">{{ brand.phone_display }}</a></li>
+        <li><a href="{{ brand.landline_href }}">{{ brand.landline_display }}</a></li>
+        <li><a href="mailto:{{ brand.email }}">{{ brand.email }}</a></li>
+        <li>{{ brand.street_address }}, {{ brand.address_locality }}<br><a href="{{ brand.directions_url }}" target="_blank" rel="noopener noreferrer">Get directions</a></li>
+    </ul>
+</aside>

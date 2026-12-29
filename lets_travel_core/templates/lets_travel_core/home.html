@@ -14,22 +14,69 @@
             <h1 id="hero-title">Flights, visas, Umrah and holidays, arranged from Karachi</h1>
             <p class="hero-lead">Tell us where you want to go. Our team checks the options, prepares a quotation and answers your questions before you book.</p>
         </div>
-        <form class="trip-finder" method="get" action="{% url 'custom_trip_wizard' %}" aria-label="Start planning a trip">
-            <label>Where to?
-                <select name="destination">
-                    <option value="">I need ideas</option>
-                    <optgroup label="Pakistan">{% for d in finder_destinations %}{% if d.region == 'pakistan' %}<option value="{{ d.slug }}">{{ d.name }}</option>{% endif %}{% endfor %}</optgroup>
-                    <optgroup label="International">{% for d in finder_destinations %}{% if d.region != 'pakistan' %}<option value="{{ d.slug }}">{{ d.name }}, {{ d.country }}</option>{% endif %}{% endfor %}</optgroup>
-                </select>
-            </label>
-            <label>What kind of trip?
-                <select name="style">
-                    <option value="">Not sure yet</option>
-                    {% for value, label in finder_styles %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
-                </select>
-            </label>
-            <button type="submit" class="btn btn--cyan">Start planning</button>
-        </form>
+        <div class="finder" data-finder>
+            <div class="finder__tabs" role="tablist" aria-label="What are you looking for?">
+                <a role="tab" id="finder-tab-flights" aria-controls="finder-flights" aria-selected="true" href="{% url 'flight_enquiry' %}">Flights</a>
+                <a role="tab" id="finder-tab-umrah" aria-controls="finder-umrah" aria-selected="false" href="{% url 'umrah_enquiry' %}">Umrah</a>
+                <a role="tab" id="finder-tab-holidays" aria-controls="finder-holidays" aria-selected="false" href="{% url 'custom_trip_wizard' %}">Holidays</a>
+                <a role="tab" id="finder-tab-visas" aria-controls="finder-visas" aria-selected="false" href="{% url 'visa_enquiry' %}">Visas</a>
+                <a role="tab" id="finder-tab-hotels" aria-controls="finder-hotels" aria-selected="false" href="{% url 'hotel_enquiry' %}">Hotels</a>
+            </div>
+
+            <div class="finder__panel" role="tabpanel" id="finder-flights" aria-labelledby="finder-tab-flights">
+                <form class="trip-finder trip-finder--4" method="get" action="{% url 'flight_enquiry' %}">
+                    <label>From<input type="text" name="origin" value="Karachi" maxlength="150" list="finder-cities" autocomplete="off" required></label>
+                    <label>To<input type="text" name="destination" maxlength="150" list="finder-cities" autocomplete="off" placeholder="City or airport" required></label>
+                    <label>Leaving<input type="date" name="departure_date" min="{{ today }}" required></label>
+                    <label><span>Return (optional)</span><input type="date" name="return_date" min="{{ today }}"></label>
+                    <button type="submit" class="btn btn--cyan">Ask for fares</button>
+                </form>
+            </div>
+            <div class="finder__panel" role="tabpanel" id="finder-umrah" aria-labelledby="finder-tab-umrah" hidden>
+                <form class="trip-finder trip-finder--3" method="get" action="{% url 'umrah_enquiry' %}#umrah-form">
+                    <label>Leaving<input type="date" name="preferred_departure_date" min="{{ today }}" required></label>
+                    <label>Adults<input type="number" name="number_of_adults" value="2" min="1" max="99" inputmode="numeric" required></label>
+                    <label>Room<select name="room_sharing">{% for value, label in finder_rooms %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
+                    <button type="submit" class="btn btn--cyan">Plan my Umrah</button>
+                </form>
+            </div>
+            <div class="finder__panel" role="tabpanel" id="finder-holidays" aria-labelledby="finder-tab-holidays" hidden>
+                <form class="trip-finder" method="get" action="{% url 'custom_trip_wizard' %}">
+                    <label>Where to?
+                        <select name="destination">
+                            <option value="">I need ideas</option>
+                            <optgroup label="Pakistan">{% for d in finder_destinations %}{% if d.region == 'pakistan' %}<option value="{{ d.slug }}">{{ d.name }}</option>{% endif %}{% endfor %}</optgroup>
+                            <optgroup label="International">{% for d in finder_destinations %}{% if d.region != 'pakistan' %}<option value="{{ d.slug }}">{{ d.name }}, {{ d.country }}</option>{% endif %}{% endfor %}</optgroup>
+                        </select>
+                    </label>
+                    <label>What kind of trip?
+                        <select name="style">
+                            <option value="">Not sure yet</option>
+                            {% for value, label in finder_styles %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                    </label>
+                    <button type="submit" class="btn btn--cyan">Plan my trip</button>
+                </form>
+            </div>
+            <div class="finder__panel" role="tabpanel" id="finder-visas" aria-labelledby="finder-tab-visas" hidden>
+                <form class="trip-finder trip-finder--3" method="get" action="{% url 'visa_enquiry' %}">
+                    <label>Country<input type="text" name="destination_country" maxlength="100" list="finder-countries" autocomplete="off" placeholder="Where are you going?" required></label>
+                    <label>Reason<select name="travel_purpose">{% for value, label in finder_purposes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
+                    <label>Applicants<input type="number" name="number_of_applicants" value="1" min="1" max="99" inputmode="numeric" required></label>
+                    <button type="submit" class="btn btn--cyan">Get visa help</button>
+                </form>
+            </div>
+            <div class="finder__panel" role="tabpanel" id="finder-hotels" aria-labelledby="finder-tab-hotels" hidden>
+                <form class="trip-finder trip-finder--3" method="get" action="{% url 'hotel_enquiry' %}">
+                    <label>City or hotel<input type="text" name="destination" maxlength="150" list="finder-cities" autocomplete="off" placeholder="Where will you stay?" required></label>
+                    <label>Check in<input type="date" name="check_in_date" min="{{ today }}" required></label>
+                    <label>Check out<input type="date" name="check_out_date" min="{{ today }}" required></label>
+                    <button type="submit" class="btn btn--cyan">Ask for rooms</button>
+                </form>
+            </div>
+            <datalist id="finder-cities"><option value="Karachi"><option value="Lahore"><option value="Islamabad"><option value="Skardu"><option value="Jeddah">{% for d in finder_destinations %}{% if d.region != 'pakistan' %}<option value="{{ d.name }}">{% endif %}{% endfor %}</datalist>
+            <datalist id="finder-countries">{% for c in finder_countries %}<option value="{{ c.name }}">{% endfor %}</datalist>
+        </div>
     </div>
 </section>
 
@@ -102,38 +149,43 @@
     </div>
 </section>
 
-<!-- FEATURED TOUR PACKAGES (Dark navy catalog cards) -->
-<section class="section section--ivory" id="destinations" aria-labelledby="packages-title">
+{% if featured_packages %}
+<section class="section section--ivory" aria-labelledby="packages-title">
     <div class="container">
         <div class="section-header">
             <div>
-                {% if featured_packages %}
-                    <h2 id="packages-title">Featured packages</h2>
-                    <p>Explore our latest packages. Prices and availability are always confirmed personally by our team.</p>
-                {% else %}
-                    <h2 id="packages-title">Holidays planned around you</h2>
-                    <p>Tell us where, when and how you like to travel. We prepare a quotation to match.</p>
-                {% endif %}
+                <h2 id="packages-title">Featured packages</h2>
+                <p>Our team confirms the price and availability with you before booking.</p>
             </div>
-            <a href="{% if featured_packages %}{% url 'package_catalogue' %}{% else %}{% url 'destinations' %}{% endif %}" class="btn btn--navy">{% if featured_packages %}View all packages{% else %}View all destinations{% endif %}</a>
+            <a href="{% url 'package_catalogue' %}" class="btn btn--navy">View all packages</a>
         </div>
-
         <div class="pkg-grid">
             {% for package in featured_packages %}
                 {% include "lets_travel_core/includes/package_card.html" with package=package %}
-            {% empty %}
-                <div class="empty-state">
-                    <h3>Plan your own trip in six short steps</h3>
-                    <p>We have no ready-made packages online right now. Share your destination, dates and budget, and our Karachi team will prepare a custom quotation.</p>
-                    <div class="final-cta__actions">
-                        <a href="{% url 'custom_trip_wizard' %}" class="btn btn--cyan">Plan my trip</a>
-                        <a href="{{ brand.whatsapp_url }}" class="btn btn--outline-navy" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
-                    </div>
-                </div>
             {% endfor %}
         </div>
     </div>
 </section>
+{% endif %}
+
+<!-- PLACES: a swipeable row on phones -->
+{% if pakistan_destinations or international_destinations %}
+<section class="section section--ivory" id="destinations" aria-labelledby="places-title">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2 id="places-title">Where would you like to go?</h2>
+                <p>Pick a place and we will plan the trip around your dates and budget.</p>
+            </div>
+            <a href="{% url 'destinations' %}" class="btn btn--navy">See all destinations</a>
+        </div>
+        <div class="destination-card-grid destination-card-grid--4 card-rail">
+            {% for destination in pakistan_destinations|slice:":4" %}{% include "lets_travel_core/includes/destination_card.html" with destination=destination %}{% endfor %}
+            {% for destination in international_destinations|slice:":4" %}{% include "lets_travel_core/includes/destination_card.html" with destination=destination %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
 
 <!-- UMRAH BAND (Deep Navy editorial highlight) -->
 <section class="section section--navy home-umrah" aria-labelledby="umrah-title">
@@ -148,7 +200,7 @@
                 </p>
                 <div class="hero-actions">
                     <a href="{% url 'umrah_enquiry' %}" class="btn btn--cyan">Plan your Umrah</a>
-                    <a href="{{ brand.whatsapp_url }}" class="btn btn--outline-light" target="_blank" rel="noopener noreferrer">Discuss on WhatsApp</a>
+                    <a href="{{ brand.whatsapp_url }}?text=Assalam-o-Alaikum%2C%20I%20would%20like%20to%20ask%20about%20Umrah." class="btn btn--outline-light" target="_blank" rel="noopener noreferrer">Discuss on WhatsApp</a>
                 </div>
             </div>
 
@@ -173,21 +225,21 @@
                             <strong>Group Umrah</strong>
                             <span>Scheduled group options &amp; guided arrangements</span>
                         </div>
-                        <span class="accent">&rarr;</span>
+                        <span class="accent" aria-hidden="true">&rarr;</span>
                     </a>
                     <a href="{% url 'umrah_enquiry' %}" class="umrah-row">
                         <div>
                             <strong>Individual and family Umrah</strong>
                             <span>Custom dates, flights &amp; room-sharing flexibility</span>
                         </div>
-                        <span class="accent">&rarr;</span>
+                        <span class="accent" aria-hidden="true">&rarr;</span>
                     </a>
                     <a href="{% url 'umrah_enquiry' %}" class="umrah-row">
                         <div>
                             <strong>Executive and five-star stays</strong>
                             <span>Preferred proximity to Haram in Makkah &amp; Madinah</span>
                         </div>
-                        <span class="accent">&rarr;</span>
+                        <span class="accent" aria-hidden="true">&rarr;</span>
                     </a>
                 {% endfor %}
             </div>
@@ -210,7 +262,7 @@
             </div>
 
             <div class="umrah-list">
-                <a href="{% url 'visa_enquiry' %}" class="umrah-row visa-row">
+                <a href="{% url 'visa_enquiry' %}?travel_purpose=tourism" class="umrah-row visa-row">
                     <div>
                         <strong>Tourist visas</strong>
                         <span>Guidance for holidays and sightseeing, country by country</span>
@@ -224,7 +276,7 @@
                     </div>
                     <span class="accent-dark" aria-hidden="true">&rarr;</span>
                 </a>
-                <a href="{% url 'visa_enquiry' %}" class="umrah-row visa-row">
+                <a href="{% url 'visa_enquiry' %}?travel_purpose=business" class="umrah-row visa-row">
                     <div>
                         <strong>Business and visit visas</strong>
                         <span>Support for work trips, meetings and family visits</span>
@@ -251,56 +303,6 @@
         {% endif %}
     </div>
 </section>
-
-<!-- DESTINATIONS SPOTLIGHT (Pakistan + International portrait grids) -->
-{% if pakistan_destinations or international_destinations %}
-<section class="section section--sand" aria-labelledby="dest-spotlight-title">
-    <div class="container">
-        <div class="section-header">
-            <div>
-                <h2 id="dest-spotlight-title">Places to consider</h2>
-                <p>Ideas from Pakistan and around the world. Pick a place and we will plan the trip around you.</p>
-            </div>
-            <a href="{% url 'destinations' %}" class="btn btn--outline-navy">All destinations</a>
-        </div>
-
-        <div class="dest-grid">
-            {% for dest in international_destinations|slice:":4" %}
-                <a href="{% url 'destination_detail' dest.slug %}" class="dest-card">
-                    {% with lead_image=dest.primary_gallery_image %}
-                        <span class="dest-card__media">
-                            {% include "lets_travel_core/includes/destination_photo.html" with destination=dest lead_image=lead_image photo_sizes="(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw" %}
-                        </span>
-                    {% endwith %}
-                    <div class="dest-card__body">
-                        <span class="dest-card__region">{{ dest.region_label|default:dest.country }}</span>
-                        <h3>{{ dest.name }}</h3>
-                        <span class="dest-card__country">{{ dest.city }}{% if dest.city %}, {% endif %}{{ dest.country }}</span>
-                        <p>{{ dest.short_description|default:dest.description|default:"Explore packages and travel assistance for this destination." }}</p>
-                        <span class="dest-card__link">See {{ dest.name }}</span>
-                    </div>
-                </a>
-            {% endfor %}
-            {% for dest in pakistan_destinations|slice:":4" %}
-                <a href="{% url 'destination_detail' dest.slug %}" class="dest-card">
-                    {% with lead_image=dest.primary_gallery_image %}
-                        <span class="dest-card__media">
-                            {% include "lets_travel_core/includes/destination_photo.html" with destination=dest lead_image=lead_image photo_sizes="(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw" %}
-                        </span>
-                    {% endwith %}
-                    <div class="dest-card__body">
-                        <span class="dest-card__region">{{ dest.region_label|default:"Pakistan" }}</span>
-                        <h3>{{ dest.name }}</h3>
-                        <span class="dest-card__country">{{ dest.city }}{% if dest.city %}, {% endif %}{{ dest.country }}</span>
-                        <p>{{ dest.short_description|default:dest.description|default:"Discover scenic journeys across Pakistan." }}</p>
-                        <span class="dest-card__link">See {{ dest.name }}</span>
-                    </div>
-                </a>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
 
 <!-- APPROVED CUSTOMER REVIEWS (shown strictly when real approved records exist) -->
 {% if approved_reviews %}
@@ -335,7 +337,7 @@ Do not write reviews into this template. Add each real one in Django Admin under
 {% endif %}
 
 <!-- ABOUT SECTION (Verified business card facts) -->
-<section class="section section--white" id="about" aria-labelledby="about-title">
+<section class="section section--ivory" id="about" aria-labelledby="about-title">
     <div class="container">
         <div class="split-grid">
             <div>
@@ -348,27 +350,28 @@ Do not write reviews into this template. Add each real one in Django Admin under
                 <p style="color: var(--muted); margin-bottom: 24px;">
                     A member of our staff reads every enquiry sent from this website and confirms the options and price with you before booking.
                 </p>
-                <a href="#contact" class="btn btn--navy">Contact our team</a>
+                <a href="{{ brand.directions_url }}" class="btn btn--navy" target="_blank" rel="noopener noreferrer">Get directions to our office</a>
             </div>
 
             <div>
-                <div class="accreditation-box">
-                    <div class="accred-chip">
-                        <strong>TAAP &amp; IATA</strong>
-                        <span>Recognized industry affiliations</span>
-                    </div>
-                    <div class="accred-chip">
-                        <strong>{{ brand.license }}</strong>
-                        <span>Official Government License No.</span>
-                    </div>
-                    <div class="accred-chip">
-                        <strong>Karachi Office</strong>
-                        <span>PECHS Block 2, Shayan Business Corner</span>
-                    </div>
-                    <div class="accred-chip">
-                        <strong>Direct Support</strong>
-                        <span>Mobile, landline, email &amp; WhatsApp desk</span>
-                    </div>
+                <h3 class="faq-title">Before you send an enquiry</h3>
+                <div class="faq-list faq-list--plain">
+                    <details class="faq-item">
+                        <summary>Does sending a form book my trip?</summary>
+                        <div class="faq-item__body">No. The form asks us for options and prices. Nothing is booked until you have seen the details and agreed to them.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Do I pay on this website?</summary>
+                        <div class="faq-item__body">No. This website does not take payments. Our team will explain how to pay when you decide to book.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can you guarantee my visa?</summary>
+                        <div class="faq-item__body">No agency can. We help you prepare the documents and the application, and the embassy or consulate makes the decision.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What if my dates are not fixed yet?</summary>
+                        <div class="faq-item__body">Tell us the month you have in mind. The <a href="{% url 'custom_trip_wizard' %}">trip planner</a> lets you say how flexible your dates are.</div>
+                    </details>
                 </div>
             </div>
         </div>
@@ -422,11 +425,12 @@ Do not write reviews into this template. Add each real one in Django Admin under
                         <div>
                             <small>Office</small>
                             <span>{{ brand.address }}</span>
+                            <a class="contact-item__more" href="{{ brand.directions_url }}" target="_blank" rel="noopener noreferrer">Get directions</a>
                         </div>
                     </div>
                 </div>
 
-                <a href="{{ brand.whatsapp_url }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">
+                <a href="{{ whatsapp_page_url }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">
                     Chat on WhatsApp
                 </a>
             </div>

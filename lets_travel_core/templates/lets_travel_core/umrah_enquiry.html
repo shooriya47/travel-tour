@@ -16,7 +16,6 @@
     <div class="container">
         <div class="page-hero__content">
             {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Umrah" section_label="Services" section_url=home_url|add:"#services" only %}
-            <span class="eyebrow eyebrow--light eyebrow--rule">Sacred Journeys &middot; Enquiry Desk</span>
             <h1>Umrah <span class="accent">With Care &amp; Clarity</span></h1>
             <p>Whether you are planning a group pilgrimage, a family Umrah on custom dates, or closer stays in Makkah and Madinah, share your requirements and our Karachi team will respond with tailored options.</p>
             <div class="hero-actions" style="margin-top: 24px;">
@@ -31,34 +30,24 @@
 <section class="section section--ivory" aria-labelledby="umrah-options-title">
     <div class="container">
         <div class="section-header section-header--center">
-            <span class="eyebrow eyebrow--center">How We Assist</span>
             <h2 id="umrah-options-title">Three Ways to Plan Your <span class="accent-dark">Umrah</span></h2>
             <p>No fixed schedules or rates are assumed until our team checks current availability, visas, flights, and hotel options for your dates.</p>
         </div>
 
         <div class="umrah-options-grid">
             <article class="umrah-option-card">
-                <div class="umrah-option-card__icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
                 <h3>Group Umrah</h3>
                 <p>Enquire about upcoming group departures when published, or register your interest for family and community group planning.</p>
                 <a href="#umrah-form">Ask about group options</a>
             </article>
 
             <article class="umrah-option-card">
-                <div class="umrah-option-card__icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </div>
                 <h3>Individual &amp; Family Umrah</h3>
                 <p>Flexible departure dates, custom nights in Makkah and Madinah, preferred room sharing, and flight routing suited to your family.</p>
                 <a href="#umrah-form">Request custom quotation</a>
             </article>
 
             <article class="umrah-option-card">
-                <div class="umrah-option-card__icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
-                </div>
                 <h3>Premium &amp; Five-Star Stays</h3>
                 <p>Share your hotel preference, proximity needs, and private ground-transfer requirements so our consultants can check current options.</p>
                 <a href="#umrah-form">Enquire about premium stays</a>
@@ -68,13 +57,12 @@
 </section>
 
 <!-- UPCOMING DEPARTURES (ONLY real active future departures; honest empty state otherwise) -->
-<section class="section section--navy" aria-labelledby="departures-title">
+<section class="section section--navy section--short" aria-labelledby="departures-title">
     <div class="container">
         <div class="section-header" style="margin-bottom: 26px;">
             <div>
-                <span class="eyebrow eyebrow--light eyebrow--rule">Scheduled Departures</span>
                 <h2 id="departures-title" style="font-size: clamp(28px, 3.6vw, 40px);">Upcoming <span class="accent">Umrah Departures</span></h2>
-                <p>Only active future departures saved in our system appear here. Past departures are automatically hidden.</p>
+                <p>Group dates we have announced so far.</p>
             </div>
         </div>
 
@@ -113,9 +101,8 @@
     <div class="container">
         <div class="section-header">
             <div>
-                <span class="eyebrow eyebrow--rule">The Two Holy Cities</span>
                 <h2 id="holy-cities-title">Makkah &amp; <span class="accent-dark">Madinah</span></h2>
-                <p>Explore our source-reviewed destination guides before sending your Umrah enquiry.</p>
+                <p>Read about both cities before you send your enquiry.</p>
             </div>
         </div>
         <div class="umrah-holy-grid">
@@ -131,7 +118,6 @@
 <section class="section section--ivory" aria-labelledby="sharing-title">
     <div class="container">
         <div class="section-header section-header--center">
-            <span class="eyebrow eyebrow--center">Accommodation Options</span>
             <h2 id="sharing-title">Room Sharing <span class="accent-dark">Options</span></h2>
             <p>Select your preferred sharing arrangement in the enquiry form below. Exact hotel availability and rates are confirmed per quotation.</p>
         </div>
@@ -149,11 +135,11 @@
     <div class="container" style="max-width: 960px;">
         <div class="form-card">
             <div class="form-card__head">
-                <span class="eyebrow">Umrah Desk</span>
                 <h2 id="umrah-form-title">Plan Your Umrah Journey</h2>
                 <p>Submitting this enquiry does not hold or confirm a seat, visa, or hotel room. Our staff will follow up personally.</p>
             </div>
 
+            {% if is_prefilled %}<p class="form-note" role="status">We have filled in your trip details. Check them and add your name and phone number.</p>{% endif %}
             {% if form.errors %}
                 <div class="form-alert" role="alert" aria-live="polite">
                     <strong>Please correct the highlighted fields below.</strong>
@@ -195,7 +181,6 @@
 <section class="section section--sand" aria-labelledby="umrah-faq-title">
     <div class="container">
         <div class="section-header section-header--center">
-            <span class="eyebrow eyebrow--center">Common Questions</span>
             <h2 id="umrah-faq-title">Umrah <span class="accent-dark">FAQs</span></h2>
         </div>
         <div class="faq-list">

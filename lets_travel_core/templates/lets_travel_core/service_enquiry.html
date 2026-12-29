@@ -9,21 +9,20 @@
     <div class="container">
         <div class="page-hero__content">
             {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label=page_title section_label="Services" section_url=home_url|add:"#services" only %}
-            <span class="eyebrow eyebrow--light eyebrow--rule">{{ brand.name }}</span>
             <h1>{{ page_title }}</h1>
             <p>{{ page_intro }}</p>
         </div>
     </div>
 </section>
 
-<div class="form-shell">
+<div class="form-shell form-shell--with-aside">
     <div class="form-card">
         <div class="form-card__head">
-            <span class="eyebrow">Direct Enquiry Desk</span>
             <h2>Submit Your Enquiry</h2>
             <p>Complete the details below. Our team will review your requirements and contact you shortly.</p>
         </div>
 
+        {% if is_prefilled %}<p class="form-note" role="status">We have filled in your trip details. Check them and add your name and phone number.</p>{% endif %}
         {% if form.errors %}
             <div class="form-alert" role="alert" aria-live="polite">
                 <strong>Please correct the highlighted fields below.</strong>
@@ -55,6 +54,7 @@
             <p class="form-disclaimer">Submitting this form does not confirm a booking, policy, or business partnership. Our team will contact you with next steps.</p>
         </form>
     </div>
+    {% include "lets_travel_core/includes/enquiry_aside.html" %}
 </div>
 
 {% endblock %}

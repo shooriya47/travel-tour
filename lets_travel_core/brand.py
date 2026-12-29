@@ -14,6 +14,7 @@ BUSINESS_IDENTITY = {
     "email": "info@letstravels.com",
     "website": "https://www.letstravels.com",
     "address": "Office No. 505, Shayan Business Corner, PECHS Block 2, Karachi, Pakistan.",
+    "directions_url": "https://www.google.com/maps/search/?api=1&query=Shayan+Business+Corner%2C+PECHS+Block+2%2C+Karachi",
     "street_address": "Office No. 505, Shayan Business Corner, PECHS Block 2",
     "address_locality": "Karachi",
     "country_code": "PK",

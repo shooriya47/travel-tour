@@ -247,3 +247,71 @@ class PrepareHostTests(TestCase):
         self.run_in("production")
         self.assertEqual(Destination.objects.count(), 19)
         self.assertEqual(Destination.objects.get(slug="baku").short_description, "Written by staff.")
+
+
+class HomeSearchTests(TestCase):
+    """Each homepage tab opens its own form with the trip details already filled in."""
+
+    def setUp(self):
+        self.client = Client(HTTP_HOST="localhost")
+        self.soon = timezone.localdate() + timedelta(days=30)
+
+    def test_every_tab_points_to_a_working_form(self):
+        home = self.client.get("/").content.decode()
+        for path in ("/flights/", "/umrah/#umrah-form", "/plan-your-trip/", "/visas/", "/hotels/"):
+            self.assertIn(f'method="get" action="{path}"', home)
+        for tab in ("flights", "umrah", "holidays", "visas", "hotels"):
+            self.assertIn(f'aria-controls="finder-{tab}"', home)
+            self.assertIn(f'id="finder-{tab}"', home)
+
+    def test_flight_details_are_carried_over(self):
+        response = self.client.get("/flights/", {
+            "origin": "Karachi", "destination": "Dubai",
+            "departure_date": self.soon.isoformat(),
+            "return_date": (self.soon + timedelta(days=7)).isoformat(),
+        })
+        form = response.context["form"]
+        self.assertEqual(form.initial["trip_type"], "return")
+        self.assertContains(response, f'value="{self.soon.isoformat()}"')
+        self.assertContains(response, "We have filled in your trip details")
+
+    def test_bad_or_private_values_are_ignored(self):
+        response = self.client.get("/visas/", {
+            "destination_country": "<script>alert(1)</script>", "travel_purpose": "not-a-choice",
+            "number_of_applicants": "0", "full_name": "Someone", "phone": "03001234567",
+        })
+        self.assertEqual(set(response.context["form"].initial), {"destination_country"})
+        self.assertNotContains(response, "<script>alert(1)</script>")
+        past = self.client.get("/hotels/", {"check_in_date": "2020-01-01"})
+        self.assertEqual(past.context["form"].initial, {})
+        self.assertNotContains(past, "We have filled in your trip details")
+
+
+class PageDetailTests(TestCase):
+    def setUp(self):
+        self.client = Client(HTTP_HOST="localhost")
+
+    def test_b2b_company_website_box_is_visible_and_saved(self):
+        page = self.client.get("/b2b/").content.decode()
+        self.assertRegex(page, r'<input type="url" name="website"')
+        css = (Path(__file__).parent / "static/lets_travel_core/style.css").read_text(encoding="utf-8")
+        self.assertIn('input[type="hidden"][name="website"]', css)
+        self.assertNotIn('\ninput[name="website"]', css)
+
+    def test_whatsapp_message_matches_the_page(self):
+        self.assertContains(self.client.get("/visas/"), "ask%20about%20visa%20help.")
+        Destination.objects.create(name="Baku", slug="baku", country="Azerbaijan")
+        self.assertContains(self.client.get("/destinations/baku/"), "a%20trip%3A%20Baku.")
+        self.assertEqual(self.client.get("/no-such-page/").status_code, 404)
+
+    def test_destination_page_links_to_services_and_similar_places(self):
+        make = Destination.objects.create
+        make(name="Baku", slug="baku", country="Azerbaijan", region="international")
+        make(name="Istanbul", slug="istanbul", country="Türkiye", region="international")
+        make(name="Cappadocia", slug="cappadocia", country="Türkiye", region="international")
+        make(name="Hunza", slug="hunza", country="Pakistan", region="pakistan")
+        response = self.client.get("/destinations/istanbul/")
+        self.assertEqual([d.slug for d in response.context["related_destinations"]], ["cappadocia", "baku"])
+        self.assertContains(response, "/visas/?destination_country=T%C3%BCrkiye")
+        self.assertContains(response, "/flights/?destination=Istanbul")
+        self.assertNotContains(self.client.get("/destinations/hunza/"), "/visas/?destination_country")

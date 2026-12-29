@@ -41,7 +41,7 @@
                 {{ package.validity_label }} {{ package.validity_end|date:"d M Y" }}
             </span>
         {% elif package.is_featured %}
-            <span class="pkg-badge">Featured Journey</span>
+            <span class="pkg-badge">Featured</span>
         {% endif %}
 
         <a href="{% url 'package_detail' package.slug %}" class="pkg-arrow-btn" aria-label="Open {{ package.title }}">
@@ -106,9 +106,9 @@
         {% with safe_flyer=package.flyer_url|safe_url %}
         <div class="pkg-actions {% if safe_flyer %}pkg-actions--three{% endif %}">
             <a href="{{ brand.whatsapp_url }}?text=I%20am%20interested%20in%20{{ package.title|urlencode }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">Enquire</a>
-            <a href="{% url 'package_detail' package.slug %}" class="btn btn--outline-cyan">Details</a>
+            <a href="{% url 'package_detail' package.slug %}" class="btn btn--outline-navy">Details</a>
             {% if safe_flyer %}
-                <a href="{{ safe_flyer }}" class="btn btn--outline-light" target="_blank" rel="noopener noreferrer">Flyer</a>
+                <a href="{{ safe_flyer }}" class="btn btn--outline-navy" target="_blank" rel="noopener noreferrer">Flyer</a>
             {% endif %}
         </div>
         {% endwith %}

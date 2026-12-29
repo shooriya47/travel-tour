@@ -1,5 +1,9 @@
+from datetime import date
+
+from django.core.exceptions import ValidationError
 from django.db.models import Prefetch, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.utils.text import slugify
 from django.views.decorators.http import require_POST
 
@@ -21,7 +25,9 @@ from .models import (
     CustomTripEnquiry,
     Destination,
     TourPackage,
+    UmrahEnquiry,
     VisaCountry,
+    VisaEnquiry,
 )
 from .queries import (
     active_destinations_queryset,
@@ -59,6 +65,10 @@ def _home_context(enquiry_form=None):
         "company_name": "Let's Travel & Tours",
         "finder_destinations": finder_destinations,
         "finder_styles": CustomTripEnquiry.TravelStyle.choices,
+        "finder_rooms": UmrahEnquiry.RoomSharing.choices,
+        "finder_purposes": VisaEnquiry.TravelPurpose.choices,
+        "finder_countries": Country.objects.filter(is_active=True).exclude(name__iexact="Pakistan").order_by("name"),
+        "today": timezone.localdate().isoformat(),
         "featured_packages": featured_packages,
         "pakistan_destinations": pakistan_destinations,
         "international_destinations": international_destinations,
@@ -383,10 +393,14 @@ def destination_detail(request, slug):
         is_active=True,
     )
     packages = list(packages_for_destination(destination))
+
+    # Four other places: the same country first, then the same region.
+    others = list(active_destinations_queryset().exclude(pk=destination.pk).filter(region=destination.region))
+    others.sort(key=lambda place: (place.country != destination.country, place.category != destination.category))
     return render(
         request,
         "lets_travel_core/destination_detail.html",
-        {"destination": destination, "packages": packages},
+        {"destination": destination, "packages": packages, "related_destinations": others[:4]},
     )
 
 
@@ -560,8 +574,32 @@ def international_packages(request):
 ENQUIRY_LABELS = {"esim": "eSIM", "b2b_business_partnership": "B2B Business Partnership"}
 
 
-def _handle_enquiry(request, form_class, template_name, scope, extra_context=None):
+def _prefill(request, form_class, field_names):
+    """Trip details passed in a link or by the homepage search, checked by the form's own fields.
+
+    Only travel details belong in field_names: never names, phones or emails, because
+    addresses are kept in browser history and server logs.
+    """
+    initial = {}
+    for name in field_names:
+        raw = request.GET.get(name, "").strip()
+        if not raw or len(raw) > 150:
+            continue
+        try:
+            value = form_class.base_fields[name].clean(raw)
+        except ValidationError:
+            continue
+        if isinstance(value, date) and value < timezone.localdate():
+            continue
+        if isinstance(value, int) and value < 1:
+            continue
+        initial[name] = value
+    return initial
+
+
+def _handle_enquiry(request, form_class, template_name, scope, extra_context=None, prefill=()):
     status_code = 200
+    initial = {}
     if request.method == "POST":
         if is_rate_limited(request, scope, limit=5, window_seconds=600):
             return _rate_limited_response(request, scope)
@@ -573,9 +611,12 @@ def _handle_enquiry(request, form_class, template_name, scope, extra_context=Non
             return redirect("enquiry_success")
         status_code = 400
     else:
-        form = form_class()
+        initial = _prefill(request, form_class, prefill)
+        if initial.get("return_date"):
+            initial["trip_type"] = "return"
+        form = form_class(initial=initial)
 
-    context = {"form": form}
+    context = {"form": form, "is_prefilled": bool(initial)}
     if extra_context:
         context.update(extra_context)
     return render(request, template_name, context, status=status_code)
@@ -591,6 +632,7 @@ def flight_enquiry(request):
         FlightEnquiryForm,
         "lets_travel_core/flight_enquiry.html",
         "flight",
+        prefill=("origin", "destination", "departure_date", "return_date"),
     )
 
 
@@ -609,6 +651,7 @@ def visa_enquiry(request):
         "lets_travel_core/visa_enquiry.html",
         "visa",
         {"visa_countries": visa_countries, "visa_types": visa_types},
+        prefill=("destination_country", "travel_purpose", "number_of_applicants"),
     )
 
 
@@ -618,6 +661,7 @@ def hotel_enquiry(request):
         HotelEnquiryForm,
         "lets_travel_core/hotel_enquiry.html",
         "hotel",
+        prefill=("destination", "check_in_date", "check_out_date"),
     )
 
 
@@ -627,6 +671,7 @@ def esim_enquiry(request):
         ESimEnquiryForm,
         "lets_travel_core/esim_enquiry.html",
         "esim",
+        prefill=("destination_country",),
     )
 
 
@@ -641,6 +686,7 @@ def umrah_enquiry(request):
         "lets_travel_core/umrah_enquiry.html",
         "umrah",
         {"departures": departures, "holy_cities": holy_cities},
+        prefill=("preferred_departure_date", "number_of_adults", "room_sharing"),
     )
 
 

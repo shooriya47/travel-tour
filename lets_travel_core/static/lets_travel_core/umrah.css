@@ -111,5 +111,7 @@
     .umrah-holy-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-    .sharing-grid { grid-template-columns: 1fr; }
+    .sharing-grid { gap: 12px; }
+    .sharing-card { padding: 18px 12px; }
+    .sharing-card strong { font-size: 18px; }
 }

@@ -5,7 +5,7 @@
 {% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">{% endblock %}
 {% block content %}
 <section class="catalogue-hero">
-  <div class="catalogue-hero__art" aria-hidden="true"></div>
+  <div class="catalogue-hero__art{% if selected_region %} catalogue-hero__art--{{ selected_region }}{% endif %}" aria-hidden="true"></div>
   <div class="container catalogue-hero__inner">
     {% if selected_region == 'pakistan' %}{% url 'destinations' as section_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Pakistan" section_label="Destinations" section_url=section_url only %}{% elif selected_region == 'international' %}{% url 'destinations' as section_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="International" section_label="Destinations" section_url=section_url only %}{% else %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Destinations" only %}{% endif %}
     <h1>{% if selected_region == 'pakistan' %}Discover Pakistan{% elif selected_region == 'international' %}Explore beyond borders{% else %}Find a place that moves you{% endif %}</h1>
@@ -23,23 +23,23 @@
       <button class="btn btn--cyan" type="submit">Find destinations</button>
       {% if search_query or selected_country or selected_category %}<a class="catalogue-filter__clear" href="{% if selected_region == 'pakistan' %}{% url 'pakistan_tours' %}{% elif selected_region == 'international' %}{% url 'international_tours' %}{% else %}{% url 'destinations' %}{% endif %}">Clear</a>{% endif %}
     </form>
-    <div class="catalogue-shortcuts"><a href="{% url 'destinations' %}">All destinations</a><a href="{% url 'pakistan_tours' %}">Pakistan</a><a href="{% url 'international_tours' %}">International</a><a href="{% url 'country_index' %}">Countries</a></div>
+    <div class="catalogue-shortcuts"><a href="{% url 'destinations' %}"{% if not selected_region %} aria-current="page"{% endif %}>All destinations</a><a href="{% url 'pakistan_tours' %}"{% if selected_region == 'pakistan' %} aria-current="page"{% endif %}>Pakistan</a><a href="{% url 'international_tours' %}"{% if selected_region == 'international' %} aria-current="page"{% endif %}>International</a><a href="{% url 'country_index' %}">Countries</a></div>
   </div>
 </section>
 {% if packages %}
 <section class="section section--ivory catalogue-packages" aria-labelledby="catalogue-packages-title">
   <div class="container">
-    <div class="section-header"><div><span class="eyebrow eyebrow--rule">Tour packages</span><h2 id="catalogue-packages-title">Packages to consider</h2></div></div>
+    <div class="section-header"><div><h2 id="catalogue-packages-title">Packages to consider</h2></div></div>
     <div class="pkg-grid">{% for package in packages %}{% include "lets_travel_core/includes/package_card.html" with package=package %}{% endfor %}</div>
   </div>
 </section>
 {% endif %}
 <section class="section catalogue-results" aria-labelledby="destination-results-title">
   <div class="container">
-    <div class="section-header"><div><span class="eyebrow eyebrow--rule">{% if selected_region == 'pakistan' %}Pakistan{% elif selected_region == 'international' %}International{% else %}Explore places{% endif %}</span><h2 id="destination-results-title">Destinations to discover</h2><p>These pages are travel ideas. We confirm packages, prices and availability when you enquire.</p></div><span class="catalogue-count">{{ destinations|length }} place{{ destinations|length|pluralize }}</span></div>
-    {% if destinations %}<div class="destination-card-grid">{% for destination in destinations %}{% include "lets_travel_core/includes/destination_card.html" with destination=destination %}{% endfor %}</div>
+    <div class="section-header"><div><h2 id="destination-results-title">Destinations to discover</h2><p>These pages are travel ideas. We confirm packages, prices and availability when you enquire.</p></div><span class="catalogue-count">{{ destinations|length }} place{{ destinations|length|pluralize }}</span></div>
+    {% if destinations %}<div class="destination-card-grid destination-card-grid--compact">{% for destination in destinations %}{% include "lets_travel_core/includes/destination_card.html" with destination=destination %}{% endfor %}</div>
     {% else %}<div class="empty-state destination-empty"><span class="eyebrow">No matching destinations</span><h3>Try a broader search</h3><p>Clear one or more filters, or share a destination idea with our travel team.</p><a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}">Plan a custom trip</a></div>{% endif %}
   </div>
 </section>
-<section class="destination-bottom-cta"><div class="container destination-bottom-cta__inner"><div><span class="eyebrow eyebrow--light">Made around your plans</span><h2>Have a place in mind?</h2><p>Tell us what you are considering and our team can discuss a custom enquiry.</p></div><a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}">Plan your trip</a></div></section>
+<section class="destination-bottom-cta"><div class="container destination-bottom-cta__inner"><div><h2>Have a place in mind?</h2><p>Tell us what you are considering and our team can discuss a custom enquiry.</p></div><a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}">Plan your trip</a></div></section>
 {% endblock %}

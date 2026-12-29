@@ -9,21 +9,20 @@
     <div class="container">
         <div class="page-hero__content">
             {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Hotels" section_label="Services" section_url=home_url|add:"#services" only %}
-            <span class="eyebrow eyebrow--light eyebrow--rule">Worldwide Accommodation</span>
             <h1>Find Your <span class="accent">Perfect Stay</span></h1>
             <p>Tell us your destination, travel dates, and room preference. Our team will source suitable hotel options and rates.</p>
         </div>
     </div>
 </section>
 
-<div class="form-shell">
+<div class="form-shell form-shell--with-aside">
     <div class="form-card">
         <div class="form-card__head">
-            <span class="eyebrow">Hotel Services</span>
             <h2>Submit Hotel Enquiry</h2>
             <p>Fields marked with * are required.</p>
         </div>
 
+        {% if is_prefilled %}<p class="form-note" role="status">We have filled in your trip details. Check them and add your name and phone number.</p>{% endif %}
         {% if form.errors %}
             <div class="form-alert" role="alert" aria-live="polite">
                 <strong>Please correct the highlighted fields below.</strong>
@@ -74,6 +73,7 @@
             <p class="form-disclaimer">Your enquiry is a request only. Hotel availability and pricing will be confirmed by our team.</p>
         </form>
     </div>
+    {% include "lets_travel_core/includes/enquiry_aside.html" %}
 </div>
 
 {% endblock %}
