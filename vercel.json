@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "DJANGO_DATABASE_URL=\"$TRAVEL_TOUR_POSTGRES_DATABASE_URL\" python manage.py prepare_host",
   "redirects": [
     {
       "source": "/:path*",

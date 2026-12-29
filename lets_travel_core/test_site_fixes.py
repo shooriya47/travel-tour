@@ -223,3 +223,27 @@ class HomeHeroTests(TestCase):
         self.assertContains(home, '<option value="baku">')
         planner = client.get("/plan-your-trip/", {"destination": "baku", "style": "family"}).content.decode()
         self.assertEqual(planner.count(" checked"), 2)
+
+
+class PrepareHostTests(TestCase):
+    def run_in(self, environment):
+        import os
+        from unittest.mock import patch
+
+        out = StringIO()
+        with patch.dict(os.environ, {"VERCEL_ENV": environment}):
+            call_command("prepare_host", stdout=out)
+        return out.getvalue()
+
+    def test_only_production_is_changed_and_existing_records_are_kept(self):
+        self.assertIn("Skipped", self.run_in("preview"))
+        self.assertEqual(Destination.objects.count(), 0)
+
+        self.run_in("production")
+        self.assertEqual(Destination.objects.count(), 20)
+
+        Destination.objects.filter(slug="baku").update(short_description="Written by staff.")
+        Destination.objects.filter(slug="hunza").delete()
+        self.run_in("production")
+        self.assertEqual(Destination.objects.count(), 19)
+        self.assertEqual(Destination.objects.get(slug="baku").short_description, "Written by staff.")
