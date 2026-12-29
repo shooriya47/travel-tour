@@ -2,7 +2,7 @@
 {% load static %}
 {% block title %}{% if selected_region == 'pakistan' %}Pakistan Tours{% elif selected_region == 'international' %}International Destinations{% else %}Explore Destinations | Let's Travel & Tours{% endif %}{% endblock %}
 {% block meta_description %}Browse Pakistan and international destination inspiration from Let's Travel & Tours. Explore places and enquire about a custom trip.{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261230">{% endblock %}
 {% block content %}
 <section class="catalogue-hero">
   <div class="catalogue-hero__art{% if selected_region %} catalogue-hero__art--{{ selected_region }}{% endif %}" aria-hidden="true"></div>

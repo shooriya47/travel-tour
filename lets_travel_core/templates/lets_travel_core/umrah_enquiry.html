@@ -4,8 +4,8 @@
 {% block title %}Umrah Services & Enquiry | Let's Travel & Tours{% endblock %}
 {% block meta_description %}Plan your Umrah journey with Let's Travel & Tours (GL.3943, Karachi). Group, individual, and executive Umrah enquiries with Makkah and Madinah accommodation guidance.{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">
-<link rel="stylesheet" href="{% static 'lets_travel_core/umrah.css' %}">
+<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261230">
+<link rel="stylesheet" href="{% static 'lets_travel_core/umrah.css' %}?v=20261230">
 {% breadcrumb_schema request "Home" "/" "Umrah" "" as bc_schema %}
 {{ bc_schema|json_ld }}
 {% endblock %}

@@ -4,7 +4,7 @@
 {% block title %}Plan Your Custom Trip | Let's Travel & Tours{% endblock %}
 {% block meta_description %}Design your custom Pakistan or international holiday with Let's Travel & Tours in six simple steps. Enquiry-based personal planning from Karachi.{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'lets_travel_core/custom_trip.css' %}">
+<link rel="stylesheet" href="{% static 'lets_travel_core/custom_trip.css' %}?v=20261230">
 {% breadcrumb_schema request "Home" "/" "Plan Your Trip" "" as bc_schema %}
 {{ bc_schema|json_ld }}
 {% endblock %}
@@ -260,5 +260,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'lets_travel_core/custom_trip.js' %}" defer></script>
+<script src="{% static 'lets_travel_core/custom_trip.js' %}?v=20261230" defer></script>
 {% endblock %}
