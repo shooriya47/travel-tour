@@ -19,7 +19,7 @@
 | 9 | Destination text | Named tourism boards and was cut off mid-sentence | New text for all 20 destinations. Cards grow to fit, so nothing is cut off |
 | 10 | Dropdown subtitles | Dark grey on navy | `#cbd5e1` on navy |
 | 11 | WhatsApp button | Overlapped content between 601 and 768px | Hidden up to 768px, where the bottom bar shows instead |
-| 12 | Enquiry form | Travellers allowed 0; past dates accepted; uneven grid | Minimum 1; past dates blocked in the browser and on the server; date and travellers sit side by side |
+| 12 | Enquiry forms | Travellers allowed 0; past dates accepted; uneven grid | Minimum 1; past dates blocked in the browser and on the server, on every form; date and travellers sit side by side |
 | 13 | Breadcrumbs, buttons, eSIMs, icon | Mixed styles and spellings | One shared breadcrumb, one secondary hero button style, "eSIMs" everywhere, clipboard icon |
 | 13 | Reviews | Section hidden with no guidance | Still hidden until you approve a real review. Instructions are in the template |
 | 14 | Structured data | Present, but output as `application/json`, which search engines ignore | Correct `application/ld+json`, with the licence number added. Breadcrumb data had the same fault and is fixed |
@@ -27,7 +27,16 @@
 | 16 | Keyboard and screen readers | Dropdowns did not report open or closed, and Escape did nothing | Enter, Space, arrow keys and Escape work. States and labels are announced |
 | 17 | Repeated notices | Two or three per page | One per page |
 
+## Design
+
+- Header: logo, pill menu, phone and email, "Plan a trip" button, and wide menus for Tourism and Services.
+- Homepage: a trip finder opens the planner with the visitor's choices already filled in. Main services use photos.
+- Type: Archivo for headings and Manrope for text, both served from this site instead of Google.
+
 ## Putting it live
+
+Pushing to the `main` branch on GitHub publishes through Vercel. To update the destination text there, open Django Admin,
+Destinations, select all, and run "Use the new website text". For any other host:
 
 1. Back up the live database and the current site files.
 2. Copy the changed files over the project, keeping the same folders. Leave `.env` alone.

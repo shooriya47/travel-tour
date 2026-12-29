@@ -1,6 +1,9 @@
+from io import StringIO
+
 from django import forms
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
+from django.core.management import call_command
 
 from .security import validate_image_upload
 
@@ -35,6 +38,15 @@ from .models import (
 
 @admin.register(Destination)
 class DestinationAdmin(admin.ModelAdmin):
+    actions = ("use_new_website_text",)
+
+    @admin.action(description="Use the new website text (keeps staff edits)", permissions=["change"])
+    def use_new_website_text(self, request, queryset):
+        """Same as `refresh_destination_copy --apply`, for hosts without a terminal."""
+        slugs = list(queryset.values_list("slug", flat=True))
+        summary = call_command("refresh_destination_copy", apply=True, slugs=slugs, verbosity=0, stdout=StringIO())
+        self.message_user(request, summary, messages.SUCCESS)
+
     list_display = ("name", "country", "country_record", "city", "region", "category", "is_featured", "is_active", "created_at")
     list_filter = ("region", "country_record", "category", "is_featured", "is_active", "created_at")
     search_fields = ("name", "country", "country_record__name", "city", "region_label", "short_description")

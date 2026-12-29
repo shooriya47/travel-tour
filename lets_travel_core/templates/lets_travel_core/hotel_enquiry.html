@@ -10,7 +10,7 @@
         <div class="page-hero__content">
             {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Hotels" section_label="Services" section_url=home_url|add:"#services" only %}
             <span class="eyebrow eyebrow--light eyebrow--rule">Worldwide Accommodation</span>
-            <h1>Find Your <span class="accent">Perfect Stay.</span></h1>
+            <h1>Find Your <span class="accent">Perfect Stay</span></h1>
             <p>Tell us your destination, travel dates, and room preference. Our team will source suitable hotel options and rates.</p>
         </div>
     </div>
@@ -70,7 +70,7 @@
 
             {% include "lets_travel_core/includes/consent_fields.html" with form=form %}
 
-            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit Hotel Enquiry &rarr;</button>
+            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit Hotel Enquiry</button>
             <p class="form-disclaimer">Your enquiry is a request only. Hotel availability and pricing will be confirmed by our team.</p>
         </form>
     </div>

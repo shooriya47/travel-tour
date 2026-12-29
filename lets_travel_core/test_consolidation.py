@@ -212,7 +212,7 @@ class PackageAndUmrahValidityTests(TestCase):
 
         page = self.client.get(reverse("umrah_enquiry"))
         self.assertEqual(page.status_code, 200)
-        self.assertContains(page, "FAQs.")
+        self.assertContains(page, "FAQs")
         self.assertContains(page, future_dep.departure_date.strftime("%d %b %Y"))
 
 

@@ -158,6 +158,22 @@ class EnquiryFormTests(TestCase):
             form = TravelEnquiryForm(enquiry_data(departure_date=value))
             self.assertTrue(form.is_valid(), form.errors)
 
+    def test_every_enquiry_form_blocks_past_dates(self):
+        from django import forms as django_forms
+
+        from . import forms as site_forms
+
+        yesterday = (timezone.localdate() - timedelta(days=1)).isoformat()
+        checked = 0
+        for form_class in site_forms.EnquiryConsentFormMixin.__subclasses__():
+            for name, field in form_class().fields.items():
+                if isinstance(field, django_forms.DateField):
+                    with self.subTest(form=form_class.__name__, field=name):
+                        self.assertIn("min=", str(form_class()[name]))
+                        self.assertIn("cannot be in the past", str(form_class({name: yesterday}).errors[name]))
+                        checked += 1
+        self.assertGreaterEqual(checked, 10)
+
     def test_valid_enquiry_still_saves(self):
         response = Client(HTTP_HOST="localhost").post(reverse("submit_enquiry"), enquiry_data())
         self.assertRedirects(response, reverse("enquiry_success"), fetch_redirect_response=False)
@@ -181,3 +197,29 @@ class DestinationCopyTests(TestCase):
         self.run_command("--apply")
         self.assertNotIn("Visit Saudi", Destination.objects.get(slug="madinah").short_description)
         self.assertEqual(Destination.objects.get(slug="baku").short_description, "Written by staff.")
+
+    def test_admin_action_updates_selected_destinations(self):
+        from django.contrib.auth import get_user_model
+
+        original = "A sacred city in Saudi Arabia, with destination information published by Visit Saudi."
+        madinah = Destination.objects.create(name="Madinah", slug="madinah", country="Saudi Arabia", short_description=original)
+        client = Client(HTTP_HOST="localhost")
+        client.force_login(get_user_model().objects.create_superuser("staff", "s@example.test", "not-a-real-password"))
+        response = client.post(
+            reverse("admin:lets_travel_core_destination_changelist"),
+            {"action": "use_new_website_text", "_selected_action": [madinah.pk]}, follow=True,
+        )
+        self.assertContains(response, "updated, 0 staff edit(s) kept")
+        madinah.refresh_from_db()
+        self.assertNotEqual(madinah.short_description, original)
+
+
+class HomeHeroTests(TestCase):
+    def test_trip_finder_opens_the_planner_with_choices(self):
+        Destination.objects.create(name="Baku", slug="baku", country="Azerbaijan")
+        client = Client(HTTP_HOST="localhost")
+        home = client.get("/")
+        self.assertContains(home, '<form class="trip-finder" method="get" action="/plan-your-trip/"')
+        self.assertContains(home, '<option value="baku">')
+        planner = client.get("/plan-your-trip/", {"destination": "baku", "style": "family"}).content.decode()
+        self.assertEqual(planner.count(" checked"), 2)

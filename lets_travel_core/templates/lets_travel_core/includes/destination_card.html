@@ -10,6 +10,6 @@
     <h3><a href="{% url 'destination_detail' destination.slug %}">{{ destination.name }}</a></h3>
     <p class="destination-card__place">{% if destination.city %}{{ destination.city }}, {% endif %}{{ destination.country }}</p>
     <p class="destination-card__summary">{{ destination.short_description|default:"Explore this destination and ask about a custom trip." }}</p>
-    <a class="destination-card__link" href="{% url 'destination_detail' destination.slug %}">Explore destination <span aria-hidden="true">↗</span></a>
+    <a class="destination-card__link" href="{% url 'destination_detail' destination.slug %}">Explore destination</a>
   </div>
 </article>

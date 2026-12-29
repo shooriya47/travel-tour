@@ -34,6 +34,24 @@ class EnquiryConsentFormMixin(forms.ModelForm):
             if minimum is not None and name in self.fields:
                 self.fields[name].widget.attrs["min"] = minimum
 
+        # Every date on an enquiry is a future travel or start date.
+        # Set per request so the earliest selectable date is always today.
+        today = timezone.localdate().isoformat()
+        for field in self.fields.values():
+            if isinstance(field, forms.DateField):
+                field.widget.attrs["min"] = today
+
+    def clean(self):
+        cleaned_data = super().clean()
+        today = timezone.localdate()
+        for name, field in self.fields.items():
+            if isinstance(field, forms.DateField) and name not in self.errors:
+                value = cleaned_data.get(name)
+                if value and value < today:
+                    label = field.label or name.replace("_", " ").capitalize()
+                    self.add_error(name, f"{label} cannot be in the past.")
+        return cleaned_data
+
     privacy_acknowledged = forms.BooleanField(
         required=True,
         label="I acknowledge the Privacy Policy and understand my details will be used to review and respond to this enquiry.",
@@ -110,17 +128,6 @@ class TravelEnquiryForm(EnquiryConsentFormMixin):
                 "maxlength": 2000,
             }),
         }
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        # Set per request so the earliest selectable date is always today.
-        self.fields["departure_date"].widget.attrs["min"] = timezone.localdate().isoformat()
-
-    def clean_departure_date(self):
-        departure_date = self.cleaned_data.get("departure_date")
-        if departure_date and departure_date < timezone.localdate():
-            raise ValidationError("Departure date cannot be in the past.")
-        return departure_date
 
     def clean_number_of_travellers(self):
         travellers = self.cleaned_data["number_of_travellers"]
@@ -253,13 +260,13 @@ class FlightEnquiryForm(EnquiryConsentFormMixin):
 
         if trip_type == FlightEnquiry.TripType.RETURN:
 
-            if not return_date:
+            if not return_date and "return_date" not in self.errors:
                 self.add_error(
                     "return_date",
                     "Please select your return date."
                 )
 
-            elif departure_date and return_date < departure_date:
+            elif departure_date and return_date and return_date < departure_date:
                 self.add_error(
                     "return_date",
                     "Return date cannot be before departure date."

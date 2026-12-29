@@ -50,6 +50,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--apply", action="store_true", help="Save the changes instead of previewing them.")
+        parser.add_argument("--slugs", nargs="*", help="Only update these destinations.")
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -58,6 +59,8 @@ class Command(BaseCommand):
 
         for item in DESTINATIONS:
             slug = item["slug"]
+            if options["slugs"] is not None and slug not in options["slugs"]:
+                continue
             original = ORIGINAL_FINGERPRINTS[slug]
             destination = Destination.objects.filter(slug=slug).first()
             if destination is None:
@@ -96,3 +99,4 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(summary))
         if changed and not apply_changes:
             self.stdout.write("Preview only. Run again with --apply to save.")
+        return None if options["verbosity"] else summary

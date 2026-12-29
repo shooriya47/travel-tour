@@ -38,7 +38,7 @@
                 <span>{{ package.get_category_display }}</span>
             </div>
             <div class="package-hero__actions">
-                <a href="{{ brand.whatsapp_url }}?text=I%20am%20interested%20in%20{{ package.title|urlencode }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">Enquire about this package <span aria-hidden="true">→</span></a>
+                <a href="{{ brand.whatsapp_url }}?text=I%20am%20interested%20in%20{{ package.title|urlencode }}" class="btn btn--cyan" target="_blank" rel="noopener noreferrer">Enquire about this package</a>
                 <a href="#package-details" class="btn btn--outline-light">Explore package details</a>
             </div>
         </div>
@@ -121,7 +121,7 @@
             {% if package.exclusions %}<article class="detail-card package-copy-card"><span class="eyebrow eyebrow--rule">Please note</span><h2>What's not included</h2><div class="package-copy">{{ package.exclusions|linebreaks }}</div></article>{% endif %}
 
             {% with safe_flyer=package.flyer_url|safe_url %}{% if safe_flyer %}
-                <article class="detail-card package-flyer"><div><span class="eyebrow eyebrow--rule">More information</span><h2>Package flyer</h2><p>Open the package flyer for its published details.</p></div><a href="{{ safe_flyer }}" class="btn btn--navy" target="_blank" rel="noopener noreferrer">View flyer <span aria-hidden="true">↗</span></a></article>
+                <article class="detail-card package-flyer"><div><span class="eyebrow eyebrow--rule">More information</span><h2>Package flyer</h2><p>Open the package flyer for its published details.</p></div><a href="{{ safe_flyer }}" class="btn btn--navy" target="_blank" rel="noopener noreferrer">View flyer</a></article>
             {% endif %}{% endwith %}
 
             {% if content_sources %}
@@ -152,12 +152,12 @@
                 <p class="package-price-panel__amount package-price-panel__amount--request">Price on Request</p>
                 <p class="package-price-panel__basis">Contact the travel team for a current quotation.</p>
             {% endif %}
-            <a href="{{ brand.whatsapp_url }}?text=I%20am%20interested%20in%20{{ package.title|urlencode }}" class="btn btn--cyan btn--block" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span aria-hidden="true">→</span></a>
+            <a href="{{ brand.whatsapp_url }}?text=I%20am%20interested%20in%20{{ package.title|urlencode }}" class="btn btn--cyan btn--block" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
             <a href="{% url 'custom_trip_wizard' %}{% if package.destination_page %}?destination={{ package.destination_page.slug }}{% endif %}" class="btn btn--outline-light btn--block">Customize this trip</a>
             <a href="{% url 'package_catalogue' %}" class="package-price-panel__back">Explore more packages</a>
         </aside>
     </div>
 </section>
 
-{% if related_packages %}<section class="section section--ivory package-related" aria-labelledby="related-title"><div class="container"><div class="section-header"><div><span class="eyebrow eyebrow--rule">More journeys</span><h2 id="related-title">Explore other <span class="accent-dark">packages.</span></h2></div></div><div class="pkg-grid">{% for item in related_packages %}{% include "lets_travel_core/includes/package_card.html" with package=item %}{% endfor %}</div></div></section>{% endif %}
+{% if related_packages %}<section class="section section--ivory package-related" aria-labelledby="related-title"><div class="container"><div class="section-header"><div><span class="eyebrow eyebrow--rule">More journeys</span><h2 id="related-title">Explore other <span class="accent-dark">packages</span></h2></div></div><div class="pkg-grid">{% for item in related_packages %}{% include "lets_travel_core/includes/package_card.html" with package=item %}{% endfor %}</div></div></section>{% endif %}
 {% endblock %}

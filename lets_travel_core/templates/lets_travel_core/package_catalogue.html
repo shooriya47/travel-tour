@@ -12,11 +12,10 @@
 <section class="package-catalogue-hero" aria-labelledby="package-catalogue-title">
   <div class="container package-catalogue-hero__inner">
     {% if package_region %}{% url 'package_catalogue' as section_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label=page_title section_label="Packages" section_url=section_url only %}{% else %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Packages" only %}{% endif %}
-    <span class="eyebrow eyebrow--light eyebrow--rule">Let's Travel &amp; Tours · Tour packages</span>
     <h1 id="package-catalogue-title">{{ page_heading }}</h1>
     <p>{{ page_intro }}</p>
     <div class="package-catalogue-hero__actions">
-      <a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}{% if planner_style %}?style={{ planner_style }}{% endif %}">Plan a custom trip <span aria-hidden="true">→</span></a>
+      <a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}{% if planner_style %}?style={{ planner_style }}{% endif %}">Plan a custom trip</a>
       <a class="btn btn--outline-light" href="{% url 'destinations' %}">Explore destinations</a>
     </div>
   </div>
@@ -64,8 +63,6 @@
       </div>
     {% else %}
       <div class="package-empty-state">
-        <span class="package-empty-state__mark" aria-hidden="true">✦</span>
-        <span class="eyebrow">Planned around you</span>
         <h2{% if catalogue_is_empty %} id="package-results-title"{% endif %}>{% if not catalogue_is_empty %}No matching packages{% elif planner_style %}{{ selected_category_label }} trips, planned individually{% elif package_region == 'pakistan' %}Pakistan trips, planned individually{% elif package_region == 'international' %}International trips, planned individually{% else %}Every trip planned individually{% endif %}</h2>
         <p>{{ empty_copy }}</p>
         <ol class="package-empty-steps">
@@ -74,14 +71,14 @@
           <li><strong>You decide</strong><span>Nothing is booked until you agree the details with us.</span></li>
         </ol>
         <div class="package-empty-state__actions">
-          <a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}{% if planner_style %}?style={{ planner_style }}{% endif %}">Plan my trip <span aria-hidden="true">→</span></a>
+          <a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}{% if planner_style %}?style={{ planner_style }}{% endif %}">Plan my trip</a>
           <a class="btn btn--outline-navy" href="{{ brand.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
           {% if has_filters and not catalogue_is_empty %}<a class="btn btn--outline-navy" href="{% if package_region == 'pakistan' %}{% url 'pakistan_packages' %}{% elif package_region == 'international' %}{% url 'international_packages' %}{% else %}{% url 'package_catalogue' %}{% endif %}">Clear filters</a>{% endif %}
         </div>
       </div>
       {% if suggested_destinations %}
       <div class="package-suggestions">
-        <div class="section-header"><div><span class="eyebrow eyebrow--rule">Need ideas?</span><h2>Places to start with</h2></div><a class="btn btn--outline-navy" href="{% if package_region == 'pakistan' %}{% url 'pakistan_tours' %}{% elif package_region == 'international' %}{% url 'international_tours' %}{% else %}{% url 'destinations' %}{% endif %}">See all <span aria-hidden="true">→</span></a></div>
+        <div class="section-header"><div><h2>Places to start with</h2></div><a class="btn btn--outline-navy" href="{% if package_region == 'pakistan' %}{% url 'pakistan_tours' %}{% elif package_region == 'international' %}{% url 'international_tours' %}{% else %}{% url 'destinations' %}{% endif %}">See all</a></div>
         <div class="destination-card-grid">{% for destination in suggested_destinations %}{% include "lets_travel_core/includes/destination_card.html" with destination=destination %}{% endfor %}</div>
       </div>
       {% endif %}

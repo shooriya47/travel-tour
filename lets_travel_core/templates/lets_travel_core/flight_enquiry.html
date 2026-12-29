@@ -10,7 +10,7 @@
         <div class="page-hero__content">
             {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Flight Enquiry" section_label="Services" section_url=home_url|add:"#services" only %}
             <span class="eyebrow eyebrow--light eyebrow--rule">Ticketing Desk</span>
-            <h1>Flight <span class="accent">Enquiry.</span></h1>
+            <h1>Flight <span class="accent">Enquiry</span></h1>
             <p>Request domestic or international one-way, return, and multi-city flight quotations. Our consultants respond with available options.</p>
         </div>
     </div>
@@ -128,7 +128,7 @@
 
             {% include "lets_travel_core/includes/consent_fields.html" with form=form %}
 
-            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit Flight Enquiry &rarr;</button>
+            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit Flight Enquiry</button>
             <p class="form-disclaimer">This is an enquiry, not a confirmed flight booking. Our team will contact you with available options.</p>
         </form>
     </div>

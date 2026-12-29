@@ -53,8 +53,12 @@ def _home_context(enquiry_form=None):
     umrah_departures = upcoming_umrah_departures_queryset()[:3]
     approved_reviews = CustomerReview.objects.filter(is_approved=True)[:6]
 
+    finder_destinations = Destination.objects.filter(is_active=True).order_by("name")
+
     return {
         "company_name": "Let's Travel & Tours",
+        "finder_destinations": finder_destinations,
+        "finder_styles": CustomTripEnquiry.TravelStyle.choices,
         "featured_packages": featured_packages,
         "pakistan_destinations": pakistan_destinations,
         "international_destinations": international_destinations,
