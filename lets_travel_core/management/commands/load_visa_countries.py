@@ -38,8 +38,14 @@ VISA_COUNTRIES = (
     {
         "country": "United Arab Emirates", "country_code": "ae", "region": R.GULF, "sort_order": 10,
         "visa_format": F.AGENCY, "visa_type": "Tourist visa", "stay": "30 or 60 days",
-        "requirements": "Passport copy\nOne photo\nCNIC copy (asked of Pakistani applicants)",
-        "good_to_know": "The visa is applied for by a UAE tourism company, hotel or airline on your behalf, not by you at an embassy.",
+        "requirements": (
+            "Passport copy, valid for at least 6 months\n"
+            "One photo\n"
+            "CNIC copy (asked of Pakistani applicants)\n"
+            "Return or onward ticket\n"
+            "Medical insurance valid in the UAE"
+        ),
+        "good_to_know": "A licensed UAE tourism company sponsors this visa for you, so you do not apply at an embassy.",
         "search_words": "UAE Dubai Abu Dhabi Sharjah Emirates",
         "sources": (("Single-entry tourist visa", "GDRFA Dubai", "https://gdrfad.gov.ae/en/node/13896"),),
     },
@@ -72,32 +78,38 @@ VISA_COUNTRIES = (
     },
     {
         "country": "Malaysia", "country_code": "my", "region": R.ASIA, "sort_order": 40,
-        "visa_format": F.EVISA, "visa_type": "Tourist visa", "stay": "Up to 30 days per entry",
-        "processing_time": "About 2 working days",
+        "visa_format": F.EVISA, "visa_type": "Tourist visa",
+        "processing_time": "2 to 7 working days",
         "requirements": (
-            "Passport valid for more than 6 months from your travel date\n"
-            "Passport-size studio photo\n"
+            "Passport valid for more than 6 months from your travel date, with three blank pages\n"
+            "Page showing your previous passport number\n"
+            "Studio photo, 35 x 50 mm, plain white background\n"
             "Return ticket\n"
             "Proof of paid accommodation\n"
+            "Bank statement for the last three months\n"
             "Birth certificate for a child"
         ),
-        "good_to_know": "Weekends, public holidays and system downtime are not counted. Apply at least two weeks before you fly.",
-        "search_words": "Kuala Lumpur Langkawi Penang",
-        "sources": (
-            ("eVISA portal", "Immigration Department of Malaysia", "https://malaysiavisa.imi.gov.my/"),
-            ("eVISA questions and answers", "Malaysia eVISA FAQ (usm.my copy)", "https://pbast2024.eng.usm.my/wp-content/uploads/2023/12/FAQ_eVisa.pdf"),
+        "good_to_know": (
+            "Tourists get a single-entry visa. Apply at least 14 days before you fly. The Immigration Department advises "
+            "travellers to submit the application themselves, so we prepare your file and guide you through each step."
         ),
+        "search_words": "Kuala Lumpur Langkawi Penang",
+        "sources": (("eVISA questions and answers", "Immigration Department of Malaysia", "https://malaysiavisa.imi.gov.my/faq"),),
     },
     {
         "country": "Azerbaijan", "country_code": "az", "region": R.CENTRAL_ASIA, "sort_order": 50,
-        "visa_format": F.EVISA, "visa_type": "Tourist visa", "stay": "Up to 30 days",
+        "visa_format": F.EVISA, "visa_type": "Tourist visa", "stay": "30 days",
         "processing_time": "3 working days",
-        "requirements": "Passport scan\nTravel dates\nAddress where you will stay",
-        "good_to_know": "The e-Visa is for one entry. There is also an urgent service that takes about three hours.",
+        "requirements": (
+            "Passport scan, valid for at least 3 months after the e-Visa ends\n"
+            "Travel dates\n"
+            "Address where you will stay"
+        ),
+        "good_to_know": "The e-Visa is for one entry. An urgent e-Visa takes about three hours, also on holidays.",
         "search_words": "Baku Gabala",
         "sources": (
-            ("Countries eligible for the e-Visa", "ASAN Visa", "https://evisa.gov.az/en/countries"),
-            ("e-Visa stay and decision times", "Ministry of Foreign Affairs of Azerbaijan", "https://tbilisi.mfa.gov.az/en/content/40/evisa"),
+            ("About the e-Visa", "ASAN Visa portal", "https://evisa.gov.az/en/information"),
+            ("Countries eligible for the e-Visa", "eligible countries", "https://evisa.gov.az/en/countries"),
         ),
     },
     {
@@ -160,20 +172,18 @@ VISA_COUNTRIES = (
     {
         "country": "Singapore", "country_code": "sg", "region": R.ASIA, "sort_order": 90,
         "visa_format": F.AGENCY, "visa_type": "Visit visa",
-        "processing_time": "Usually 3 to 5 working days",
-        "requirements": (
-            "Passport copy, valid for at least 6 months from arrival\n"
-            "Photo taken in the last 3 months\n"
-            "Completed visa form"
+        "requirements": "Passport copy\nRecent photo\nCompleted visa form",
+        "good_to_know": (
+            "Pakistani passports need a visa. The application goes through an authorised visa agent, or a contact or "
+            "travel agent in Singapore."
         ),
-        "good_to_know": "The application goes through an authorised visa agent or a contact in Singapore. Apply in the 30 days before you arrive.",
-        "sources": (("Visa requirements", "Immigration and Checkpoints Authority, Singapore", "https://www.ica.gov.sg/enter-depart/entry_requirements/visa_requirements"),),
+        "sources": (("Visa information", "Singapore Ministry of Foreign Affairs", "https://kl.mfa.gov.sg/consular-services/visa-information/"),),
     },
     {
         "country": "Sri Lanka", "country_code": "lk", "region": R.ASIA, "sort_order": 100,
         "visa_format": F.ETA, "visa_type": "Tourist visa", "stay": "30 days",
-        "requirements": "Passport valid for 6 months from arrival\nReturn ticket",
-        "good_to_know": "You need the online permit (ETA) before you travel.",
+        "requirements": "Passport\nTravel dates\nReturn ticket",
+        "good_to_know": "You need the online permit (ETA) before you arrive. It allows two entries within the 30 days.",
         "search_words": "Colombo Kandy",
         "sources": (("Electronic Travel Authorization", "Department of Immigration and Emigration, Sri Lanka", "https://www.eta.gov.lk/slvisa/"),),
     },
@@ -181,10 +191,19 @@ VISA_COUNTRIES = (
         "country": "Maldives", "country_code": "mv", "region": R.ASIA, "sort_order": 110,
         "visa_format": F.ARRIVAL, "visa_type": "Tourist visa", "stay": "Up to 30 days",
         "processing_time": "At the airport",
-        "requirements": "Passport\nReturn ticket\nHotel or resort booking\nOnline traveller declaration",
-        "good_to_know": "No visa is needed before you fly. Fill in the online traveller declaration in the 96 hours before your flight. The officer at the airport makes the final decision.",
+        "requirements": (
+            "Machine-readable passport, valid for at least 1 month\n"
+            "Confirmed return ticket\n"
+            "Prepaid hotel or resort booking\n"
+            "Enough money for your stay\n"
+            "Online traveller declaration"
+        ),
+        "good_to_know": (
+            "You do not apply for a visa before you fly. Fill in the free online traveller declaration in the 96 hours "
+            "before you arrive. The officer at the airport makes the final decision."
+        ),
         "search_words": "Male",
-        "sources": (("Visa and passport information", "Maldives High Commission", "https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17"),),
+        "sources": (("Visa and passport information", "Maldives High Commission, London", "https://mdvmission.gov.mv/uk/articles/visa-and-passport-information-17"),),
     },
     {
         "country": "Uzbekistan", "country_code": "uz", "region": R.CENTRAL_ASIA, "sort_order": 120,
@@ -219,8 +238,17 @@ VISA_COUNTRIES = (
     },
 )
 
-# Details that did not exist before this release, so a blank means "never filled in".
+# Details that did not exist before this list was added, so a blank means "never filled in".
 FILL_WHEN_BLANK = ("country_code", "region", "visa_format", "search_words")
+
+
+def untouched(visa_country):
+    """True when nobody has saved the record since this command loaded it together with its sources."""
+    source = visa_country.content_sources.order_by("created_at").first()
+    return bool(
+        source and visa_country.updated_at <= source.created_at
+        and visa_country.price is None and not visa_country.options.exists()
+    )
 
 
 class Command(BaseCommand):
@@ -230,37 +258,62 @@ class Command(BaseCommand):
         parser.add_argument("--apply", action="store_true", help="Save the changes instead of previewing them.")
         parser.add_argument(
             "--only-when-empty", action="store_true",
-            help="Do nothing if there is any visa country already, so a country staff deleted does not come back.",
+            help="Add countries only if there are none yet, so a country staff deleted does not come back.",
+        )
+        parser.add_argument(
+            "--refresh", action="store_true",
+            help="Also bring starter records that staff never saved up to the rules in this file.",
         )
 
     @transaction.atomic
     def handle(self, *args, **options):
-        if options["only_when_empty"] and VisaCountry.objects.exists():
-            self.stdout.write("The visa list already has countries, so nothing was added.")
-            return
-        added = filled = 0
+        save = options["apply"]
+        add_missing = not (options["only_when_empty"] and VisaCountry.objects.exists())
+        added = filled = refreshed = 0
         for item in VISA_COUNTRIES:
             values = dict(item)
             sources = values.pop("sources", ())
             existing = VisaCountry.objects.filter(country__iexact=values["country"]).first()
-            if existing:
-                blanks = [field for field in FILL_WHEN_BLANK if values.get(field) and not getattr(existing, field)]
+            if existing is None:
+                if not add_missing:
+                    continue
+                added += 1
+                self.stdout.write(f"{values['country']}: new")
+                if save:
+                    self.add_sources(VisaCountry.objects.create(**values), sources)
+                continue
+
+            if options["refresh"] and untouched(existing):
+                values = {"stay": "", "processing_time": "", "good_to_know": "", "requirements": "", **values}
+                stored = set(existing.content_sources.values_list("title", "publisher", "source_url"))
+                if stored == set(sources) and all(getattr(existing, name) == value for name, value in values.items()):
+                    continue
+                refreshed += 1
+                self.stdout.write(f"{existing.country}: rules updated")
+                if save:
+                    for name, value in values.items():
+                        setattr(existing, name, value)
+                    existing.save()
+                    existing.content_sources.all().delete()
+                    self.add_sources(existing, sources)
+                continue
+
+            blanks = [field for field in FILL_WHEN_BLANK if values.get(field) and not getattr(existing, field)]
+            if blanks:
+                filled += 1
+                self.stdout.write(f"{existing.country}: kept, filled in {', '.join(blanks)}")
                 for field in blanks:
                     setattr(existing, field, values[field])
-                if blanks:
-                    filled += 1
-                    self.stdout.write(f"{existing.country}: kept, filled in {', '.join(blanks)}")
-                    if options["apply"]:
-                        existing.save(update_fields=blanks)
-                continue
-            added += 1
-            self.stdout.write(f"{values['country']}: new")
-            if not options["apply"]:
-                continue
-            visa_country = VisaCountry.objects.create(**values)
-            for title, publisher, url in sources:
-                VisaCountryContentSource.objects.create(
-                    visa_country=visa_country, title=title, publisher=publisher, source_url=url, reviewed_on=REVIEWED_ON,
-                )
-        verb = "Added" if options["apply"] else "Preview only: would add"
-        self.stdout.write(f"{verb} {added} visa countries and fill in details on {filled}.")
+                if save:
+                    existing.save(update_fields=blanks)
+
+        self.stdout.write(
+            f"{'Done' if save else 'Preview only'}: {added} visa countries added, {refreshed} updated, "
+            f"blank details filled in on {filled}."
+        )
+
+    def add_sources(self, visa_country, sources):
+        for title, publisher, url in sources:
+            VisaCountryContentSource.objects.create(
+                visa_country=visa_country, title=title, publisher=publisher, source_url=url, reviewed_on=REVIEWED_ON,
+            )

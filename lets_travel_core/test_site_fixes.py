@@ -364,8 +364,20 @@ class VisaDirectoryTests(TestCase):
         )
         self.assertEqual((visa.country_code, visa.region, visa.visa_format), ("my", "asia", "evisa"))
         VisaCountry.objects.filter(country="Canada").delete()
-        self.assertIn("nothing was added", self.load(apply=True, only_when_empty=True))
+        self.assertIn("0 visa countries added", self.load(apply=True, only_when_empty=True))
         self.assertFalse(VisaCountry.objects.filter(country="Canada").exists())
+
+    def test_refresh_updates_only_records_staff_never_saved(self):
+        self.load(apply=True)
+        self.assertIn(" 0 updated", self.load(apply=True, refresh=True))
+        VisaCountry.objects.filter(country__in=("Malaysia", "Thailand", "Azerbaijan")).update(processing_time="Old rule")
+        VisaCountry.objects.get(country="Thailand").save()  # as Django Admin does
+        VisaOption.objects.create(visa_country=VisaCountry.objects.get(country="Azerbaijan"), name="One entry", price="9000")
+        self.assertIn(" 1 updated", self.load(apply=True, refresh=True))
+        times = dict(VisaCountry.objects.values_list("country", "processing_time"))
+        self.assertEqual((times["Thailand"], times["Azerbaijan"]), ("Old rule", "Old rule"))
+        self.assertEqual(times["Malaysia"], "2 to 7 working days")
+        self.assertIn(" 0 updated", self.load(apply=True, refresh=True))
 
     def test_staff_rates_show_with_the_lowest_first(self):
         visa = VisaCountry.objects.create(country="Malaysia", region="asia", notes="Private staff note")

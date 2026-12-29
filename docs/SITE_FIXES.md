@@ -42,6 +42,7 @@
   - Rules were read on the official pages on 30 December 2026. Each country stores its links under content sources.
     The United States, Canada and Australia state no times because those pages were not checked. Look again every few months.
   - `python manage.py load_visa_countries --apply` adds missing starter countries and never changes staff entries or sets a price.
+    Add `--refresh` to update the rules of starter countries that staff have never saved.
   - Flags come from flag-icons (MIT licence, see `images/flags/LICENSE.txt`).
 - Destination pages link to flights, hotels, visas and eSIMs for that place, and suggest four other places.
 - Service forms sit beside "What happens next" and the contact details.
