@@ -1,52 +1,150 @@
 {% extends "lets_travel_core/base.html" %}
-{% load travel_extras %}
+{% load static travel_extras %}
 
-{% block title %}Visa Assistance & Enquiry | Let's Travel & Tours{% endblock %}
-{% block meta_description %}Request international visa assistance and check available visa categories with Let's Travel & Tours, Karachi.{% endblock %}
+{% block title %}Visa Help from Karachi: Documents by Country | Let's Travel & Tours{% endblock %}
+{% block meta_description %}Visa documents, stay and decision times by country for travellers from Pakistan, with links to the official pages. Ask Let's Travel & Tours in Karachi to prepare your file.{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/visa.css' %}?v=20261231">{% endblock %}
 
 {% block content %}
 
-<section class="page-hero page-hero--compact service-hero service-hero--visa">
+<section class="page-hero page-hero--compact service-hero service-hero--visa visa-hero">
     <div class="container">
         <div class="page-hero__content">
             {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Visa Assistance" section_label="Services" section_url=home_url|add:"#services" only %}
-            <h1>Visa <span class="accent">Assistance</span></h1>
-            <p>Tell us your nationality and destination country. Our visa consultants will guide you through requirements, documents, and next steps.</p>
+            <h1>Know what your visa needs before you apply</h1>
+            <p>Choose a country to see the documents, how long you can stay and how long a decision takes. Then let our Karachi team prepare your file.</p>
+            <div class="visa-hero__actions">
+                {% if visa_groups %}<a class="btn btn--cyan" href="#visa-list">Find your country</a>{% endif %}
+                <a class="btn btn--outline-light" href="#visa-form">Send an enquiry</a>
+            </div>
         </div>
     </div>
 </section>
 
-{% if visa_countries %}
-<section class="section section--sm section--ivory">
+{% if visa_groups %}
+<section class="section section--white visa-directory" id="visa-list" aria-labelledby="visa-list-title">
     <div class="container">
-        <div class="section-header" style="margin-bottom: 24px;">
+        <div class="visa-directory__head">
             <div>
-                <span class="eyebrow eyebrow--rule">Visa Directory</span>
-                <h2 style="font-size: 32px;">Available Visa <span class="accent-dark">Categories</span></h2>
+                <h2 id="visa-list-title">Find your country</h2>
+                <p>For Pakistani passports. Open a country to see what to prepare.</p>
+            </div>
+            <label class="visa-search" data-visa-tools hidden>
+                <span class="sr-only">Search a country or city</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+                <input type="search" id="visaSearch" placeholder="Search a country or city" autocomplete="off" aria-controls="visaResults">
+            </label>
+        </div>
+        <div class="visa-regions" role="group" aria-label="Show one region" data-visa-tools hidden>
+            <button type="button" data-visa-region="all" aria-pressed="true">All</button>
+            {% for group in visa_groups %}<button type="button" data-visa-region="{{ group.value }}" aria-pressed="false">{{ group.label }}</button>{% endfor %}
+        </div>
+        <p class="sr-only" id="visaCount" role="status"></p>
+
+        <div class="visa-table{% if show_visa_fees %} visa-table--fees{% endif %}" id="visaResults">
+            <div class="visa-table__head" aria-hidden="true">
+                <span>Country</span><span>How it is issued</span><span>Decision time</span>{% if show_visa_fees %}<span>Our rate, per person</span>{% endif %}
+            </div>
+            {% for group in visa_groups %}
+            <div class="visa-group" data-visa-group="{{ group.value }}">
+                <h3>{{ group.label }}</h3>
+                {% for visa in group.rows %}
+                <details class="visa-item" id="{{ visa.anchor }}" data-visa-item data-words="{{ visa.country }} {{ visa.search_words }}">
+                    <summary>
+                        <span class="visa-item__flag">{% with flag=visa.country_code|flag_path %}{% if flag %}<img src="{% static flag %}" alt="" width="44" height="33" loading="lazy" decoding="async">{% endif %}{% endwith %}</span>
+                        <span class="visa-item__name"><strong>{{ visa.country }}</strong>{% if visa.visa_type or visa.stay %}<small>{{ visa.visa_type }}{% if visa.visa_type and visa.stay %}, {{ visa.stay|lower }}{% else %}{{ visa.stay }}{% endif %}</small>{% endif %}</span>
+                        <span class="visa-item__format">{% if visa.visa_format %}<b class="visa-format visa-format--{{ visa.visa_format }}">{{ visa.get_visa_format_display }}</b>{% endif %}</span>
+                        <span class="visa-item__time"><i>Decision time</i>{{ visa.processing_time|default:"Varies, ask us" }}</span>
+                        {% if show_visa_fees %}<span class="visa-item__fee"><i>Our rate</i>{% if visa.shown_price is not None %}{% if visa.price_is_from %}<small>from</small> {% endif %}{{ visa.shown_currency }} {{ visa.shown_price|format_price }}{% else %}Ask us{% endif %}</span>{% endif %}
+                        <svg class="visa-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="visa-item__body">
+                        <div class="visa-item__details">
+                            {% with options=visa.options.all %}{% if options %}
+                            <h4>Visa options</h4>
+                            <ul class="visa-options">
+                                {% for option in options %}<li><span>{{ option.name }}{% if option.processing_time %}<small>{{ option.processing_time }}</small>{% endif %}</span><b>{% if option.price is not None %}{{ option.currency }} {{ option.price|format_price }}{% else %}Ask us{% endif %}</b></li>{% endfor %}
+                            </ul>
+                            {% endif %}{% endwith %}
+                            {% with documents=visa.requirement_list %}{% if documents %}
+                            <h4>What to prepare</h4>
+                            <ul class="visa-documents">{% for document in documents %}<li>{{ document }}</li>{% endfor %}</ul>
+                            {% endif %}{% endwith %}
+                            {% if visa.good_to_know %}<p class="visa-item__note">{{ visa.good_to_know }}</p>{% endif %}
+                            {% with sources=visa.content_sources.all %}{% if sources %}
+                            <p class="visa-item__source">Official pages, read on {{ sources.0.reviewed_on|date:"j F Y" }}: {% for source in sources %}{% if not forloop.first %}, {% endif %}<a href="{{ source.source_url|safe_url }}" target="_blank" rel="noopener noreferrer">{{ source.publisher|default:source.title }}</a>{% endfor %}. Rules can change.</p>
+                            {% endif %}{% endwith %}
+                        </div>
+                        <div class="visa-item__actions">
+                            <a class="btn btn--navy btn--block" href="{% url 'visa_enquiry' %}?destination_country={{ visa.country|urlencode }}#visa-form" data-visa-apply="{{ visa.country }}">Apply with our help</a>
+                            {% with message="Assalam-o-Alaikum, I would like to ask about a visa for "|add:visa.country|add:"." %}<a class="btn btn--whatsapp btn--block" href="{{ brand.whatsapp_url }}?text={{ message|urlencode:"" }}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>{% endwith %}
+                            {% if visa.country_code == "sa" %}<a class="visa-item__link" href="{% url 'umrah_enquiry' %}">See Umrah planning</a>
+                            {% elif visa.country_page %}<a class="visa-item__link" href="{% url 'country_detail' visa.country_page.slug %}">See places in {{ visa.country }}</a>{% endif %}
+                        </div>
+                    </div>
+                </details>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            <div class="visa-none" id="visaNone" hidden>
+                <p>We have not listed that country yet, but we may still be able to help.</p>
+                <a class="btn btn--navy" href="#visa-form">Ask about another country</a>
             </div>
         </div>
-        <div class="visa-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
-            {% for vc in visa_countries %}
-                <div class="visa-card">
-                    <div>
-                        <strong>{{ vc.country }}</strong>
-                        <small>{{ vc.visa_type|default:"Visa Assistance" }}{% if vc.processing_time %} &middot; {{ vc.processing_time }}{% endif %}</small>
-                    </div>
-                    <div class="visa-card__price">{% if vc.price %}{{ vc.currency }} {{ vc.price|format_price }}{% else %}Ask Fee{% endif %}</div>
-                </div>
-            {% endfor %}
+        <p class="visa-directory__note">Decision times come from the official pages and are not a promise. The embassy or immigration office decides every visa. {% if show_visa_fees %}Our rates can change with embassy fees and exchange rates, so we confirm the amount before you pay.{% else %}Ask us for today's fee. We confirm the full amount before you pay anything.{% endif %}</p>
+    </div>
+</section>
+
+<section class="section visa-file" aria-labelledby="visa-file-title">
+    <div class="container visa-file__grid">
+        <div class="visa-file__intro">
+            <h2 id="visa-file-title">Going to the UK, Europe, the US, Canada or Australia?</h2>
+            <p>These visas are decided on your whole file. Tick what you already have, then send us the list. We will tell you what is missing for your country.</p>
+            <a class="btn btn--whatsapp" id="visaFileSend" href="{{ whatsapp_page_url }}" target="_blank" rel="noopener noreferrer" data-base="{{ brand.whatsapp_url }}">Send my list on WhatsApp</a>
+            <p class="visa-file__status" id="visaFileStatus" role="status"></p>
+        </div>
+        <div class="visa-file__sheet" id="visaFile">
+            <fieldset>
+                <legend>About you</legend>
+                <label><input type="checkbox" value="valid passport"> Valid passport</label>
+                <label><input type="checkbox" value="older passports"> Older passports, if you have any</label>
+                <label><input type="checkbox" value="CNIC"> CNIC</label>
+                <label><input type="checkbox" value="recent photos"> Recent photos</label>
+                <label><input type="checkbox" value="family registration certificate"> Family registration certificate</label>
+            </fieldset>
+            <fieldset>
+                <legend>Money</legend>
+                <label><input type="checkbox" value="bank statement"> Bank statement, last 6 months</label>
+                <label><input type="checkbox" value="account maintenance certificate"> Account maintenance certificate</label>
+                <label><input type="checkbox" value="tax record"> NTN and tax return</label>
+            </fieldset>
+            <fieldset>
+                <legend>Work or study</legend>
+                <label><input type="checkbox" value="employment, business or student letter"> Letter from your employer, business or school</label>
+                <label><input type="checkbox" value="salary slips"> Salary slips, if you have a job</label>
+                <label><input type="checkbox" value="leave approval"> Leave approval for your dates</label>
+            </fieldset>
+            <fieldset>
+                <legend>Your trip</legend>
+                <label><input type="checkbox" value="travel plan"> Travel plan with dates</label>
+                <label><input type="checkbox" value="hotel booking"> Hotel booking or host's address</label>
+                <label><input type="checkbox" value="flight reservation"> Flight reservation</label>
+                <label><input type="checkbox" value="travel insurance"> Travel insurance</label>
+                <label><input type="checkbox" value="invitation letter"> Invitation letter, if someone is hosting you</label>
+            </fieldset>
         </div>
     </div>
 </section>
 {% endif %}
 
-<div class="form-shell form-shell--with-aside" {% if visa_countries %}style="margin-top: 24px;"{% endif %}>
+<div class="form-shell form-shell--with-aside{% if visa_groups %} visa-form-shell{% endif %}" id="visa-form">
     <div class="form-card">
         <div class="form-card__head">
             <h2>Submit Your Visa Enquiry</h2>
             <p>Share your travel details below so our team can prepare an accurate requirement checklist.</p>
         </div>
 
+        <p class="form-note" id="visaChosen" role="status" hidden></p>
         {% if is_prefilled %}<p class="form-note" role="status">We have filled in your trip details. Check them and add your name and phone number.</p>{% endif %}
         {% if form.errors %}
             <div class="form-alert" role="alert" aria-live="polite">
@@ -62,7 +160,7 @@
             {% for vt in visa_types %}<option value="{{ vt }}">{% endfor %}
         </datalist>
 
-        <form method="POST" action="{% url 'visa_enquiry' %}" novalidate>
+        <form method="POST" action="{% url 'visa_enquiry' %}#visa-form" novalidate>
             {% csrf_token %}
             {{ form.website }}
 

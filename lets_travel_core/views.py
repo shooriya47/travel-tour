@@ -36,6 +36,7 @@ from .queries import (
     packages_for_destination,
     packages_for_region,
     upcoming_umrah_departures_queryset,
+    visa_directory_queryset,
 )
 from .security import (
     is_rate_limited,
@@ -55,11 +56,15 @@ def _home_context(enquiry_form=None):
         active_destinations_queryset()
         .filter(region=Destination.Region.INTERNATIONAL)[:8]
     )
-    visa_countries = VisaCountry.objects.filter(is_active=True).order_by("country")[:8]
+    visa_countries = visa_directory_queryset()[:8]
     umrah_departures = upcoming_umrah_departures_queryset()[:3]
     approved_reviews = CustomerReview.objects.filter(is_approved=True)[:6]
 
     finder_destinations = Destination.objects.filter(is_active=True).order_by("name")
+    finder_countries = sorted(
+        set(Country.objects.filter(is_active=True).exclude(name__iexact="Pakistan").values_list("name", flat=True))
+        | set(VisaCountry.objects.filter(is_active=True).values_list("country", flat=True))
+    )
 
     return {
         "company_name": "Let's Travel & Tours",
@@ -67,7 +72,7 @@ def _home_context(enquiry_form=None):
         "finder_styles": CustomTripEnquiry.TravelStyle.choices,
         "finder_rooms": UmrahEnquiry.RoomSharing.choices,
         "finder_purposes": VisaEnquiry.TravelPurpose.choices,
-        "finder_countries": Country.objects.filter(is_active=True).exclude(name__iexact="Pakistan").order_by("name"),
+        "finder_countries": finder_countries,
         "today": timezone.localdate().isoformat(),
         "featured_packages": featured_packages,
         "pakistan_destinations": pakistan_destinations,
@@ -637,20 +642,39 @@ def flight_enquiry(request):
 
 
 def visa_enquiry(request):
-    visa_countries = VisaCountry.objects.filter(is_active=True).order_by("country")
-    visa_types = (
-        VisaCountry.objects.filter(is_active=True)
-        .exclude(visa_type="")
-        .values_list("visa_type", flat=True)
-        .distinct()
-        .order_by("visa_type")
-    )
+    visa_countries = list(visa_directory_queryset())
+    visa_types = sorted({visa.visa_type for visa in visa_countries if visa.visa_type})
+    country_pages = {
+        country.name.casefold(): country
+        for country in Country.objects.filter(is_active=True, destinations__is_active=True).distinct()
+    }
+
+    groups = []
+    for value, label in [*VisaCountry.Region.choices, ("", "Other countries")]:
+        rows = [visa for visa in visa_countries if visa.region == value]
+        if rows:
+            groups.append({"value": value or "other", "label": label, "rows": rows})
+    for visa in visa_countries:
+        visa.country_page = country_pages.get(visa.country.casefold())
+        priced = [option for option in visa.options.all() if option.price is not None]
+        # Amounts in different currencies cannot be compared, so "from" stays within one.
+        priced = [option for option in priced if option.currency == priced[0].currency]
+        cheapest = min(priced, key=lambda option: option.price) if priced else visa
+        visa.shown_price, visa.shown_currency = cheapest.price, cheapest.currency
+        visa.price_is_from = len({option.price for option in priced}) > 1
+
     return _handle_enquiry(
         request,
         VisaEnquiryForm,
         "lets_travel_core/visa_enquiry.html",
         "visa",
-        {"visa_countries": visa_countries, "visa_types": visa_types},
+        {
+            "visa_countries": visa_countries,
+            "visa_groups": groups,
+            "visa_types": visa_types,
+            # The fee column appears once the agency has entered at least one rate.
+            "show_visa_fees": any(visa.shown_price is not None for visa in visa_countries),
+        },
         prefill=("destination_country", "travel_purpose", "number_of_applicants"),
     )
 

@@ -2,7 +2,7 @@
 {% load static %}
 {% block title %}Browse Countries | Let's Travel & Tours{% endblock %}
 {% block meta_description %}Browse destination inspiration by country. Explore active destination pages and enquire about a custom trip with Let's Travel & Tours.{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261230">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261231">{% endblock %}
 {% block content %}
 <section class="catalogue-hero catalogue-hero--compact"><div class="catalogue-hero__art catalogue-hero__art--international" aria-hidden="true"></div><div class="container catalogue-hero__inner">{% url 'destinations' as section_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Countries" section_label="Destinations" section_url=section_url only %}<h1>Places, grouped by country</h1><p>Choose a country to see the places we can help you plan. We confirm packages and availability when you enquire.</p></div></section>
 <section class="section"><div class="container"><div class="country-card-grid">{% for country in countries %}<a class="country-card" href="{% url 'country_detail' country.slug %}">

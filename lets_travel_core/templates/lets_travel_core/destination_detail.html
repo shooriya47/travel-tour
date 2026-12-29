@@ -3,7 +3,7 @@
 {% block title %}{{ destination.name }}, {{ destination.country }} | Let's Travel & Tours{% endblock %}
 {% block meta_description %}{% if destination.short_description %}{{ destination.short_description }}{% else %}Explore {{ destination.name }}, {{ destination.country }} destination inspiration and enquire about a custom trip with Let's Travel & Tours.{% endif %}{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261230">
+<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261231">
 {% breadcrumb_schema request "Home" "/" "Destinations" "/destinations/" destination.name "" as bc_schema %}
 {{ bc_schema|json_ld }}
 {% endblock %}
@@ -35,7 +35,7 @@
         <li><a href="{% url 'custom_trip_wizard' %}?destination={{ destination.slug }}">Complete trip<span>Six short steps, one quotation</span></a></li>
         {% if destination.region != 'pakistan' or destination.category == 'culture' or destination.category == 'city' %}<li><a href="{% url 'flight_enquiry' %}?destination={{ destination.name|urlencode }}">Flights<span>Fares to {{ destination.name }}</span></a></li>{% endif %}
         <li><a href="{% url 'hotel_enquiry' %}?destination={{ destination.name|urlencode }}">Hotels<span>Rooms in {{ destination.name }}</span></a></li>
-        {% if destination.region != 'pakistan' %}<li><a href="{% url 'visa_enquiry' %}?destination_country={{ destination.country|urlencode }}">Visa<span>Documents for {{ destination.country }}</span></a></li>
+        {% if destination.region != 'pakistan' %}<li><a href="{% url 'visa_enquiry' %}?destination_country={{ destination.country|urlencode }}#visa-{{ destination.country|slugify }}">Visa<span>Documents for {{ destination.country }}</span></a></li>
         <li><a href="{% url 'esim_enquiry' %}?destination_country={{ destination.country|urlencode }}">eSIM<span>Mobile data for your stay</span></a></li>{% endif %}
       </ul>
       {% if destination.country_record %}<a class="arrange__more" href="{% url 'country_detail' destination.country_record.slug %}">More places in {{ destination.country }}</a>{% endif %}

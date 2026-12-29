@@ -33,6 +33,7 @@ from .models import (
     UmrahEnquiry,
     VisaCountry,
     VisaEnquiry,
+    VisaOption,
 )
 
 
@@ -88,16 +89,20 @@ class TourPackageAdmin(admin.ModelAdmin):
 
 @admin.register(VisaCountry)
 class VisaCountryAdmin(admin.ModelAdmin):
-    list_display = ("country", "visa_type", "price", "currency", "processing_time", "is_active", "updated_at")
-    list_filter = ("is_active", "currency", "visa_type", "updated_at")
-    search_fields = ("country", "visa_type", "processing_time", "requirements")
-    date_hierarchy = "updated_at"
-    ordering = ("country",)
-    list_per_page = 30
+    list_display = ("country", "region", "visa_format", "price", "currency", "processing_time", "sort_order", "is_active", "updated_at")
+    list_editable = ("price", "processing_time", "sort_order", "is_active")
+    list_filter = ("is_active", "region", "visa_format", "currency", "updated_at")
+    search_fields = ("country", "visa_type", "processing_time", "requirements", "search_words")
+    ordering = ("sort_order", "country")
+    list_per_page = 60
     fieldsets = (
-        ("Country and service", {"fields": (("country", "visa_type"), ("price", "currency"), "processing_time", "is_active")}),
-        ("Guidance", {"fields": ("requirements", "notes", "image_url")}),
-        ("Record details", {"fields": ("updated_at",), "classes": ("collapse",)}),
+        ("Country", {"fields": (("country", "country_code"), ("region", "sort_order"), "search_words", "is_active")}),
+        ("Visa", {"fields": (("visa_format", "visa_type"), ("stay", "processing_time"), "requirements", "good_to_know")}),
+        ("Your rate", {
+            "fields": (("price", "currency"),),
+            "description": "Use this when there is one rate. For several visas, add a line for each one under \"Visa options and rates\" below.",
+        }),
+        ("Staff notes and record", {"fields": ("notes", "image_url", "updated_at"), "classes": ("collapse",)}),
     )
     readonly_fields = ("updated_at",)
 
@@ -304,6 +309,12 @@ class TourPackageContentSourceInline(admin.TabularInline):
     fields = ("title", "publisher", "source_url", "reviewed_on", "notes")
 
 
+class VisaOptionInline(admin.TabularInline):
+    model = VisaOption
+    extra = 1
+    fields = ("name", "price", "currency", "processing_time", "sort_order")
+
+
 class VisaCountryContentSourceInline(admin.TabularInline):
     model = VisaCountryContentSource
     extra = 0
@@ -312,7 +323,7 @@ class VisaCountryContentSourceInline(admin.TabularInline):
 
 DestinationAdmin.inlines = (DestinationImageInline, DestinationHighlightInline, DestinationContentSourceInline)
 TourPackageAdmin.inlines = (TourPackageImageInline, TourPackageItineraryDayInline, TourPackageContentSourceInline)
-VisaCountryAdmin.inlines = (VisaCountryContentSourceInline,)
+VisaCountryAdmin.inlines = (VisaOptionInline, VisaCountryContentSourceInline)
 
 
 @admin.register(Country)

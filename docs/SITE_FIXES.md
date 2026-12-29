@@ -33,6 +33,16 @@
 - Homepage search: tabs for Flights, Umrah, Holidays, Visas and Hotels. Each opens its own form with the details already
   filled in. Only travel details go in the address, never names or phone numbers.
 - Destination cards are photo-led. On phones the homepage row swipes sideways.
+- The wide logo (`logo-wide-dark-bg.webp`, `logo-wide-light-bg.webp`) is used in the header, phone menu and footer.
+- Visas page: countries by region with search, documents, stay and decision time, plus a file checklist that opens
+  WhatsApp with the visitor's list. Everything is edited in Django Admin under **Visa Countries**:
+  - One rate: fill in **Price**. Several visas: add lines under **Visa options and rates**. Blank shows "Ask us".
+    The rate column appears once at least one rate is saved.
+  - Country, documents, decision time and order can be changed in the same place. **Notes** are for staff only.
+  - Rules were read on the official pages on 30 December 2026. Each country stores its links under content sources.
+    The United States, Canada and Australia state no times because those pages were not checked. Look again every few months.
+  - `python manage.py load_visa_countries --apply` adds missing starter countries and never changes staff entries or sets a price.
+  - Flags come from flag-icons (MIT licence, see `images/flags/LICENSE.txt`).
 - Destination pages link to flights, hotels, visas and eSIMs for that place, and suggest four other places.
 - Service forms sit beside "What happens next" and the contact details.
 - WhatsApp buttons open with a message about the page the visitor is on.

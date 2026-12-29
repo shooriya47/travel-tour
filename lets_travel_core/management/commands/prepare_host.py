@@ -1,8 +1,8 @@
 """Bring the production database up to date during a Vercel build.
 
 Safe to run on every deployment: it applies pending migrations, makes sure the
-shared cache table exists, and loads the destination catalogue only when there
-are no destinations at all. It never deletes or overwrites records.
+shared cache table exists, and loads the destination catalogue and the visa list
+only when they are completely empty. It never deletes or overwrites records.
 """
 
 import os
@@ -27,4 +27,5 @@ class Command(BaseCommand):
             self.stdout.write("Destinations already exist, so the starter catalogue was not loaded.")
         else:
             call_command("load_phase13c_destinations", stdout=self.stdout)
+        call_command("load_visa_countries", apply=True, only_when_empty=True, stdout=self.stdout)
         self.stdout.write(self.style.SUCCESS("Database is ready."))

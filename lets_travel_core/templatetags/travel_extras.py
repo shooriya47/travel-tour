@@ -32,6 +32,14 @@ def has_local_destination_photo(slug):
 
 
 @register.filter
+def flag_path(country_code):
+    """Static path of a country's flag, or blank when we have no file for that code."""
+    code = str(country_code or "").strip().lower()
+    path = f"lets_travel_core/images/flags/{code}.svg"
+    return path if len(code) == 2 and code.isalpha() and find(path) else ""
+
+
+@register.filter
 def split_csv(value):
     """Split a comma-separated string into clean non-empty items."""
     if not value:

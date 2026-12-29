@@ -7,7 +7,7 @@
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 100%; }
 
 .brand-link { flex: none; display: block; }
-.brand-logo { width: auto; height: 56px; object-fit: contain; }
+.brand-logo { width: 300px; height: auto; }
 .brand-logo--light-bg,
 .site-header.is-solid .brand-logo--dark-bg, .site-header.is-scrolled .brand-logo--dark-bg { display: none; }
 .site-header.is-solid .brand-logo--light-bg, .site-header.is-scrolled .brand-logo--light-bg { display: block; }
@@ -15,7 +15,7 @@
 /* Pill navigation */
 .nav-menu { display: flex; align-items: center; gap: 2px; margin-inline: auto; padding: 5px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: rgba(8,15,38,.42); }
 .site-header.is-solid .nav-menu, .site-header.is-scrolled .nav-menu { border-color: var(--border); background: var(--ice-50); }
-.nav-link { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px; color: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.nav-link { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 13px; border-radius: 999px; color: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .nav-chevron { width: 13px; height: 13px; transition: transform .2s ease; }
 .nav-link:hover, .nav-item:hover > .nav-link { background: rgba(255,255,255,.16); }
 .nav-link.is-active, .nav-item.is-open > .nav-link { background: var(--white); color: var(--navy-900); }
@@ -73,12 +73,13 @@
 .drawer-sublinks a { display: flex; align-items: center; min-height: 44px; color: #d3e0ee; font-size: 15px; font-weight: 600; line-height: 1.3; }
 .drawer-links a:hover { color: var(--cyan-300); }
 
-@media (max-width: 1240px) {
-    .header-contact a:last-child { display: none; }
-    .nav-link { padding-inline: 13px; }
+@media (max-width: 1380px) { .brand-logo { width: 262px; } }
+@media (max-width: 1260px) {
+    .header-contact { display: none; }
+    .nav-link { padding-inline: 11px; }
 }
 @media (max-width: 1120px) {
     .nav-menu, .header-contact, .nav-cta { display: none; }
     .nav-toggle { display: grid; }
 }
-@media (max-width: 600px) { .brand-logo { height: 46px; } }
+@media (max-width: 600px) { .brand-logo { width: min(232px, 62vw); } }

@@ -3,7 +3,7 @@
 from django.db.models import Q
 from django.utils import timezone
 
-from .models import Country, Destination, TourPackage, UmrahDeparture
+from .models import Country, Destination, TourPackage, UmrahDeparture, VisaCountry
 
 
 def active_destinations_queryset():
@@ -104,4 +104,13 @@ def upcoming_umrah_departures_queryset():
         )
         .select_related("package")
         .order_by("departure_date")
+    )
+
+
+def visa_directory_queryset():
+    """Active visa countries in display order, with rates and official sources loaded."""
+    return (
+        VisaCountry.objects.filter(is_active=True)
+        .prefetch_related("options", "content_sources")
+        .order_by("sort_order", "country")
     )

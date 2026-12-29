@@ -13,7 +13,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from .forms import TravelEnquiryForm
-from .models import Destination, TourPackage, TravelEnquiry
+from .models import Country, Destination, TourPackage, TravelEnquiry, VisaCountry, VisaOption
 
 STATIC = Path(settings.BASE_DIR) / "lets_travel_core" / "static" / "lets_travel_core"
 PUBLIC_PAGES = (
@@ -258,7 +258,7 @@ class HomeSearchTests(TestCase):
 
     def test_every_tab_points_to_a_working_form(self):
         home = self.client.get("/").content.decode()
-        for path in ("/flights/", "/umrah/#umrah-form", "/plan-your-trip/", "/visas/", "/hotels/"):
+        for path in ("/flights/", "/umrah/#umrah-form", "/plan-your-trip/", "/visas/#visa-form", "/hotels/"):
             self.assertIn(f'method="get" action="{path}"', home)
         for tab in ("flights", "umrah", "holidays", "visas", "hotels"):
             self.assertIn(f'aria-controls="finder-{tab}"', home)
@@ -312,6 +312,87 @@ class PageDetailTests(TestCase):
         make(name="Hunza", slug="hunza", country="Pakistan", region="pakistan")
         response = self.client.get("/destinations/istanbul/")
         self.assertEqual([d.slug for d in response.context["related_destinations"]], ["cappadocia", "baku"])
-        self.assertContains(response, "/visas/?destination_country=T%C3%BCrkiye")
+        self.assertContains(response, "/visas/?destination_country=T%C3%BCrkiye#visa-turkiye")
         self.assertContains(response, "/flights/?destination=Istanbul")
         self.assertNotContains(self.client.get("/destinations/hunza/"), "/visas/?destination_country")
+
+
+class VisaDirectoryTests(TestCase):
+    """The country list on /visas/: rates come only from staff, facts only with a source."""
+
+    def setUp(self):
+        self.client = Client(HTTP_HOST="localhost")
+
+    def load(self, **options):
+        out = StringIO()
+        call_command("load_visa_countries", stdout=out, **options)
+        return out.getvalue()
+
+    def test_page_works_with_an_empty_list(self):
+        page = self.client.get("/visas/")
+        self.assertNotContains(page, 'id="visa-list"')
+        self.assertContains(page, 'id="visa-form"')
+        self.assertNotContains(self.client.get("/"), "visa-quick")
+
+    def test_starter_list_has_no_prices_and_names_its_sources(self):
+        self.load()
+        self.assertEqual(VisaCountry.objects.count(), 0)
+        self.load(apply=True)
+        self.assertGreaterEqual(VisaCountry.objects.count(), 15)
+        self.assertFalse(VisaCountry.objects.filter(price__isnull=False).exists())
+        self.assertFalse(VisaOption.objects.exists())
+        for visa in VisaCountry.objects.all():
+            self.assertTrue(visa.region and visa.visa_format and visa.requirement_list, visa.country)
+            self.assertTrue((STATIC / "images" / "flags" / f"{visa.country_code}.svg").exists(), visa.country)
+            if visa.processing_time or visa.stay:
+                self.assertTrue(visa.content_sources.exists(), f"{visa.country} states a rule without a source")
+        page = self.client.get("/visas/")
+        self.assertNotContains(page, "PKR")
+        self.assertNotContains(page, "Our rate, per person")
+        self.assertContains(page, 'id="visa-turkiye"')
+        self.assertContains(page, "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa")
+
+    def test_loading_never_changes_what_staff_entered(self):
+        VisaCountry.objects.create(
+            country="Malaysia", visa_type="Family visa", price="45000", processing_time="Ask Ali", requirements="Our list",
+        )
+        self.load(apply=True)
+        visa = VisaCountry.objects.get(country="Malaysia")
+        self.assertEqual(
+            (visa.visa_type, visa.price, visa.processing_time, visa.requirements),
+            ("Family visa", 45000, "Ask Ali", "Our list"),
+        )
+        self.assertEqual((visa.country_code, visa.region, visa.visa_format), ("my", "asia", "evisa"))
+        VisaCountry.objects.filter(country="Canada").delete()
+        self.assertIn("nothing was added", self.load(apply=True, only_when_empty=True))
+        self.assertFalse(VisaCountry.objects.filter(country="Canada").exists())
+
+    def test_staff_rates_show_with_the_lowest_first(self):
+        visa = VisaCountry.objects.create(country="Malaysia", region="asia", notes="Private staff note")
+        VisaCountry.objects.create(country="Oman", region="gulf")
+        VisaCountry.objects.create(country="Hidden", region="gulf", is_active=False)
+        VisaOption.objects.create(visa_country=visa, name="Two entries", price="22000")
+        VisaOption.objects.create(visa_country=visa, name="One entry", price="15000")
+        VisaOption.objects.create(visa_country=visa, name="Express")
+        page = self.client.get("/visas/")
+        self.assertContains(page, "<small>from</small> PKR 15,000")
+        self.assertContains(page, "PKR 22,000")
+        self.assertContains(page, "Ask us</span>")
+        self.assertNotContains(page, "Private staff note")
+        self.assertNotContains(page, "Hidden")
+
+    def test_links_open_the_right_country_and_form(self):
+        country = Country.objects.create(name="Malaysia", slug="malaysia")
+        Destination.objects.create(name="Langkawi", slug="langkawi", country="Malaysia", country_record=country, region="international")
+        VisaCountry.objects.create(country="Malaysia", region="asia", visa_format="evisa")
+        page = self.client.get("/visas/")
+        self.assertContains(page, "/visas/?destination_country=Malaysia#visa-form")
+        self.assertContains(page, "a%20visa%20for%20Malaysia.")
+        self.assertContains(page, "/countries/malaysia/")
+        self.assertContains(self.client.get("/"), "/visas/#visa-malaysia")
+        self.assertContains(self.client.post("/visas/", {}), "Please correct the highlighted fields", status_code=400)
+
+    def test_page_does_not_query_once_per_country(self):
+        self.load(apply=True)
+        with self.assertNumQueries(4):
+            self.client.get("/visas/")

@@ -28,8 +28,8 @@
 
     <link rel="preload" href="{% static 'lets_travel_core/fonts/archivo-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="{% static 'lets_travel_core/style.css' %}?v=20261230">
-    <link rel="stylesheet" href="{% static 'lets_travel_core/header.css' %}?v=20261230">
+    <link rel="stylesheet" href="{% static 'lets_travel_core/style.css' %}?v=20261231">
+    <link rel="stylesheet" href="{% static 'lets_travel_core/header.css' %}?v=20261231">
     {{ agency_schema|json_ld }}
     {% block extra_head %}{% endblock %}
 </head>
@@ -40,8 +40,8 @@
 <header class="site-header {% block header_class %}{% endblock %}" id="siteHeader">
     <div class="container nav-inner">
         <a href="{% url 'home' %}" class="brand-link" aria-label="{{ brand.name }} homepage">
-            <img src="{% static 'lets_travel_core/images/logo-dark-bg-sm.webp' %}" alt="{{ brand.name }}" class="brand-logo brand-logo--dark-bg" width="142" height="108">
-            <img src="{% static 'lets_travel_core/images/logo-light-bg-sm.webp' %}" alt="{{ brand.name }}" class="brand-logo brand-logo--light-bg" width="142" height="108">
+            <img src="{% static 'lets_travel_core/images/logo-wide-dark-bg.webp' %}" alt="{{ brand.name }}" class="brand-logo brand-logo--dark-bg" width="900" height="143">
+            <img src="{% static 'lets_travel_core/images/logo-wide-light-bg.webp' %}" alt="{{ brand.name }}" class="brand-logo brand-logo--light-bg" width="900" height="143">
         </a>
 
         <nav class="nav-menu" aria-label="Primary navigation">
@@ -126,7 +126,7 @@
 <!-- MOBILE FULL-SCREEN DRAWER -->
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-modal="false" tabindex="-1" role="dialog" aria-label="Navigation menu">
     <div class="drawer-top">
-        <img src="{% static 'lets_travel_core/images/logo-dark-bg-sm.webp' %}" alt="{{ brand.name }}" class="brand-logo" width="132" height="100">
+        <img src="{% static 'lets_travel_core/images/logo-wide-dark-bg.webp' %}" alt="{{ brand.name }}" class="brand-logo" width="900" height="143">
         <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -179,7 +179,7 @@
     <div class="container">
         <div class="footer-grid">
             <div>
-                <img src="{% static 'lets_travel_core/images/logo-dark-bg-sm.webp' %}" alt="{{ brand.name }}" class="footer-logo" width="160" height="122" loading="lazy">
+                <img src="{% static 'lets_travel_core/images/logo-wide-dark-bg.webp' %}" alt="{{ brand.name }}" class="footer-logo" width="900" height="143" loading="lazy">
                 <div class="footer-tagline">{{ brand.tagline }}.</div>
                 <p class="footer-desc">
                     Karachi-based travel and tourism management offering personal assistance across flights, visas, hotels, holidays, Umrah, worldwide eSIMs, travel insurance, B2B partnerships, and aviation consultancy.
@@ -269,7 +269,7 @@
     <a href="{% url 'custom_trip_wizard' %}">Plan Trip</a>
 </nav>
 
-<script src="{% static 'lets_travel_core/main.js' %}?v=20261230" defer></script>
+<script src="{% static 'lets_travel_core/main.js' %}?v=20261231" defer></script>
 {% block extra_js %}{% endblock %}
 </body>
 </html>

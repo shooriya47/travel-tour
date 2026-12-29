@@ -4,7 +4,7 @@
 {% block title %}{{ package.title }} | Let's Travel & Tours{% endblock %}
 {% block meta_description %}{% if package.short_description %}{{ package.short_description }}{% else %}Explore the {{ package.title }} tour package to {{ package.destination }} with Let's Travel & Tours.{% endif %}{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261230">
+<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261231">
 {% breadcrumb_schema request "Home" "/" "Packages" "/tour-packages/" package.title "" as bc_schema %}
 {{ bc_schema|json_ld }}
 {% endblock %}

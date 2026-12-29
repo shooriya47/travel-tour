@@ -59,7 +59,7 @@
                 </form>
             </div>
             <div class="finder__panel" role="tabpanel" id="finder-visas" aria-labelledby="finder-tab-visas" hidden>
-                <form class="trip-finder trip-finder--3" method="get" action="{% url 'visa_enquiry' %}">
+                <form class="trip-finder trip-finder--3" method="get" action="{% url 'visa_enquiry' %}#visa-form">
                     <label>Country<input type="text" name="destination_country" maxlength="100" list="finder-countries" autocomplete="off" placeholder="Where are you going?" required></label>
                     <label>Reason<select name="travel_purpose">{% for value, label in finder_purposes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
                     <label>Applicants<input type="number" name="number_of_applicants" value="1" min="1" max="99" inputmode="numeric" required></label>
@@ -75,7 +75,7 @@
                 </form>
             </div>
             <datalist id="finder-cities"><option value="Karachi"><option value="Lahore"><option value="Islamabad"><option value="Skardu"><option value="Jeddah">{% for d in finder_destinations %}{% if d.region != 'pakistan' %}<option value="{{ d.name }}">{% endif %}{% endfor %}</datalist>
-            <datalist id="finder-countries">{% for c in finder_countries %}<option value="{{ c.name }}">{% endfor %}</datalist>
+            <datalist id="finder-countries">{% for name in finder_countries %}<option value="{{ name }}">{% endfor %}</datalist>
         </div>
     </div>
 </section>
@@ -258,7 +258,7 @@
                 <p style="color: var(--muted); max-width: 470px; margin-bottom: 24px;">
                     We help you prepare the right documents and complete your application. The embassy makes the final decision.
                 </p>
-                <a href="{% url 'visa_enquiry' %}" class="btn btn--navy">Ask about a visa</a>
+                <a href="{% url 'visa_enquiry' %}" class="btn btn--navy">{% if visa_countries %}See visas by country{% else %}Ask about a visa{% endif %}</a>
             </div>
 
             <div class="umrah-list">
@@ -287,19 +287,15 @@
         </div>
 
         {% if visa_countries %}
-            <div class="visa-grid visa-grid--home">
+            <h3 class="visa-quick__title">Check a country</h3>
+            <ul class="visa-quick">
                 {% for vc in visa_countries %}
-                    <a href="{% url 'visa_enquiry' %}" class="visa-card">
-                        <div>
-                            <strong>{{ vc.country }}</strong>
-                            <small>{{ vc.visa_type|default:"Visa Assistance" }}{% if vc.processing_time %} &middot; {{ vc.processing_time }}{% endif %}</small>
-                        </div>
-                        <div class="visa-card__price">
-                            {% if vc.price %}{{ vc.currency }} {{ vc.price|format_price }}{% else %}Ask Fee{% endif %}
-                        </div>
-                    </a>
+                    <li><a href="{% url 'visa_enquiry' %}#{{ vc.anchor }}">
+                        {% with flag=vc.country_code|flag_path %}{% if flag %}<img src="{% static flag %}" alt="" width="40" height="30" loading="lazy" decoding="async">{% endif %}{% endwith %}
+                        <span><strong>{{ vc.country }}</strong>{% if vc.visa_format or vc.visa_type %}<small>{{ vc.get_visa_format_display|default:vc.visa_type }}</small>{% endif %}</span>
+                    </a></li>
                 {% endfor %}
-            </div>
+            </ul>
         {% endif %}
     </div>
 </section>

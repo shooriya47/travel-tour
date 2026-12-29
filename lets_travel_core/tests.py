@@ -76,8 +76,8 @@ class PublicSiteRegressionTests(TestCase):
         expected = [
             "lets_travel_core/style.css", "lets_travel_core/main.js",
             "lets_travel_core/destination_catalogue.css",
-            "lets_travel_core/images/logo-dark-bg-sm.webp",
-            "lets_travel_core/images/logo-light-bg-sm.webp",
+            "lets_travel_core/images/logo-wide-dark-bg.webp",
+            "lets_travel_core/images/logo-wide-light-bg.webp",
             "lets_travel_core/images/favicon.png", "lets_travel_core/images/apple-touch-icon.png",
         ]
         for asset in expected:

@@ -337,4 +337,115 @@
       if (start.value) end.min = start.value;
     });
   });
+
+  // 7. Visa list: search, region buttons, links straight to one country, and "Apply" filling the form.
+  // Without JavaScript the whole list is shown and "Apply" opens the form page with the country filled in.
+  const visaItems = Array.from(document.querySelectorAll("[data-visa-item]"));
+  if (visaItems.length) {
+    const search = document.getElementById("visaSearch");
+    const count = document.getElementById("visaCount");
+    const none = document.getElementById("visaNone");
+    const regionButtons = Array.from(document.querySelectorAll("[data-visa-region]"));
+    const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const wordsOf = (text) => plain(text).split(/[^a-z0-9]+/).filter(Boolean);
+    const itemWords = new Map(visaItems.map((item) => [item, wordsOf(item.dataset.words)]));
+    let region = "all";
+
+    document.querySelectorAll("[data-visa-tools]").forEach((tool) => { tool.hidden = false; });
+
+    const apply = () => {
+      const wanted = wordsOf(search.value);
+      let shown = 0;
+      document.querySelectorAll("[data-visa-group]").forEach((group) => {
+        let groupShown = 0;
+        group.querySelectorAll("[data-visa-item]").forEach((item) => {
+          const matches = (region === "all" || group.dataset.visaGroup === region) &&
+            wanted.every((word) => itemWords.get(item).some((other) => other.startsWith(word)));
+          item.hidden = !matches;
+          if (matches) groupShown += 1;
+        });
+        group.hidden = groupShown === 0;
+        shown += groupShown;
+      });
+      none.hidden = shown > 0;
+      count.textContent = shown === 1 ? "1 country shown" : `${shown} countries shown`;
+    };
+    const setRegion = (value) => {
+      region = value;
+      regionButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.visaRegion === value));
+      });
+    };
+
+    regionButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        setRegion(button.dataset.visaRegion);
+        search.value = "";
+        apply();
+      });
+    });
+    search.addEventListener("input", () => {
+      setRegion("all");
+      apply();
+    });
+    search.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      const first = search.value.trim() && visaItems.find((item) => !item.hidden);
+      if (first) {
+        first.open = true;
+        first.querySelector("summary").focus();
+      }
+    });
+
+    const openFromAddress = () => {
+      const item = visaItems.find((other) => `#${other.id}` === decodeURIComponent(window.location.hash));
+      if (!item) return;
+      item.open = true;
+      item.scrollIntoView();
+    };
+    openFromAddress();
+    window.addEventListener("hashchange", openFromAddress);
+
+    document.querySelectorAll("[data-visa-apply]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const field = document.getElementById("id_destination_country");
+        const name = document.getElementById("id_full_name");
+        if (!field || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        field.value = link.dataset.visaApply;
+        const chosen = document.getElementById("visaChosen");
+        if (chosen) {
+          chosen.textContent = `Your enquiry is for ${link.dataset.visaApply}. Add your details below.`;
+          chosen.hidden = false;
+        }
+        document.getElementById("visa-form").scrollIntoView();
+        if (name) name.focus({ preventScroll: true });
+      });
+    });
+  }
+
+  // 8. Visa file checklist: the ticked and missing documents go into the WhatsApp message.
+  const visaFile = document.getElementById("visaFile");
+  const visaFileSend = document.getElementById("visaFileSend");
+  if (visaFile && visaFileSend) {
+    const boxes = Array.from(visaFile.querySelectorAll('input[type="checkbox"]'));
+    const status = document.getElementById("visaFileStatus");
+    const generalLink = visaFileSend.href;
+    const sync = () => {
+      const have = boxes.filter((box) => box.checked).map((box) => box.value);
+      const missing = boxes.filter((box) => !box.checked).map((box) => box.value);
+      if (!have.length) {
+        visaFileSend.href = generalLink;
+        status.textContent = "";
+        return;
+      }
+      const lines = ["Assalam-o-Alaikum, I need help with a visa file.", `I have: ${have.join(", ")}.`];
+      if (missing.length) lines.push(`I do not have: ${missing.join(", ")}.`);
+      visaFileSend.href = `${visaFileSend.dataset.base}?text=${encodeURIComponent(lines.join("\n"))}`;
+      status.textContent = `${have.length} of ${boxes.length} ticked`;
+    };
+    visaFile.addEventListener("change", sync);
+    sync();
+  }
 })();

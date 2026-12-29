@@ -3,6 +3,7 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.utils import timezone
+from django.utils.text import slugify
 
 
 CONSENT_VERSION_CURRENT = "2026-12-v1"
@@ -296,18 +297,59 @@ class TourPackage(models.Model):
 
 
 class VisaCountry(models.Model):
+    """One row of the visa list on /visas/. Blank prices show as "Ask us"."""
+
+    class Region(models.TextChoices):
+        GULF = "gulf", "Gulf and Middle East"
+        ASIA = "asia", "Asia"
+        CENTRAL_ASIA = "central_asia", "Central Asia and Caucasus"
+        EUROPE = "europe", "Europe and Türkiye"
+        AFRICA = "africa", "Africa"
+        AMERICAS = "americas", "Americas and Australia"
+
+    class Format(models.TextChoices):
+        EVISA = "evisa", "e-Visa"
+        ETA = "eta", "Online permit"
+        ARRIVAL = "arrival", "On arrival"
+        AGENCY = "agency", "Through an agency"
+        STICKER = "sticker", "Visa sticker"
+        EMBASSY = "embassy", "Embassy application"
+
     country = models.CharField(max_length=100, unique=True)
+    # db_default on the newer columns lets an older release keep saving records after a rollback.
+    country_code = models.CharField(
+        max_length=2, blank=True, default="", db_default="",
+        help_text="Two letters for the flag, for example my for Malaysia or tr for Türkiye.",
+    )
+    region = models.CharField(max_length=20, choices=Region.choices, blank=True, default="", db_default="")
+    visa_format = models.CharField(
+        "how it is issued", max_length=20, choices=Format.choices, blank=True, default="", db_default="",
+    )
     visa_type = models.CharField(max_length=100, blank=True)
+    stay = models.CharField(
+        max_length=100, blank=True, default="", db_default="", help_text="For example: Up to 30 days",
+    )
     price = models.DecimalField(
         max_digits=12,
         decimal_places=2,
         null=True,
-        blank=True
+        blank=True,
+        help_text="Your own rate per person. Leave blank to show \"Ask us\".",
     )
     currency = models.CharField(max_length=10, default="PKR")
     processing_time = models.CharField(max_length=100, blank=True)
-    requirements = models.TextField(blank=True)
-    notes = models.TextField(blank=True)
+    requirements = models.TextField(blank=True, help_text="Shown to visitors. Put one document on each line.")
+    good_to_know = models.CharField(
+        max_length=500, blank=True, default="", db_default="", help_text="One or two sentences shown to visitors.",
+    )
+    search_words = models.CharField(
+        max_length=300, blank=True, default="", db_default="",
+        help_text="Other words people search for, such as cities or older country names.",
+    )
+    sort_order = models.PositiveSmallIntegerField(
+        default=100, db_default=100, help_text="Lower numbers come first. The first eight also show on the homepage.",
+    )
+    notes = models.TextField(blank=True, help_text="For staff only. Not shown on the website.")
     image_url = models.URLField(blank=True)
     is_active = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -319,6 +361,36 @@ class VisaCountry(models.Model):
 
     def __str__(self):
         return self.country
+
+    @property
+    def anchor(self):
+        return f"visa-{slugify(self.country)}"
+
+    @property
+    def requirement_list(self):
+        return [line.strip(" -•\t") for line in self.requirements.splitlines() if line.strip(" -•\t")]
+
+
+class VisaOption(models.Model):
+    """One rate line under a country, for example "30 days, single entry"."""
+
+    visa_country = models.ForeignKey(VisaCountry, on_delete=models.CASCADE, related_name="options")
+    name = models.CharField(max_length=120, help_text="For example: 30 days, single entry")
+    price = models.DecimalField(
+        max_digits=12, decimal_places=2, null=True, blank=True, validators=[MinValueValidator(0)],
+        help_text="Your own rate per person. Leave blank to show \"Ask us\".",
+    )
+    currency = models.CharField(max_length=10, default="PKR")
+    processing_time = models.CharField(max_length=100, blank=True)
+    sort_order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["sort_order", "pk"]
+        verbose_name = "Visa option and rate"
+        verbose_name_plural = "Visa options and rates"
+
+    def __str__(self):
+        return f"{self.visa_country}: {self.name}"
 
 
 class UmrahDeparture(models.Model):
