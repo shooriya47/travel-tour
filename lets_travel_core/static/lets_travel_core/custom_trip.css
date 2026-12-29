@@ -136,11 +136,6 @@
 }
 .wizard-card.js-enhanced .wizard-panel.is-current {
     display: block;
-    animation: wizard-fade 0.24s ease;
-}
-@keyframes wizard-fade {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
 }
 
 /* Destination checkbox grid */

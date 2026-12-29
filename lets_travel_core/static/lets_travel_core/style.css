@@ -405,11 +405,20 @@ h1, h2, h3, h4 {
 }
 
 .nav-item:hover .nav-dropdown,
-.nav-item:focus-within .nav-dropdown,
+html:not(.js) .nav-item:focus-within .nav-dropdown,
 .nav-item.is-open .nav-dropdown {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+}
+
+/* Opened from the keyboard: show at once so focus can move straight into the menu */
+.nav-item.is-open .nav-dropdown { transition: none; }
+
+/* Escape closes the menu even while the pointer is still over it */
+.nav-item.is-dismissed:not(.is-open) .nav-dropdown {
+    opacity: 0;
+    visibility: hidden;
 }
 
 .nav-dropdown a {
@@ -464,25 +473,24 @@ h1, h2, h3, h4 {
 .mobile-drawer {
     position: fixed;
     inset: 0;
-    z-index: 1200;
+    z-index: 1300;
     display: flex;
     flex-direction: column;
     background: linear-gradient(165deg, var(--navy-950), var(--navy-800));
     color: var(--white);
     padding: 20px 24px 28px;
     overflow-y: auto;
-    opacity: 0;
+    overscroll-behavior: contain;
     visibility: hidden;
-    transform: translateY(-16px);
-    transition: opacity 0.28s ease, transform 0.28s ease, visibility 0s linear 0.28s;
 }
 
-.mobile-drawer.is-open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    transition: opacity 0.28s ease, transform 0.28s ease, visibility 0s;
-}
+/* No fade: a part-transparent drawer lets the page show through its links. */
+.mobile-drawer.is-open { visibility: visible; }
+
+/* Added to <body> by main.js while the drawer is open */
+.drawer-open .nav-toggle,
+.drawer-open .mobile-quickbar,
+.drawer-open .whatsapp-float { visibility: hidden; }
 
 .drawer-top {
     display: flex;
@@ -768,6 +776,7 @@ h1, h2, h3, h4 {
     color: var(--muted);
 }
 .breadcrumb--light a { color: var(--cyan-600); }
+.breadcrumb.breadcrumb--light a { color: #0b6699; }
 .breadcrumb--light .breadcrumb__current { color: var(--ink); }
 
 .page-hero h1 {
@@ -1188,10 +1197,10 @@ h1, h2, h3, h4 {
 .dest-card__body {
     position: relative;
     display: flex;
-    flex: 0 0 174px;
+    flex: 1 0 auto;
+    min-height: 174px;
     flex-direction: column;
     align-items: flex-start;
-    overflow: hidden;
     padding: 14px 18px 12px;
     width: 100%;
     background: #080f26;
@@ -1220,10 +1229,6 @@ h1, h2, h3, h4 {
     font-size: 12px;
     line-height: 1.4;
     color: rgba(235, 244, 255, 0.86);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
 .dest-card__link {
@@ -1706,6 +1711,7 @@ input[name="website_check"] {
 }
 
 .info-tile strong { font-size: 16px; color: var(--navy-900); }
+.info-tile strong a { color: var(--cyan-600); text-decoration: underline; text-underline-offset: 3px; }
 
 .price-sidebar {
     position: sticky;
@@ -2017,14 +2023,14 @@ input[name="website_check"] {
 /* Phase 4 package detail */
 .package-hero { position: relative; isolation: isolate; min-height: clamp(440px, 57vw, 640px); display: flex; align-items: end; overflow: hidden; color: white; background: #111b40; }
 .package-hero__image, .package-hero__scrim { position: absolute; inset: 0; width: 100%; height: 100%; }
-.package-hero__image { z-index: -2; object-fit: cover; animation: package-image-in 700ms ease-out both; }
+.package-hero__image { z-index: -2; object-fit: cover; }
 .package-hero__scrim { z-index: -1; background: linear-gradient(90deg, rgba(8,15,38,.9), rgba(8,15,38,.53) 60%, rgba(8,15,38,.15)), linear-gradient(0deg, rgba(8,15,38,.58), transparent 68%); }
 .package-hero--no-photo { background: radial-gradient(ellipse at 86% 22%, rgba(46,160,217,.2), transparent 30%), linear-gradient(128deg, #080f26, #17214b 72%, #111b40); }
 .package-hero--no-photo::after { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 74px, rgba(125,213,247,.035) 75px 76px); }
 .package-hero__inner { width: 100%; padding-top: 34px; padding-bottom: clamp(48px, 7vw, 84px); }
 .package-hero .breadcrumb { margin-bottom: clamp(48px, 9vw, 116px); color: rgba(255,255,255,.76); }
 .package-hero .breadcrumb a { color: white; }
-.package-hero__copy { max-width: 850px; animation: package-copy-in 560ms 70ms ease-out both; }
+.package-hero__copy { max-width: 850px; }
 .package-hero__copy h1 { margin: 12px 0; color: white; font-size: clamp(44px, 7.5vw, 82px); line-height: .98; letter-spacing: -.055em; }
 .package-hero__lead { max-width: 680px; color: rgba(255,255,255,.9); font-size: clamp(16px, 1.6vw, 20px); }
 .package-hero__facts { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
@@ -2050,8 +2056,6 @@ input[name="website_check"] {
 .package-flyer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
 .package-flyer h2 { margin-bottom: 5px !important; }
 .package-related { background: white; }
-@keyframes package-image-in { from { transform: scale(1.035); opacity: .78; } to { transform: scale(1); opacity: 1; } }
-@keyframes package-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 860px) { .package-content__layout { grid-template-columns: 1fr; } .package-price-panel { position: static; grid-row: 1; } }
 @media (max-width: 620px) {
     .package-hero { min-height: 550px; }
@@ -2063,11 +2067,9 @@ input[name="website_check"] {
     .package-content .info-grid { grid-template-columns: 1fr; }
     .package-info-grid__wide { grid-column: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .package-hero__image, .package-hero__copy { animation: none; } }
 
 /* Phase 5 travel services */
 .service-hero { min-height: 350px; display: flex; align-items: end; padding-top: calc(var(--nav-height) + 40px); padding-bottom: 62px; }
-.service-hero .page-hero__content { animation: service-copy-in 500ms ease-out both; }
 .service-hero--flight { background: linear-gradient(90deg, rgba(8,15,38,.86), rgba(8,15,38,.48) 62%, rgba(8,15,38,.2)), url("images/travel/services/flights-1920.webp") center/cover no-repeat; }
 .service-hero--visa { background: linear-gradient(90deg, rgba(8,15,38,.86), rgba(8,15,38,.48) 62%, rgba(8,15,38,.2)), url("images/travel/services/visas-1920.webp") center/cover no-repeat; }
 .service-hero--hotel { background: linear-gradient(90deg, rgba(8,15,38,.86), rgba(8,15,38,.48) 62%, rgba(8,15,38,.2)), url("images/travel/services/hotels-1920.webp") center/cover no-repeat; }
@@ -2097,9 +2099,7 @@ input[name="website_check"] {
 .visa-card__price { text-align: right; }
 .umrah-row { transition: transform var(--ease), background var(--ease), border-color var(--ease); }
 .status-page { background: radial-gradient(ellipse at 82% 8%, rgba(46,160,217,.09), transparent 34%), var(--ice-50); }
-.status-card { animation: service-copy-in 450ms ease-out both; }
 .status-card .btn { min-width: 150px; }
-@keyframes service-copy-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 700px) {
     .service-hero { min-height: 330px; padding-top: calc(var(--nav-height) + 30px); padding-bottom: 52px; }
     .form-shell { margin-top: -24px; }
@@ -2108,7 +2108,6 @@ input[name="website_check"] {
     .status-card { padding: 34px 22px; }
     .status-card .final-cta__actions { align-items: stretch; flex-direction: column; }
 }
-@media (prefers-reduced-motion: reduce) { .service-hero .page-hero__content, .status-card { animation: none; } }
 
 /* Phase 2 catalogue discovery */
 .catalog-search { padding: 24px 0 8px; }
@@ -2154,7 +2153,7 @@ input[name="website_check"] {
     background: #111b40;
 }
 .destination-hero__image, .destination-hero__overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
-.destination-hero__image { z-index: -2; object-fit: cover; animation: destination-arrive 700ms ease-out both; }
+.destination-hero__image { z-index: -2; object-fit: cover; }
 .destination-hero__overlay {
     z-index: -1;
     background: linear-gradient(90deg, rgba(8,15,38,.88), rgba(8,15,38,.48) 58%, rgba(8,15,38,.12)), linear-gradient(0deg, rgba(8,15,38,.55), transparent 70%);
@@ -2169,7 +2168,7 @@ input[name="website_check"] {
 .destination-hero__inner { width: 100%; padding-top: 34px; padding-bottom: clamp(48px, 7vw, 88px); }
 .destination-hero .breadcrumb { margin-bottom: clamp(50px, 10vw, 128px); color: rgba(255,255,255,.76); }
 .destination-hero .breadcrumb a { color: white; }
-.destination-hero__copy { max-width: 790px; animation: destination-copy-in 560ms 80ms ease-out both; }
+.destination-hero__copy { max-width: 790px; }
 .destination-hero__copy h1 { margin: 12px 0 3px; color: white; font-size: clamp(48px, 8vw, 88px); line-height: .98; letter-spacing: -.055em; }
 .destination-hero__place { color: var(--cyan-300); font-size: clamp(17px, 2vw, 22px); font-weight: 700; }
 .destination-hero__intro { max-width: 610px; margin-top: 17px; color: rgba(255,255,255,.88); font-size: clamp(15px, 1.4vw, 18px); }
@@ -2185,14 +2184,13 @@ input[name="website_check"] {
 .destination-facts__label { margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .destination-facts strong { color: var(--navy-900); font-size: 17px; }
 .destination-facts a { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--cyan-600); font-size: 13px; font-weight: 800; }
+.destination-facts strong a { display: inline; margin: 0; padding: 0; border: 0; font-size: inherit; }
 .destination-packages { scroll-margin-top: calc(var(--nav-height) + 18px); }
 .destination-empty { max-width: none; }
 .destination-bottom-cta { padding: clamp(40px, 6vw, 70px) 0; background: linear-gradient(125deg, #080f26, #17214b); color: white; }
 .destination-bottom-cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 26px; }
 .destination-bottom-cta h2 { margin: 8px 0; color: white; font-size: clamp(26px, 3.2vw, 38px); }
 .destination-bottom-cta p { color: rgba(255,255,255,.78); }
-@keyframes destination-arrive { from { transform: scale(1.035); opacity: .75; } to { transform: scale(1); opacity: 1; } }
-@keyframes destination-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 720px) {
     .destination-hero { min-height: 520px; }
     .destination-hero__inner { padding-bottom: 48px; }
@@ -2201,9 +2199,6 @@ input[name="website_check"] {
     .destination-hero__actions { align-items: stretch; flex-direction: column; max-width: 360px; }
     .destination-overview__grid { grid-template-columns: 1fr; }
     .destination-bottom-cta__inner { align-items: flex-start; flex-direction: column; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .destination-hero__image, .destination-hero__copy { animation: none; }
 }
 
 /* ==========================================================================
@@ -2307,6 +2302,20 @@ input[name="website_check"] {
 .header-contact a { color: rgba(246,250,255,.78); transition: color var(--ease); }
 .header-contact a:hover, .header-contact a:focus-visible { color: var(--white); }
 .header-contact a:first-child { color: var(--white); font-weight: 800; }
+
+/* White header (scrolled, or light pages such as Privacy and 404) needs dark text */
+.site-header.is-solid .header-contact a,
+.site-header.is-scrolled .header-contact a { color: var(--ink-soft); }
+.site-header.is-solid .header-contact a:first-child,
+.site-header.is-scrolled .header-contact a:first-child { color: var(--navy-900); }
+.site-header.is-solid .header-contact a:hover,
+.site-header.is-scrolled .header-contact a:hover,
+.site-header.is-solid .header-contact a:focus-visible,
+.site-header.is-scrolled .header-contact a:focus-visible,
+.site-header.is-solid .nav-item:hover > .nav-link,
+.site-header.is-scrolled .nav-item:hover > .nav-link,
+.site-header.is-solid .nav-item:focus-within > .nav-link,
+.site-header.is-scrolled .nav-item:focus-within > .nav-link { color: #0b6699; }
 .nav-dropdown {
     top: calc(100% + 9px);
     min-width: 270px;
@@ -2318,14 +2327,15 @@ input[name="website_check"] {
 }
 .nav-dropdown a { border-radius: 9px; color: rgba(246,250,255,.94); }
 .nav-dropdown a:hover, .nav-dropdown a:focus-visible { background: rgba(60,192,242,.13); color: var(--white); }
-.nav-dropdown small { color: rgba(220,234,248,.68); }
+.nav-dropdown a small { color: #cbd5e1; }
 .nav-actions { gap: 12px; }
 .nav-actions .btn { min-height: 44px; padding-inline: 19px; box-shadow: 0 8px 24px rgba(46,160,217,.22); }
 .nav-toggle { border: 1px solid rgba(125,213,247,.3); border-radius: 12px; color: white; }
 .nav-toggle:hover { background: rgba(60,192,242,.13); }
 
 .mobile-drawer {
-    padding: 20px clamp(20px, 6vw, 42px) 28px;
+    /* Bottom space clears the quick-contact bar and the phone's home indicator */
+    padding: 20px clamp(20px, 6vw, 42px) calc(58px + 28px + env(safe-area-inset-bottom, 0px));
     background: radial-gradient(ellipse at 100% 0, rgba(46,160,217,.15), transparent 38%), var(--navy-950);
 }
 .drawer-top { padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.12); }
@@ -2453,6 +2463,8 @@ input[name="website_check"] {
     text-decoration: underline;
     text-underline-offset: 2px;
 }
+.consent-note { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.consent-note a { color: var(--cyan-600); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .consent-item--optional .consent-check {
     color: var(--muted);
     font-size: 12.5px;
@@ -2532,4 +2544,28 @@ input[name="website_check"] {
         grid-template-columns: 1fr;
         gap: 10px;
     }
+}
+
+/* ==========================================================================
+   VISA ROWS (light version of .umrah-row) & LEGAL PAGES
+   ========================================================================== */
+
+.visa-row { background: var(--white); border-color: var(--border); box-shadow: var(--shadow-sm); }
+.visa-row:hover { background: var(--cyan-50); border-color: var(--cyan-500); }
+.visa-row strong { color: var(--navy-900); }
+.visa-row span { color: var(--muted); }
+.visa-row .accent-dark { color: var(--cyan-600); font-size: 18px; }
+.visa-grid--home { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 40px; }
+
+.legal-copy h1 { margin: 10px 0 18px; font-size: clamp(32px, 4vw, 44px); }
+.legal-copy p { margin-bottom: 18px; }
+.legal-copy p:last-child { margin-bottom: 0; }
+.legal-copy p a { color: var(--cyan-600); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Phones and small tablets use the bottom contact bar instead of the floating button */
+@media (max-width: 768px) {
+    body { padding-bottom: 58px; }
+    .whatsapp-float { display: none; }
+    .mobile-quickbar { display: grid; }
+    .mobile-quickbar a { min-height: 58px; }
 }

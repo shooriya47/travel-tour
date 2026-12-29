@@ -2,6 +2,8 @@
 (function () {
   "use strict";
 
+  document.documentElement.classList.add("js");
+
   // 1. Sticky navbar solid-state transition on scroll
   const header = document.getElementById("siteHeader");
   if (header && !header.classList.contains("is-solid")) {
@@ -42,9 +44,10 @@
       drawer.setAttribute("aria-hidden", "false");
       drawer.setAttribute("aria-modal", "true");
       document.body.style.overflow = "hidden";
+      document.body.classList.add("drawer-open");
       if (openBtn) {
         openBtn.setAttribute("aria-expanded", "true");
-        openBtn.setAttribute("aria-label", "Close menu");
+        openBtn.setAttribute("aria-label", "Close navigation menu");
       }
 
       // Let keyboard activation finish before moving focus into the dialog.
@@ -60,9 +63,10 @@
     drawer.setAttribute("aria-hidden", "true");
     drawer.setAttribute("aria-modal", "false");
     document.body.style.overflow = "";
+    document.body.classList.remove("drawer-open");
     if (openBtn) {
       openBtn.setAttribute("aria-expanded", "false");
-      openBtn.setAttribute("aria-label", "Open menu");
+      openBtn.setAttribute("aria-label", "Open navigation menu");
     }
     const restoreTarget = lastFocus;
     lastFocus = null;
@@ -121,6 +125,82 @@
         first.focus({ preventScroll: true });
       }
     }
+  });
+
+  // 2b. Desktop dropdown menus: keyboard and screen-reader support.
+  // Hover still opens them through CSS. Enter, Space or Down toggles from the keyboard.
+  document.querySelectorAll("[data-dropdown-trigger]").forEach((trigger) => {
+    const item = trigger.closest(".nav-item");
+    const menu = document.getElementById(trigger.getAttribute("aria-controls"));
+    if (!item || !menu) return;
+    const links = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+    let hovering = false;
+
+    const syncExpanded = () => {
+      const visible = item.classList.contains("is-open") ||
+        (hovering && !item.classList.contains("is-dismissed"));
+      trigger.setAttribute("aria-expanded", String(visible));
+    };
+    const open = () => {
+      item.classList.remove("is-dismissed");
+      item.classList.add("is-open");
+      syncExpanded();
+    };
+    const close = () => {
+      item.classList.remove("is-open");
+      item.classList.add("is-dismissed");
+      syncExpanded();
+    };
+
+    item.addEventListener("mouseenter", () => {
+      hovering = true;
+      item.classList.remove("is-dismissed");
+      syncExpanded();
+    });
+    item.addEventListener("mouseleave", () => {
+      hovering = false;
+      syncExpanded();
+    });
+    item.addEventListener("focusout", (event) => {
+      if (!item.contains(event.relatedTarget)) {
+        item.classList.remove("is-open");
+        syncExpanded();
+      }
+    });
+
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (item.classList.contains("is-open")) close();
+        else open();
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        open();
+        if (links[0]) links[0].focus();
+      }
+    });
+
+    menu.addEventListener("keydown", (event) => {
+      const index = links.indexOf(document.activeElement);
+      const last = links.length - 1;
+      const next = {
+        ArrowDown: index === last ? 0 : index + 1,
+        ArrowUp: index <= 0 ? last : index - 1,
+        Home: 0,
+        End: last,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      links[next].focus();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      const hadFocus = menu.contains(document.activeElement);
+      if (!item.classList.contains("is-open") && !hovering) return;
+      close();
+      if (hadFocus) trigger.focus();
+    });
   });
 
   // 3. Instant client-side package filters on /destinations/
