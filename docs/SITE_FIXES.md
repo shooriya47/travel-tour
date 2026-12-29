@@ -35,8 +35,9 @@
 
 ## Putting it live
 
-Pushing to the `main` branch on GitHub publishes through Vercel. To update the destination text there, open Django Admin,
-Destinations, select all, and run "Use the new website text". For any other host:
+Check first which server answers for www.letstravels.com. A push to `main` starts a Vercel build, but that does not
+update the site if the domain points to another host. Without a terminal, the destination text can be updated in
+Django Admin: Destinations, select all, "Use the new website text". On a cPanel host:
 
 1. Back up the live database and the current site files.
 2. Copy the changed files over the project, keeping the same folders. Leave `.env` alone.
