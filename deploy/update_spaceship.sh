@@ -11,7 +11,7 @@
 # changing anything if the server's code was edited by hand, checks the live site
 # afterwards, and puts the old version back by itself if that check fails.
 
-RELEASE="655ca63546a37c3195913f86491116c4ff6b728d"
+RELEASE="331fa3900650ab3d25871a15c4e492dc00742f53"
 # Versions the server may be on now, oldest first. A file that matches one of them was not edited by hand.
 BASELINES="cb875ace167c41d238f2f025c2ad0c8909cf6ada 729b90574118e505da1bfee083d2797902792969"
 
