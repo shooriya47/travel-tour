@@ -8,7 +8,7 @@
 # changing anything if the server's code was edited by hand, checks the live site
 # afterwards, and puts the old version back by itself if that check fails.
 
-RELEASE="faace5d9ec3d046741c10a3d94335dba985851a1"
+RELEASE="655ca63546a37c3195913f86491116c4ff6b728d"
 # Versions the server may be on now, oldest first. A file that matches one of them was not edited by hand.
 BASELINES="cb875ace167c41d238f2f025c2ad0c8909cf6ada 729b90574118e505da1bfee083d2797902792969"
 
@@ -287,7 +287,7 @@ def update():
         raise Stop(f"{error}\n\nPURANI WEBSITE WAPAS LAG GAYI HAI.")
 
     say("6/6  Visa list aur destinations ka text laga rahi hoon...")
-    for command in (("load_visa_countries", "--apply", "--only-when-empty"), ("refresh_destination_copy", "--apply")):
+    for command in (("load_visa_countries", "--apply", "--only-when-empty", "--refresh"), ("refresh_destination_copy", "--apply")):
         try:
             say("     " + django(*command).strip().splitlines()[-1])
         except Stop as error:
