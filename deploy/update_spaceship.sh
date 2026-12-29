@@ -4,6 +4,9 @@
 # Run it in the cPanel Terminal:
 #   curl -fsSL https://raw.githubusercontent.com/shooriya47/travel-tour/main/deploy/update_spaceship.sh | bash
 #
+# To also put the opening visa rates online (see load_visa_rates.py; countries with a rate are left alone):
+#   curl -fsSL https://raw.githubusercontent.com/shooriya47/travel-tour/main/deploy/update_spaceship.sh | LTT_RATES=yes bash
+#
 # It backs up the code and database first, never touches .env or uploads, stops before
 # changing anything if the server's code was edited by hand, checks the live site
 # afterwards, and puts the old version back by itself if that check fails.
@@ -287,7 +290,10 @@ def update():
         raise Stop(f"{error}\n\nPURANI WEBSITE WAPAS LAG GAYI HAI.")
 
     say("6/6  Visa list aur destinations ka text laga rahi hoon...")
-    for command in (("load_visa_countries", "--apply", "--only-when-empty", "--refresh"), ("refresh_destination_copy", "--apply")):
+    commands = [("load_visa_countries", "--apply", "--only-when-empty", "--refresh"), ("refresh_destination_copy", "--apply")]
+    if os.environ.get("LTT_RATES") == "yes":
+        commands.append(("load_visa_rates", "--apply"))
+    for command in commands:
         try:
             say("     " + django(*command).strip().splitlines()[-1])
         except Stop as error:

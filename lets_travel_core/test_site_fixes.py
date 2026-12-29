@@ -393,6 +393,30 @@ class VisaDirectoryTests(TestCase):
         self.assertNotContains(page, "Private staff note")
         self.assertNotContains(page, "Hidden")
 
+    def test_opening_rates_show_adult_prices_and_never_replace_staff_rates(self):
+        self.load(apply=True)
+        VisaCountry.objects.filter(country="Thailand").update(price="99000")
+        call_command("load_visa_rates", stdout=StringIO())
+        self.assertFalse(VisaOption.objects.exists())
+        call_command("load_visa_rates", apply=True, stdout=StringIO())
+        call_command("load_visa_rates", apply=True, stdout=StringIO())
+        self.assertEqual(VisaOption.objects.filter(visa_country__country="United Arab Emirates").count(), 4)
+        self.assertFalse(VisaOption.objects.filter(visa_country__country="Thailand").exists())
+
+        page = self.client.get("/visas/")
+        shown = {
+            visa.country: (visa.shown_price, visa.shown_currency, visa.price_is_from)
+            for visa in page.context["visa_countries"]
+        }
+        self.assertEqual(shown["United Arab Emirates"], (320, "AED", True))  # not the child rate
+        self.assertEqual(shown["Türkiye"][0], None)  # the e-Visa is not for everyone
+        self.assertEqual(shown["Malaysia"], (12500, "PKR", False))
+        self.assertEqual(shown["Thailand"], (99000, "PKR", False))
+        self.assertEqual(shown["Sri Lanka"][0], None)
+        self.assertContains(page, "30 days, child")
+        self.assertContains(page, "AUD 200 <small>+ service charges</small>")
+        self.assertContains(page, "See visa prices")
+
     def test_links_open_the_right_country_and_form(self):
         country = Country.objects.create(name="Malaysia", slug="malaysia")
         Destination.objects.create(name="Langkawi", slug="langkawi", country="Malaysia", country_record=country, region="international")

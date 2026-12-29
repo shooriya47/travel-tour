@@ -312,7 +312,7 @@ class TourPackageContentSourceInline(admin.TabularInline):
 class VisaOptionInline(admin.TabularInline):
     model = VisaOption
     extra = 1
-    fields = ("name", "price", "currency", "processing_time", "sort_order")
+    fields = ("name", "is_child", "price", "currency", "price_note", "processing_time", "sort_order")
 
 
 class VisaCountryContentSourceInline(admin.TabularInline):

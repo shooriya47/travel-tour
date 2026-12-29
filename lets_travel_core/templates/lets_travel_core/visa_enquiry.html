@@ -1,9 +1,9 @@
 {% extends "lets_travel_core/base.html" %}
 {% load static travel_extras %}
 
-{% block title %}Visa Help from Karachi: Documents by Country | Let's Travel & Tours{% endblock %}
-{% block meta_description %}Visa documents, stay and decision times by country for travellers from Pakistan, with links to the official pages. Ask Let's Travel & Tours in Karachi to prepare your file.{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/visa.css' %}?v=20261231">{% endblock %}
+{% block title %}{% if show_visa_fees %}Visa Prices and Documents from Karachi{% else %}Visa Help from Karachi: Documents by Country{% endif %} | Let's Travel & Tours{% endblock %}
+{% block meta_description %}Visa {% if show_visa_fees %}prices, {% endif %}documents, stay and decision times by country for travellers from Pakistan, with links to the official pages. Ask Let's Travel & Tours in Karachi to prepare your file.{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/visa.css' %}?v=20261231b">{% endblock %}
 
 {% block content %}
 
@@ -11,10 +11,15 @@
     <div class="container">
         <div class="page-hero__content">
             {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Visa Assistance" section_label="Services" section_url=home_url|add:"#services" only %}
+            {% if show_visa_fees %}
+            <h1>Visa prices and documents, country by country</h1>
+            <p>See our rate, what to prepare and how long a decision takes. Then let our Karachi team prepare your file.</p>
+            {% else %}
             <h1>Know what your visa needs before you apply</h1>
             <p>Choose a country to see the documents, how long you can stay and how long a decision takes. Then let our Karachi team prepare your file.</p>
+            {% endif %}
             <div class="visa-hero__actions">
-                {% if visa_groups %}<a class="btn btn--cyan" href="#visa-list">Find your country</a>{% endif %}
+                {% if visa_groups %}<a class="btn btn--cyan" href="#visa-list">{% if show_visa_fees %}See visa prices{% else %}Find your country{% endif %}</a>{% endif %}
                 <a class="btn btn--outline-light" href="#visa-form">Send an enquiry</a>
             </div>
         </div>
@@ -27,7 +32,7 @@
         <div class="visa-directory__head">
             <div>
                 <h2 id="visa-list-title">Find your country</h2>
-                <p>For Pakistani passports. Open a country to see what to prepare.</p>
+                <p>For Pakistani passports. Open a country to see {% if show_visa_fees %}every rate and {% endif %}what to prepare.</p>
             </div>
             <label class="visa-search" data-visa-tools hidden>
                 <span class="sr-only">Search a country or city</span>
@@ -55,15 +60,15 @@
                         <span class="visa-item__name"><strong>{{ visa.country }}</strong>{% if visa.visa_type or visa.stay %}<small>{{ visa.visa_type }}{% if visa.visa_type and visa.stay %}, {{ visa.stay|lower }}{% else %}{{ visa.stay }}{% endif %}</small>{% endif %}</span>
                         <span class="visa-item__format">{% if visa.visa_format %}<b class="visa-format visa-format--{{ visa.visa_format }}">{{ visa.get_visa_format_display }}</b>{% endif %}</span>
                         <span class="visa-item__time"><i>Decision time</i>{{ visa.processing_time|default:"Varies, ask us" }}</span>
-                        {% if show_visa_fees %}<span class="visa-item__fee"><i>Our rate</i>{% if visa.shown_price is not None %}{% if visa.price_is_from %}<small>from</small> {% endif %}{{ visa.shown_currency }} {{ visa.shown_price|format_price }}{% else %}Ask us{% endif %}</span>{% endif %}
+                        {% if show_visa_fees %}<span class="visa-item__fee"><i>Our rate</i>{% if visa.shown_price is not None %}{% if visa.price_is_from %}<small>from</small> {% endif %}{{ visa.shown_currency }} {{ visa.shown_price|format_price }}{% if visa.shown_note %} <small>{{ visa.shown_note }}</small>{% endif %}{% else %}Ask us{% endif %}</span>{% endif %}
                         <svg class="visa-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                     </summary>
                     <div class="visa-item__body">
                         <div class="visa-item__details">
                             {% with options=visa.options.all %}{% if options %}
-                            <h4>Visa options</h4>
+                            <h4>{% if show_visa_fees %}Rates per person{% else %}Visa options{% endif %}</h4>
                             <ul class="visa-options">
-                                {% for option in options %}<li><span>{{ option.name }}{% if option.processing_time %}<small>{{ option.processing_time }}</small>{% endif %}</span><b>{% if option.price is not None %}{{ option.currency }} {{ option.price|format_price }}{% else %}Ask us{% endif %}</b></li>{% endfor %}
+                                {% for option in options %}<li><span>{{ option.name }}{% if option.is_child %}, child{% endif %}{% if option.processing_time %}<small>{{ option.processing_time }}</small>{% endif %}</span><b>{% if option.price is not None %}{{ option.currency }} {{ option.price|format_price }}{% if option.price_note %} <small>{{ option.price_note }}</small>{% endif %}{% else %}Ask us{% endif %}</b></li>{% endfor %}
                             </ul>
                             {% endif %}{% endwith %}
                             {% with documents=visa.requirement_list %}{% if documents %}

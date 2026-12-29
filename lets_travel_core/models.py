@@ -381,6 +381,11 @@ class VisaOption(models.Model):
         help_text="Your own rate per person. Leave blank to show \"Ask us\".",
     )
     currency = models.CharField(max_length=10, default="PKR")
+    price_note = models.CharField(
+        "added to the rate", max_length=60, blank=True, default="", db_default="",
+        help_text="For example: + service charges",
+    )
+    is_child = models.BooleanField("child rate", default=False, db_default=False)
     processing_time = models.CharField(max_length=100, blank=True)
     sort_order = models.PositiveSmallIntegerField(default=0)
 

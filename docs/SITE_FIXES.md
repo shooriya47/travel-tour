@@ -39,6 +39,11 @@
   - One rate: fill in **Price**. Several visas: add lines under **Visa options and rates**. Blank shows "Ask us".
     The rate column appears once at least one rate is saved.
   - Country, documents, decision time and order can be changed in the same place. **Notes** are for staff only.
+  - Tick **child rate** for children's prices and use **added to the rate** for text such as "+ service charges". The list
+    shows the lowest adult rate.
+  - `python manage.py load_visa_rates --apply` adds opening rates where there are none. They match another Karachi agency's
+    public rates on 30 December 2026, so confirm each with the supplier. The preview site has them; the live site gets them
+    only when the update is run with `LTT_RATES=yes`.
   - Rules were read on the official pages on 30 December 2026. Each country stores its links under content sources.
     The United States, Canada and Australia state no times because those pages were not checked. Look again every few months.
   - `python manage.py load_visa_countries --apply` adds missing starter countries and never changes staff entries or sets a price.

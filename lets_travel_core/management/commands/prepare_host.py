@@ -28,4 +28,5 @@ class Command(BaseCommand):
         else:
             call_command("load_phase13c_destinations", stdout=self.stdout)
         call_command("load_visa_countries", apply=True, only_when_empty=True, refresh=True, stdout=self.stdout)
+        call_command("load_visa_rates", apply=True, only_when_empty=True, stdout=self.stdout)
         self.stdout.write(self.style.SUCCESS("Database is ready."))

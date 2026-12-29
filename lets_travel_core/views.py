@@ -656,12 +656,15 @@ def visa_enquiry(request):
             groups.append({"value": value or "other", "label": label, "rows": rows})
     for visa in visa_countries:
         visa.country_page = country_pages.get(visa.country.casefold())
-        priced = [option for option in visa.options.all() if option.price is not None]
-        # Amounts in different currencies cannot be compared, so "from" stays within one.
-        priced = [option for option in priced if option.currency == priced[0].currency]
-        cheapest = min(priced, key=lambda option: option.price) if priced else visa
-        visa.shown_price, visa.shown_currency = cheapest.price, cheapest.currency
-        visa.price_is_from = len({option.price for option in priced}) > 1
+        # The list shows the main adult rate. Child rates and amounts in another currency are only in the details.
+        adult = [option for option in visa.options.all() if not option.is_child]
+        main = adult[0] if adult else visa
+        same = [option for option in adult if option.price is not None and option.currency == main.currency]
+        if main.price is not None and same:
+            main = min(same, key=lambda option: option.price)
+        visa.shown_price, visa.shown_currency = main.price, main.currency
+        visa.shown_note = getattr(main, "price_note", "")
+        visa.price_is_from = main.price is not None and len({option.price for option in same}) > 1
 
     return _handle_enquiry(
         request,

@@ -3,7 +3,7 @@
 {% block title %}{{ destination.name }}, {{ destination.country }} | Let's Travel & Tours{% endblock %}
 {% block meta_description %}{% if destination.short_description %}{{ destination.short_description }}{% else %}Explore {{ destination.name }}, {{ destination.country }} destination inspiration and enquire about a custom trip with Let's Travel & Tours.{% endif %}{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261231">
+<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}?v=20261231b">
 {% breadcrumb_schema request "Home" "/" "Destinations" "/destinations/" destination.name "" as bc_schema %}
 {{ bc_schema|json_ld }}
 {% endblock %}

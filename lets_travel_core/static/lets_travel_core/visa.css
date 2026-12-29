@@ -38,6 +38,7 @@
 .visa-item__time, .visa-item__fee { color: var(--ink); font-size: 15px; line-height: 1.4; }
 .visa-item__fee { color: var(--navy-900); font-weight: 800; }
 .visa-item__fee small { color: var(--ink-soft); font-size: 14px; font-weight: 600; }
+.visa-item__fee small { white-space: nowrap; }
 .visa-item__time i, .visa-item__fee i { display: none; }
 .visa-item__chevron { width: 20px; height: 20px; color: var(--navy-900); transition: transform .18s ease; }
 .visa-item[open] .visa-item__chevron { transform: rotate(180deg); }
@@ -55,7 +56,8 @@
 .visa-options { margin: 0 0 22px; padding: 0; list-style: none; }
 .visa-options li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--ink); font-size: 15px; }
 .visa-options small { display: block; color: var(--ink-soft); font-size: 14px; }
-.visa-options b { color: var(--navy-900); white-space: nowrap; }
+.visa-options b { color: var(--navy-900); font-size: 16px; text-align: right; }
+.visa-options b small { display: inline; font-weight: 600; }
 .visa-documents { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 32px; }
 .visa-documents li { position: relative; break-inside: avoid; padding: 4px 0 4px 24px; color: var(--ink); font-size: 15px; line-height: 1.5; }
 .visa-documents li::before { content: ""; position: absolute; left: 3px; top: 10px; width: 11px; height: 6px; border: solid var(--cyan-600); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
@@ -63,7 +65,7 @@
 .visa-item__source { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .visa-item__source a, .visa-item__link { color: #0b6699; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .visa-item__actions { display: grid; gap: 10px; align-content: start; }
-.visa-item__link { justify-self: center; padding: 10px; font-size: 15px; }
+.visa-item__link { justify-self: center; padding: 10px; font-size: 15px; text-align: center; }
 .visa-none { padding: 40px 20px; text-align: center; }
 .visa-none p { margin-bottom: 16px; color: var(--ink-soft); }
 .visa-directory__note { max-width: 78ch; margin-top: 26px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }

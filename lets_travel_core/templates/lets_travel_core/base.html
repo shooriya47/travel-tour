@@ -28,8 +28,8 @@
 
     <link rel="preload" href="{% static 'lets_travel_core/fonts/archivo-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="{% static 'lets_travel_core/style.css' %}?v=20261231">
-    <link rel="stylesheet" href="{% static 'lets_travel_core/header.css' %}?v=20261231">
+    <link rel="stylesheet" href="{% static 'lets_travel_core/style.css' %}?v=20261231b">
+    <link rel="stylesheet" href="{% static 'lets_travel_core/header.css' %}?v=20261231b">
     {{ agency_schema|json_ld }}
     {% block extra_head %}{% endblock %}
 </head>
@@ -269,7 +269,7 @@
     <a href="{% url 'custom_trip_wizard' %}">Plan Trip</a>
 </nav>
 
-<script src="{% static 'lets_travel_core/main.js' %}?v=20261231" defer></script>
+<script src="{% static 'lets_travel_core/main.js' %}?v=20261231b" defer></script>
 {% block extra_js %}{% endblock %}
 </body>
 </html>
