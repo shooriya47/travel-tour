@@ -9,11 +9,7 @@
 <section class="page-hero page-hero--compact service-hero service-hero--visa">
     <div class="container">
         <div class="page-hero__content">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="{% url 'home' %}">Home</a>
-                <span aria-hidden="true">&rsaquo;</span>
-                <span class="breadcrumb__current">Visa Assistance</span>
-            </nav>
+            {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Visa Assistance" section_label="Services" section_url=home_url|add:"#services" only %}
             <span class="eyebrow eyebrow--light eyebrow--rule">Travel Beyond Borders</span>
             <h1>Visa <span class="accent">Assistance.</span></h1>
             <p>Tell us your nationality and destination country. Our visa consultants will guide you through requirements, documents, and next steps.</p>

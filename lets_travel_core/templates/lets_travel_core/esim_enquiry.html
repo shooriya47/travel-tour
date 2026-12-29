@@ -1,6 +1,6 @@
 {% extends "lets_travel_core/base.html" %}
 
-{% block title %}Worldwide E-SIM Enquiry | Let's Travel & Tours{% endblock %}
+{% block title %}Worldwide eSIM Enquiry | Let's Travel & Tours{% endblock %}
 {% block meta_description %}Stay connected wherever you travel. Request international eSIM data plans with Let's Travel & Tours.{% endblock %}
 
 {% block content %}
@@ -8,13 +8,9 @@
 <section class="page-hero page-hero--compact service-hero service-hero--esim">
     <div class="container">
         <div class="page-hero__content">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="{% url 'home' %}">Home</a>
-                <span aria-hidden="true">&rsaquo;</span>
-                <span class="breadcrumb__current">Worldwide E-Sims</span>
-            </nav>
+            {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Worldwide eSIMs" section_label="Services" section_url=home_url|add:"#services" only %}
             <span class="eyebrow eyebrow--light eyebrow--rule">Global Connectivity</span>
-            <h1>Worldwide <span class="accent">E-Sims.</span></h1>
+            <h1>Worldwide <span class="accent">eSIMs.</span></h1>
             <p>Stay connected abroad without roaming surprises. Share your destination, travel dates, and data allowance requirements.</p>
         </div>
     </div>
@@ -23,8 +19,8 @@
 <div class="form-shell">
     <div class="form-card">
         <div class="form-card__head">
-            <span class="eyebrow">E-SIM Services</span>
-            <h2>Request an International E-SIM</h2>
+            <span class="eyebrow">eSIM Services</span>
+            <h2>Request an International eSIM</h2>
             <p>Fields marked with * are required.</p>
         </div>
 
@@ -54,7 +50,7 @@
 
             {% include "lets_travel_core/includes/consent_fields.html" with form=form %}
 
-            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit E-SIM Enquiry &rarr;</button>
+            <button type="submit" class="btn btn--cyan btn--block" style="margin-top: 24px;">Submit eSIM Enquiry &rarr;</button>
             <p class="form-disclaimer">Our team will confirm plan compatibility, pricing, and activation instructions.</p>
         </form>
     </div>

@@ -8,11 +8,7 @@
 <section class="page-hero page-hero--compact service-hero {% if page_title == 'Travel Insurance Enquiry' %}service-hero--insurance{% else %}service-hero--business{% endif %}">
     <div class="container">
         <div class="page-hero__content">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="{% url 'home' %}">Home</a>
-                <span aria-hidden="true">&rsaquo;</span>
-                <span class="breadcrumb__current">{{ page_title }}</span>
-            </nav>
+            {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label=page_title section_label="Services" section_url=home_url|add:"#services" only %}
             <span class="eyebrow eyebrow--light eyebrow--rule">{{ brand.name }}</span>
             <h1>{{ page_title }}</h1>
             <p>{{ page_intro }}</p>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">
 <link rel="stylesheet" href="{% static 'lets_travel_core/umrah.css' %}">
 {% breadcrumb_schema request "Home" "/" "Umrah" "" as bc_schema %}
-{{ bc_schema|json_script:"breadcrumb-jsonld" }}
+{{ bc_schema|json_ld }}
 {% endblock %}
 
 {% block content %}
@@ -15,11 +15,7 @@
 <section class="page-hero page-hero--compact service-hero service-hero--umrah">
     <div class="container">
         <div class="page-hero__content">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="{% url 'home' %}">Home</a>
-                <span aria-hidden="true">&rsaquo;</span>
-                <span class="breadcrumb__current">Umrah</span>
-            </nav>
+            {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Umrah" section_label="Services" section_url=home_url|add:"#services" only %}
             <span class="eyebrow eyebrow--light eyebrow--rule">Sacred Journeys &middot; Enquiry Desk</span>
             <h1>Umrah <span class="accent">With Care &amp; Clarity.</span></h1>
             <p>Whether you are planning a group pilgrimage, a family Umrah on custom dates, or closer stays in Makkah and Madinah, share your requirements and our Karachi team will respond with tailored options.</p>

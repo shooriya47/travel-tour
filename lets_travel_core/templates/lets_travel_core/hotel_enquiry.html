@@ -8,11 +8,7 @@
 <section class="page-hero page-hero--compact service-hero service-hero--hotel">
     <div class="container">
         <div class="page-hero__content">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="{% url 'home' %}">Home</a>
-                <span aria-hidden="true">&rsaquo;</span>
-                <span class="breadcrumb__current">Hotels</span>
-            </nav>
+            {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Hotels" section_label="Services" section_url=home_url|add:"#services" only %}
             <span class="eyebrow eyebrow--light eyebrow--rule">Worldwide Accommodation</span>
             <h1>Find Your <span class="accent">Perfect Stay.</span></h1>
             <p>Tell us your destination, travel dates, and room preference. Our team will source suitable hotel options and rates.</p>

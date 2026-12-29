@@ -11,6 +11,10 @@
         {% endfor %}
     </div>
 
+    <p class="consent-note">
+        Please also read our <a href="{% url 'terms_and_conditions' %}" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>, which explain how enquiries, bookings, cancellations and refunds work.
+    </p>
+
     <div class="consent-item consent-item--optional">
         <label class="consent-check" for="{{ form.marketing_consent.id_for_label }}">
             {{ form.marketing_consent }}

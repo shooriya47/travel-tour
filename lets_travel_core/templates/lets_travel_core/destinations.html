@@ -1,17 +1,17 @@
 {% extends "lets_travel_core/base.html" %}
 {% load static %}
 {% block title %}{% if selected_region == 'pakistan' %}Pakistan Tours{% elif selected_region == 'international' %}International Destinations{% else %}Explore Destinations | Let's Travel & Tours{% endif %}{% endblock %}
-{% block meta_description %}Browse Pakistan and international destination inspiration from Let's Travel & Tours. Explore places and enquire about a custom trip; listings do not confirm packages or availability.{% endblock %}
+{% block meta_description %}Browse Pakistan and international destination inspiration from Let's Travel & Tours. Explore places and enquire about a custom trip.{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">{% endblock %}
 {% block content %}
 <section class="catalogue-hero">
   <div class="catalogue-hero__art" aria-hidden="true"></div>
   <div class="container catalogue-hero__inner">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{% if selected_region == 'pakistan' %}Pakistan Tours{% elif selected_region == 'international' %}International Destinations{% else %}Destinations{% endif %}</span></nav>
-    <span class="eyebrow eyebrow--light eyebrow--rule">Let's Travel &amp; Tours · Destination inspiration</span>
+    {% if selected_region == 'pakistan' %}{% url 'destinations' as section_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Pakistan" section_label="Destinations" section_url=section_url only %}{% elif selected_region == 'international' %}{% url 'destinations' as section_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="International" section_label="Destinations" section_url=section_url only %}{% else %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Destinations" only %}{% endif %}
+    <span class="eyebrow eyebrow--light eyebrow--rule">Let's Travel &amp; Tours · Destinations</span>
     <h1>{% if selected_region == 'pakistan' %}Discover Pakistan{% elif selected_region == 'international' %}Explore beyond borders{% else %}Find a place that moves you{% endif %}</h1>
-    <p>Explore places to consider for your next journey. These destination pages are inspiration for custom trip enquiries; they do not represent confirmed packages or availability.</p>
-    <div class="catalogue-hero__links"><a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}">Plan a custom trip <span aria-hidden="true">→</span></a><a class="catalogue-hero__text-link" href="{% url 'country_index' %}">Browse by country <span aria-hidden="true">↗</span></a></div>
+    <p>{% if selected_region == 'pakistan' %}Karakoram valleys, forest hill stations and historic cities, all a conversation away from Karachi.{% elif selected_region == 'international' %}City breaks, island beaches and cultural capitals to consider for your next holiday.{% else %}From Karakoram valleys to island beaches, find ideas for your next journey and let us plan the details.{% endif %}</p>
+    <div class="catalogue-hero__links"><a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}">Plan a custom trip <span aria-hidden="true">→</span></a><a class="btn btn--outline-light" href="{% url 'country_index' %}">Browse by country</a></div>
   </div>
 </section>
 <section class="catalogue-tools" aria-label="Search and filter destinations">
@@ -30,17 +30,17 @@
 {% if packages %}
 <section class="section section--ivory catalogue-packages" aria-labelledby="catalogue-packages-title">
   <div class="container">
-    <div class="section-header"><div><span class="eyebrow eyebrow--rule">Published package information</span><h2 id="catalogue-packages-title">Available package pages</h2><p>Only active package records are shown here. Ask us to verify current details before making plans.</p></div></div>
+    <div class="section-header"><div><span class="eyebrow eyebrow--rule">Tour packages</span><h2 id="catalogue-packages-title">Packages to consider</h2></div></div>
     <div class="pkg-grid">{% for package in packages %}{% include "lets_travel_core/includes/package_card.html" with package=package %}{% endfor %}</div>
   </div>
 </section>
 {% endif %}
 <section class="section catalogue-results" aria-labelledby="destination-results-title">
   <div class="container">
-    <div class="section-header"><div><span class="eyebrow eyebrow--rule">{% if selected_region == 'pakistan' %}Pakistan{% elif selected_region == 'international' %}International{% else %}Explore places{% endif %}</span><h2 id="destination-results-title">Destinations to discover</h2><p>Destination inspiration only. Package offerings, travel arrangements and availability are discussed separately through an enquiry.</p></div><span class="catalogue-count">{{ destinations|length }} place{{ destinations|length|pluralize }}</span></div>
+    <div class="section-header"><div><span class="eyebrow eyebrow--rule">{% if selected_region == 'pakistan' %}Pakistan{% elif selected_region == 'international' %}International{% else %}Explore places{% endif %}</span><h2 id="destination-results-title">Destinations to discover</h2><p>These pages are travel ideas. We confirm packages, prices and availability when you enquire.</p></div><span class="catalogue-count">{{ destinations|length }} place{{ destinations|length|pluralize }}</span></div>
     {% if destinations %}<div class="destination-card-grid">{% for destination in destinations %}{% include "lets_travel_core/includes/destination_card.html" with destination=destination %}{% endfor %}</div>
-    {% else %}<div class="empty-state destination-empty"><span class="eyebrow">No matching destinations</span><h3>Try a broader search</h3><p>Clear one or more filters, or share a destination idea with our travel team.</p><a class="btn btn--cyan" href="{% url 'home' %}#contact">Ask about a custom trip</a></div>{% endif %}
+    {% else %}<div class="empty-state destination-empty"><span class="eyebrow">No matching destinations</span><h3>Try a broader search</h3><p>Clear one or more filters, or share a destination idea with our travel team.</p><a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}">Plan a custom trip</a></div>{% endif %}
   </div>
 </section>
-<section class="destination-bottom-cta"><div class="container destination-bottom-cta__inner"><div><span class="eyebrow eyebrow--light">Made around your plans</span><h2>Have a place in mind?</h2><p>Tell us what you are considering and our team can discuss a custom enquiry.</p></div><a class="btn btn--cyan" href="{% url 'home' %}#contact">Plan your trip <span aria-hidden="true">→</span></a></div></section>
+<section class="destination-bottom-cta"><div class="container destination-bottom-cta__inner"><div><span class="eyebrow eyebrow--light">Made around your plans</span><h2>Have a place in mind?</h2><p>Tell us what you are considering and our team can discuss a custom enquiry.</p></div><a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}">Plan your trip <span aria-hidden="true">→</span></a></div></section>
 {% endblock %}

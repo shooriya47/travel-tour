@@ -6,7 +6,7 @@
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">
 {% breadcrumb_schema request "Home" "/" "Packages" "/tour-packages/" package.title "" as bc_schema %}
-{{ bc_schema|json_script:"breadcrumb-jsonld" }}
+{{ bc_schema|json_ld }}
 {% endblock %}
 
 {% block content %}
@@ -27,12 +27,7 @@
     {% endif %}
     <div class="package-hero__scrim" aria-hidden="true"></div>
     <div class="container package-hero__inner">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span>
-            <a href="{% url 'package_catalogue' %}">Packages</a>
-            {% if package.destination_page and package.destination_page.is_active %}<span aria-hidden="true">/</span><a href="{% url 'destination_detail' package.destination_page.slug %}">{{ package.destination_page.name }}</a>{% endif %}
-            <span aria-hidden="true">/</span><span class="breadcrumb__current" aria-current="page">{{ package.title }}</span>
-        </nav>
+        {% url 'package_catalogue' as section_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label=package.title section_label="Packages" section_url=section_url only %}
         <div class="package-hero__copy">
             <span class="eyebrow eyebrow--light eyebrow--rule">{{ package.destination }}{% if package.destination_page %}, {{ package.destination_page.country }}{% endif %}{% if package.star_rating %} &middot; {{ package.star_rating|star_string }}{% endif %}</span>
             <h1 id="package-title">{{ package.title }}</h1>
@@ -84,7 +79,7 @@
                 <span class="eyebrow eyebrow--rule">At a glance</span>
                 <h2>Package details</h2>
                 <div class="info-grid package-info-grid">
-                    <div class="info-tile"><span>Destination</span><strong>{{ package.destination }}{% if package.destination_page %}, {{ package.destination_page.country }}{% endif %}</strong></div>
+                    <div class="info-tile"><span>Destination</span><strong>{% if package.destination_page and package.destination_page.is_active %}<a href="{% url 'destination_detail' package.destination_page.slug %}">{{ package.destination }}</a>{% else %}{{ package.destination }}{% endif %}{% if package.destination_page %}, {{ package.destination_page.country }}{% endif %}</strong></div>
                     {% if package.duration_days or package.nights %}<div class="info-tile"><span>Duration</span><strong>{% if package.duration_days %}{{ package.duration_days }} days{% endif %}{% if package.duration_days and package.nights %} / {% endif %}{% if package.nights %}{{ package.nights }} nights{% endif %}</strong></div>{% endif %}
                     <div class="info-tile"><span>Category</span><strong>{{ package.get_category_display }}</strong></div>
                     {% if package.star_rating %}<div class="info-tile"><span>Hotel Category</span><strong>{{ package.star_rating }} Star</strong></div>{% endif %}

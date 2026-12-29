@@ -8,11 +8,7 @@
 <section class="page-hero page-hero--compact service-hero service-hero--flight">
     <div class="container">
         <div class="page-hero__content">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="{% url 'home' %}">Home</a>
-                <span aria-hidden="true">&rsaquo;</span>
-                <span class="breadcrumb__current">Flight Enquiry</span>
-            </nav>
+            {% url 'home' as home_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Flight Enquiry" section_label="Services" section_url=home_url|add:"#services" only %}
             <span class="eyebrow eyebrow--light eyebrow--rule">Ticketing Desk</span>
             <h1>Flight <span class="accent">Enquiry.</span></h1>
             <p>Request domestic or international one-way, return, and multi-city flight quotations. Our consultants respond with available options.</p>

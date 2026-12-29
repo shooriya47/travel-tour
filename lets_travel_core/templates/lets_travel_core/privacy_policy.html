@@ -1,12 +1,13 @@
 {% extends "lets_travel_core/base.html" %}
 
 {% block title %}Privacy Policy | Let's Travel & Tours{% endblock %}
-{% block meta_description %}How Let's Travel & Tours collects, protects, and uses customer enquiry information. Draft policy version 2026-12-v1.{% endblock %}
+{% block meta_description %}How Let's Travel & Tours collects, protects, and uses customer enquiry information.{% endblock %}
 {% block header_class %}is-solid{% endblock %}
 
 {% block content %}
 <section class="section section--ivory" style="padding-top: calc(var(--nav-height) + 52px);">
     <div class="container" style="max-width: 820px;">
+        {% include "lets_travel_core/includes/breadcrumb.html" with page_label="Privacy Policy" section_label="Legal" modifier="breadcrumb--light" only %}
         <div class="detail-card">
             <span class="eyebrow">Legal &amp; Trust &middot; Version 2026-12-v1</span>
             <h1 style="font-size: clamp(32px, 4vw, 44px); margin: 10px 0 18px;">Privacy Policy</h1>
@@ -22,7 +23,8 @@
             <p style="margin-bottom: 18px;">When you choose to open a WhatsApp chat link, your message is handled under WhatsApp's own terms and privacy practices. Third-party flyer or source reference links open in a new tab and are governed by their respective sites.</p>
 
             <h2>4. Data Retention &amp; Deletion Requests</h2>
-            <p style="margin-bottom: 18px;">Enquiry records are stored so our Karachi team can respond to your request and manage follow-up. <em>Note for owner/legal review: the specific retention duration and statutory archiving period should be confirmed by Let's Travel &amp; Tours management and legal counsel before final publication.</em> You may request access to, correction of, or deletion of your enquiry information by contacting us using the details below.</p>
+            {# OWNER INPUT NEEDED: add the confirmed retention period here once management has decided it. Template comments like this never reach visitors. #}
+            <p style="margin-bottom: 18px;">Enquiry records are stored so our Karachi team can respond to your request and manage follow-up. You may request access to, correction of, or deletion of your enquiry information by contacting us using the details below.</p>
 
             <h2>5. Security &amp; Staff Access</h2>
             <p style="margin-bottom: 18px;">Our website uses CSRF protection, strict Content Security Policy headers, per-IP rate limiting, honeypot spam checks, 8-hour staff sessions, and staff-only Django Admin access to help safeguard submitted records. Internal staff notes are never publicly displayed. Email alerts sent to staff avoid including unnecessary full personal message details.</p>

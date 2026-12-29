@@ -1,0 +1,58 @@
+{% extends "lets_travel_core/base.html" %}
+
+{# OWNER REVIEW: each clause marked REVIEW below needs sign-off. See docs/SITE_FIXES.md. Template comments never reach visitors. #}
+
+{% block title %}Terms & Conditions | Let's Travel & Tours{% endblock %}
+{% block meta_description %}How enquiries, quotations, bookings, cancellations and refunds work with Let's Travel & Tours, Karachi.{% endblock %}
+{% block header_class %}is-solid{% endblock %}
+
+{% block content %}
+<section class="section section--ivory" style="padding-top: calc(var(--nav-height) + 52px);">
+    <div class="container" style="max-width: 820px;">
+        {% include "lets_travel_core/includes/breadcrumb.html" with page_label="Terms & Conditions" section_label="Legal" modifier="breadcrumb--light" only %}
+        <div class="detail-card legal-copy">
+            <span class="eyebrow">Legal &amp; Trust</span>
+            <h1>Terms &amp; Conditions</h1>
+            <p>Last updated: December 2026</p>
+
+            <h2>1. About These Terms</h2>
+            <p>These terms explain how {{ brand.website }} works and how {{ brand.name }} (licence {{ brand.license }}) handles enquiries and bookings. Anything agreed with you in a written booking confirmation applies alongside these terms.</p>
+
+            <h2>2. Enquiries Are Not Bookings</h2>
+            <p>Sending a form, email or WhatsApp message asks us for information. It does not reserve a seat, room, visa appointment, tour or policy, and it does not commit you to buy anything. This website does not take payments.</p>
+
+            {# REVIEW 3: how long is a quotation valid, and what deposit is needed? #}
+            <h2>3. Quotations &amp; Prices</h2>
+            <p>Prices and availability can change until a booking is confirmed. Prices shown on the website are starting points. The price that applies to you is the one in your written booking confirmation.</p>
+
+            <h2>4. Confirming a Booking</h2>
+            <p>A booking is confirmed only when our team tells you so in writing. Please check names, dates, passport details and travel times as soon as you receive your confirmation, and tell us straight away if anything is wrong.</p>
+
+            {# REVIEW 5: do you charge an agency cancellation or amendment fee? If so, state it here. #}
+            <h2>5. Changes &amp; Cancellations</h2>
+            <p>To change or cancel a booking, contact us in writing by email or WhatsApp. Airlines, hotels, insurers and other suppliers set their own change and cancellation rules, and their charges may apply. Ask us for the rules on your booking before you pay.</p>
+
+            {# REVIEW 6: confirm refund method, processing time and any non-refundable fees. #}
+            <h2>6. Refunds</h2>
+            <p>Whether a refund is due, and how much, depends on the terms in your booking confirmation and the rules of the supplier involved. Some fares, rooms and fees are non-refundable. We will tell you what applies to your booking when you ask to cancel.</p>
+
+            {# REVIEW 7: confirm whether visa service fees are refundable after refusal. #}
+            <h2>7. Visas, Passports &amp; Travel Documents</h2>
+            <p>We can guide you on documents and applications, but the embassy or immigration authority makes every visa decision. We cannot guarantee approval or processing times. You are responsible for holding a valid passport, visa and any other documents your trip needs.</p>
+
+            <h2>8. Travel Suppliers &amp; Insurance</h2>
+            <p>Flights, hotels, transport, eSIMs and insurance are provided by separate companies under their own terms. We recommend suitable travel insurance for every trip. The insurer&rsquo;s policy document sets out what is and is not covered.</p>
+
+            <h2>9. Website Information</h2>
+            <p>Destination pages are travel ideas. They do not confirm that a tour, hotel or date is available. Please check current travel advice for your destination before you go.</p>
+
+            <h2>10. Your Privacy</h2>
+            <p>Our <a href="{% url 'privacy_policy' %}">Privacy Policy</a> explains what we collect when you enquire and how to ask us to correct or delete it.</p>
+
+            {# REVIEW: liability limits, governing law and dispute handling are deliberately NOT included. Ask your lawyer whether to add them. #}
+            <h2>11. Questions or Complaints</h2>
+            <p>Email <a href="mailto:{{ brand.email }}">{{ brand.email }}</a>, call <a href="{{ brand.phone_href }}">{{ brand.phone_display }}</a>, or visit {{ brand.address }}</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

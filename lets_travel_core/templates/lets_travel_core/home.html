@@ -27,7 +27,7 @@
 
             <div class="hero-actions">
                 <a href="{% url 'custom_trip_wizard' %}" class="btn btn--cyan">Plan My Journey &rarr;</a>
-                <a href="{% url 'destinations' %}" class="btn btn--outline-light">Explore Destinations &amp; Packages</a>
+                <a href="{% url 'destinations' %}" class="btn btn--outline-light">Explore Destinations</a>
             </div>
 
             <div class="hero-trust-row">
@@ -72,7 +72,7 @@
             </div>
             <div class="fact-item">
                 <div class="fact-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0v2H9z"/><path d="m9 14 2 2 4-4"/></svg>
                 </div>
                 <div>
                     <strong>Clear Enquiry Process</strong>
@@ -124,7 +124,7 @@
                 <div class="service-card__icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
                 </div>
-                <h3>Worldwide E-Sims</h3>
+                <h3>Worldwide eSIMs</h3>
                 <p>International mobile data eSIM options to stay connected the moment you land abroad.</p>
                 <a href="{% url 'esim_enquiry' %}" class="service-card__link">Enquire About eSIMs &rarr;</a>
             </article>
@@ -143,7 +143,7 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
                 <h3>Holidays</h3>
-                <p>Curated international and Pakistan holiday packages with full itinerary details.</p>
+                <p>International and Pakistan holidays planned around your dates, budget and group.</p>
                 <a href="{% url 'destinations' %}" class="service-card__link">Browse Destinations &rarr;</a>
             </article>
 
@@ -182,11 +182,17 @@
     <div class="container">
         <div class="section-header">
             <div>
-                <span class="eyebrow eyebrow--rule">Featured Packages</span>
-                <h2 id="packages-title">Journeys Ready for <span class="accent-dark">Your Enquiry.</span></h2>
-                <p>Explore our latest published packages. Prices and availability are always confirmed personally by our team.</p>
+                {% if featured_packages %}
+                    <span class="eyebrow eyebrow--rule">Featured Packages</span>
+                    <h2 id="packages-title">Journeys Ready for <span class="accent-dark">Your Enquiry.</span></h2>
+                    <p>Explore our latest packages. Prices and availability are always confirmed personally by our team.</p>
+                {% else %}
+                    <span class="eyebrow eyebrow--rule">Custom Holidays</span>
+                    <h2 id="packages-title">Trips Planned <span class="accent-dark">Around You.</span></h2>
+                    <p>Tell us where, when and how you like to travel. We prepare a quotation to match.</p>
+                {% endif %}
             </div>
-            <a href="{% url 'destinations' %}" class="btn btn--navy">View All Destinations &rarr;</a>
+            <a href="{% if featured_packages %}{% url 'package_catalogue' %}{% else %}{% url 'destinations' %}{% endif %}" class="btn btn--navy">{% if featured_packages %}View All Packages{% else %}View All Destinations{% endif %} &rarr;</a>
         </div>
 
         <div class="pkg-grid">
@@ -194,9 +200,12 @@
                 {% include "lets_travel_core/includes/package_card.html" with package=package %}
             {% empty %}
                 <div class="empty-state">
-                    <h3>New Packages Are Being Prepared</h3>
-                    <p>Our travel consultants are updating upcoming packages. Tell us where you want to go and we will prepare a custom quotation.</p>
-                    <a href="#contact" class="btn btn--cyan">Request Custom Package &rarr;</a>
+                    <h3>Build Your Own Trip in Six Short Steps</h3>
+                    <p>We have no ready-made packages online right now. Share your destination, dates and budget, and our Karachi team will prepare a custom quotation.</p>
+                    <div class="final-cta__actions">
+                        <a href="{% url 'custom_trip_wizard' %}" class="btn btn--cyan">Plan My Trip &rarr;</a>
+                        <a href="{{ brand.whatsapp_url }}" class="btn btn--outline-navy" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+                    </div>
                 </div>
             {% endfor %}
         </div>
@@ -279,7 +288,33 @@
                 <a href="{% url 'visa_enquiry' %}" class="btn btn--navy">Open Visa Enquiry Desk &rarr;</a>
             </div>
 
-            <div class="visa-grid">
+            <div class="umrah-list">
+                <a href="{% url 'visa_enquiry' %}" class="umrah-row visa-row">
+                    <div>
+                        <strong>Tourist Visas</strong>
+                        <span>Guidance for holidays and sightseeing, country by country</span>
+                    </div>
+                    <span class="accent-dark" aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="{% url 'visa_enquiry' %}" class="umrah-row visa-row">
+                    <div>
+                        <strong>Document Checklists</strong>
+                        <span>Know what to prepare before you apply</span>
+                    </div>
+                    <span class="accent-dark" aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="{% url 'visa_enquiry' %}" class="umrah-row visa-row">
+                    <div>
+                        <strong>Business &amp; Visit Visas</strong>
+                        <span>Support for work trips, meetings and family visits</span>
+                    </div>
+                    <span class="accent-dark" aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+        </div>
+
+        {% if visa_countries %}
+            <div class="visa-grid visa-grid--home">
                 {% for vc in visa_countries %}
                     <a href="{% url 'visa_enquiry' %}" class="visa-card">
                         <div>
@@ -290,14 +325,9 @@
                             {% if vc.price %}{{ vc.currency }} {{ vc.price|format_price }}{% else %}Ask Fee{% endif %}
                         </div>
                     </a>
-                {% empty %}
-                    <a href="{% url 'visa_enquiry' %}" class="visa-card">
-                        <div><strong>Visa Guidance</strong><small>Submit your destination country</small></div>
-                        <div class="visa-card__price">&rarr;</div>
-                    </a>
                 {% endfor %}
             </div>
-        </div>
+        {% endif %}
     </div>
 </section>
 
@@ -309,7 +339,7 @@
             <div>
                 <span class="eyebrow eyebrow--rule">Destinations Catalog</span>
                 <h2 id="dest-spotlight-title">Places We Help You <span class="accent-dark">Discover.</span></h2>
-                <p>Explore active destinations across Pakistan and worldwide, each linked to available tour packages.</p>
+                <p>Ideas from Pakistan and around the world. Pick a place and we will plan the trip around you.</p>
             </div>
             <a href="{% url 'destinations' %}" class="btn btn--outline-navy">All Destinations &rarr;</a>
         </div>
@@ -372,6 +402,17 @@
         </div>
     </div>
 </section>
+{% else %}
+{% comment %}
+VERIFIED REVIEWS PLACEHOLDER: never sent to visitors.
+Do not write reviews into this template. Add each real one in Django Admin under
+"Customer reviews" and tick "Is approved". The section above then appears by itself.
+
+    Customer name : [REAL CUSTOMER NAME, used with their permission]
+    Rating        : [1 to 5, as the customer gave it]
+    Review text   : [THE CUSTOMER'S OWN WORDS]
+    Source        : [Google, Facebook, WhatsApp or email]
+{% endcomment %}
 {% endif %}
 
 <!-- ABOUT SECTION (Verified business card facts) -->
@@ -509,7 +550,7 @@
                             {{ enquiry_form.service }}
                             {% for error in enquiry_form.service.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
                         </div>
-                        <div class="field">
+                        <div class="field field--full">
                             <label for="{{ enquiry_form.destination.id_for_label }}">Destination</label>
                             {{ enquiry_form.destination }}
                             {% for error in enquiry_form.destination.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
@@ -519,7 +560,7 @@
                             {{ enquiry_form.departure_date }}
                             {% for error in enquiry_form.departure_date.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
                         </div>
-                        <div class="field field--full">
+                        <div class="field">
                             <label for="{{ enquiry_form.number_of_travellers.id_for_label }}">Number of Travellers *</label>
                             {{ enquiry_form.number_of_travellers }}
                             {% for error in enquiry_form.number_of_travellers.errors %}<span class="field-error">{{ error }}</span>{% endfor %}

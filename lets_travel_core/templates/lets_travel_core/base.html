@@ -1,4 +1,4 @@
-{% load static %}
+{% load static travel_extras %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,12 +31,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{% static 'lets_travel_core/style.css' %}">
-    {{ agency_schema|json_script:"agency-jsonld" }}
+    {{ agency_schema|json_ld }}
     {% block extra_head %}{% endblock %}
 </head>
 <body>
 
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="site-header {% block header_class %}{% endblock %}" id="siteHeader">
     <div class="container nav-inner">
@@ -53,20 +53,20 @@
                 <a href="{% url 'flight_enquiry' %}" class="nav-link {% if request.resolver_match.url_name == 'flight_enquiry' %}is-active{% endif %}">Flights</a>
             </div>
             <div class="nav-item">
-                <a href="{% url 'destinations' %}" class="nav-link {% if request.resolver_match.url_name in 'destinations destination_detail package_detail' %}is-active{% endif %}">
+                <a href="{% url 'destinations' %}" id="navTourism" data-dropdown-trigger aria-haspopup="true" aria-expanded="false" aria-controls="menuTourism" class="nav-link {% if request.resolver_match.url_name in 'destinations destination_detail package_detail' %}is-active{% endif %}">
                     Tourism
                     <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </a>
-                <div class="nav-dropdown" role="menu">
-                    <a href="{% url 'destinations' %}">All Destinations &amp; Packages <small>Explore full catalog</small></a>
-                    <a href="{% url 'package_catalogue' %}">Published Tour Packages <small>See current package pages</small></a>
-                    <a href="{% url 'pakistan_packages' %}">Pakistan Packages <small>Published domestic packages</small></a>
-                    <a href="{% url 'international_packages' %}">International Packages <small>Published international packages</small></a>
-                    <a href="{% url 'international_tours' %}">International Destinations <small>Browse inspiration by country</small></a>
-                    <a href="{% url 'pakistan_tours' %}">Pakistan Destinations <small>Discover places across Pakistan</small></a>
-                    <a href="{% url 'country_index' %}">Browse by Country <small>Explore country collections</small></a>
-                    <a href="{% url 'package_catalogue' %}?category=honeymoon">Honeymoon Packages <small>Filter published package records</small></a>
-                    <a href="{% url 'package_catalogue' %}?category=family">Family &amp; Group Tours <small>Filter published package records</small></a>
+                <div class="nav-dropdown" id="menuTourism" role="menu" aria-labelledby="navTourism">
+                    <a role="menuitem" href="{% url 'destinations' %}">All Destinations <small>Explore every place we list</small></a>
+                    <a role="menuitem" href="{% url 'package_catalogue' %}">Tour Packages <small>Published offers and custom quotes</small></a>
+                    <a role="menuitem" href="{% url 'pakistan_packages' %}">Pakistan Packages <small>Northern valleys, cities and more</small></a>
+                    <a role="menuitem" href="{% url 'international_packages' %}">International Packages <small>Holidays abroad from Karachi</small></a>
+                    <a role="menuitem" href="{% url 'international_tours' %}">International Destinations <small>Browse ideas by country</small></a>
+                    <a role="menuitem" href="{% url 'pakistan_tours' %}">Pakistan Destinations <small>Discover places across Pakistan</small></a>
+                    <a role="menuitem" href="{% url 'country_index' %}">Browse by Country <small>Explore country collections</small></a>
+                    <a role="menuitem" href="{% url 'package_catalogue' %}?category=honeymoon">Honeymoon Packages <small>Planned around the two of you</small></a>
+                    <a role="menuitem" href="{% url 'package_catalogue' %}?category=family">Family Packages <small>Trips that suit every age</small></a>
                 </div>
             </div>
             <div class="nav-item">
@@ -76,16 +76,16 @@
                 <a href="{% url 'umrah_enquiry' %}" class="nav-link {% if request.resolver_match.url_name == 'umrah_enquiry' %}is-active{% endif %}">Umrah</a>
             </div>
             <div class="nav-item">
-                <a href="{% url 'home' %}#services" class="nav-link">
+                <a href="{% url 'home' %}#services" id="navServices" data-dropdown-trigger aria-haspopup="true" aria-expanded="false" aria-controls="menuServices" class="nav-link">
                     Services
                     <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </a>
-                <div class="nav-dropdown" role="menu">
-                    <a href="{% url 'hotel_enquiry' %}">Hotels <small>Worldwide accommodation</small></a>
-                    <a href="{% url 'esim_enquiry' %}">Worldwide E-Sims <small>Stay connected abroad</small></a>
-                    <a href="{% url 'travel_insurance_enquiry' %}">Travel Insurance <small>Trip &amp; medical cover</small></a>
-                    <a href="{% url 'b2b_enquiry' %}">B2B Services <small>Agency &amp; corporate desk</small></a>
-                    <a href="{% url 'aviation_consultancy_enquiry' %}">Aviation Consultancy <small>Advisory &amp; projects</small></a>
+                <div class="nav-dropdown" id="menuServices" role="menu" aria-labelledby="navServices">
+                    <a role="menuitem" href="{% url 'hotel_enquiry' %}">Hotels <small>Worldwide accommodation</small></a>
+                    <a role="menuitem" href="{% url 'esim_enquiry' %}">Worldwide eSIMs <small>Stay connected abroad</small></a>
+                    <a role="menuitem" href="{% url 'travel_insurance_enquiry' %}">Travel Insurance <small>Trip &amp; medical cover</small></a>
+                    <a role="menuitem" href="{% url 'b2b_enquiry' %}">B2B Services <small>Agency &amp; corporate desk</small></a>
+                    <a role="menuitem" href="{% url 'aviation_consultancy_enquiry' %}">Aviation Consultancy <small>Advisory &amp; projects</small></a>
                 </div>
             </div>
             <div class="nav-item">
@@ -96,13 +96,13 @@
             </div>
         </nav>
 
-        <div class="header-contact" aria-label="Contact information">
+        <div class="header-contact" role="group" aria-label="Contact information">
             <a href="{{ brand.phone_href }}">{{ brand.phone_display }}</a>
             <a href="mailto:{{ brand.email }}">{{ brand.email }}</a>
         </div>
         <div class="nav-actions">
             <a href="{% url 'custom_trip_wizard' %}" class="btn btn--cyan btn--sm">Plan Your Trip</a>
-            <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mobileDrawer" aria-expanded="false">
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-controls="mobileDrawer" aria-expanded="false">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
             </button>
         </div>
@@ -113,7 +113,7 @@
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-modal="false" tabindex="-1" role="dialog" aria-label="Navigation menu">
     <div class="drawer-top">
         <img src="{% static 'lets_travel_core/images/logo-dark-bg-sm.webp' %}" alt="{{ brand.name }}" class="brand-logo" width="132" height="100">
-        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
     </div>
@@ -125,7 +125,7 @@
             <div class="drawer-group-title {% if request.resolver_match.url_name == 'destinations' %}is-active{% endif %}">Tourism</div>
             <div class="drawer-sublinks">
                 <a href="{% url 'destinations' %}">All Destinations</a>
-                <a href="{% url 'package_catalogue' %}">Published Packages</a>
+                <a href="{% url 'package_catalogue' %}">Tour Packages</a>
                 <a href="{% url 'pakistan_packages' %}">Pakistan Packages</a>
                 <a href="{% url 'international_packages' %}">International Packages</a>
                 <a href="{% url 'international_tours' %}">International</a>
@@ -141,7 +141,7 @@
             <div class="drawer-group-title">More Services</div>
             <div class="drawer-sublinks">
                 <a href="{% url 'hotel_enquiry' %}">Hotels</a>
-                <a href="{% url 'esim_enquiry' %}">Worldwide E-Sims</a>
+                <a href="{% url 'esim_enquiry' %}">Worldwide eSIMs</a>
                 <a href="{% url 'travel_insurance_enquiry' %}">Insurance</a>
                 <a href="{% url 'b2b_enquiry' %}">B2B Services</a>
                 <a href="{% url 'aviation_consultancy_enquiry' %}">Aviation Consultancy</a>
@@ -196,6 +196,7 @@
                     <li><a href="{% url 'home' %}#about">About Us</a></li>
                     <li><a href="{% url 'custom_trip_wizard' %}">Plan Your Trip</a></li>
                     <li><a href="{% url 'privacy_policy' %}">Privacy Policy</a></li>
+                    <li><a href="{% url 'terms_and_conditions' %}">Terms &amp; Conditions</a></li>
                 </ul>
             </div>
 
@@ -205,7 +206,7 @@
                     <li><a href="{% url 'flight_enquiry' %}">Flights</a></li>
                     <li><a href="{% url 'visa_enquiry' %}">Visas</a></li>
                     <li><a href="{% url 'hotel_enquiry' %}">Hotels</a></li>
-                    <li><a href="{% url 'esim_enquiry' %}">Worldwide E-Sims</a></li>
+                    <li><a href="{% url 'esim_enquiry' %}">Worldwide eSIMs</a></li>
                     <li><a href="{% url 'umrah_enquiry' %}">Umrah</a></li>
                     <li><a href="{% url 'travel_insurance_enquiry' %}">Travel Insurance</a></li>
                 </ul>
@@ -217,7 +218,7 @@
                     <li><a href="{% url 'international_tours' %}">International Destinations</a></li>
                     <li><a href="{% url 'pakistan_tours' %}">Pakistan Destinations</a></li>
                     <li><a href="{% url 'country_index' %}">Browse by Country</a></li>
-                    <li><a href="{% url 'destinations' %}?category=honeymoon">Honeymoon Packages</a></li>
+                    <li><a href="{% url 'package_catalogue' %}?category=honeymoon">Honeymoon Packages</a></li>
                     <li><a href="{% url 'b2b_enquiry' %}">B2B Services</a></li>
                     <li><a href="{% url 'aviation_consultancy_enquiry' %}">Aviation Consultancy</a></li>
                 </ul>
@@ -236,7 +237,7 @@
 
         <div class="footer-bottom">
             <span>&copy; {% now "Y" %} {{ brand.name }} ({{ brand.license }}). All rights reserved.</span>
-            <span><a href="{% url 'privacy_policy' %}">Privacy Policy</a> &middot; <a href="{% url 'custom_trip_wizard' %}">Plan your trip &rarr;</a></span>
+            <span><a href="{% url 'privacy_policy' %}">Privacy Policy</a> &middot; <a href="{% url 'terms_and_conditions' %}">Terms &amp; Conditions</a> &middot; <a href="{% url 'custom_trip_wizard' %}">Plan your trip &rarr;</a></span>
         </div>
     </div>
 </footer>

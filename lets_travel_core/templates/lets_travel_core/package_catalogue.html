@@ -4,27 +4,25 @@
 {% block title %}{{ page_title }} | Let's Travel &amp; Tours{% endblock %}
 {% block meta_description %}{{ page_intro }}{% endblock %}
 {% block extra_head %}
+<link rel="stylesheet" href="{% static 'lets_travel_core/destination_catalogue.css' %}">
 <link rel="stylesheet" href="{% static 'lets_travel_core/package_catalogue.css' %}">
 {% endblock %}
 
 {% block content %}
 <section class="package-catalogue-hero" aria-labelledby="package-catalogue-title">
   <div class="container package-catalogue-hero__inner">
-    <nav class="breadcrumb breadcrumb--light" aria-label="Breadcrumb">
-      <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span>
-      {% if package_region %}<a href="{% url 'package_catalogue' %}">Packages</a><span aria-hidden="true">/</span>{% endif %}
-      <span aria-current="page">{{ page_title }}</span>
-    </nav>
-    <span class="eyebrow eyebrow--light eyebrow--rule">Let's Travel &amp; Tours · Enquiry based</span>
+    {% if package_region %}{% url 'package_catalogue' as section_url %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label=page_title section_label="Packages" section_url=section_url only %}{% else %}{% include "lets_travel_core/includes/breadcrumb.html" with page_label="Packages" only %}{% endif %}
+    <span class="eyebrow eyebrow--light eyebrow--rule">Let's Travel &amp; Tours · Tour packages</span>
     <h1 id="package-catalogue-title">{{ page_heading }}</h1>
     <p>{{ page_intro }}</p>
     <div class="package-catalogue-hero__actions">
-      <a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}">Plan a custom trip <span aria-hidden="true">→</span></a>
-      <a class="package-catalogue-hero__link" href="{% url 'destinations' %}">Explore destinations</a>
+      <a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}{% if planner_style %}?style={{ planner_style }}{% endif %}">Plan a custom trip <span aria-hidden="true">→</span></a>
+      <a class="btn btn--outline-light" href="{% url 'destinations' %}">Explore destinations</a>
     </div>
   </div>
 </section>
 
+{% if not catalogue_is_empty %}
 <section class="package-catalogue-tools" aria-label="Search and filter packages">
   <div class="container">
     <form class="package-filter" method="get" action="{% if package_region == 'pakistan' %}{% url 'pakistan_packages' %}{% elif package_region == 'international' %}{% url 'international_packages' %}{% else %}{% url 'package_catalogue' %}{% endif %}">
@@ -37,6 +35,7 @@
     </form>
   </div>
 </section>
+{% endif %}
 
 <section class="section package-catalogue-results" aria-labelledby="package-results-title">
   <div class="container">
@@ -50,11 +49,15 @@
       {% for value,label in active_category_choices %}<a href="?category={{ value }}" {% if selected_category == value %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
     </nav>
     {% endif %}
-    <p class="package-catalogue-disclosure">Only active package records appear here. Destination inspiration pages do not confirm a package, supplier arrangement or availability.</p>
+    {% if packages %}
+      <p class="package-catalogue-disclosure">Published prices are starting points. We confirm the final price and availability when you enquire.</p>
+    {% endif %}
+    {% if not catalogue_is_empty %}
     <div class="package-catalogue-results__heading">
-      <div><span class="eyebrow eyebrow--rule">Current catalogue</span><h2 id="package-results-title">{{ page_title }}</h2></div>
-      <p>{{ packages|length }} active package{{ packages|length|pluralize }}</p>
+      <div><span class="eyebrow eyebrow--rule">Tour packages</span><h2 id="package-results-title">{{ page_title }}</h2></div>
+      <p>{{ packages|length }} package{{ packages|length|pluralize }}</p>
     </div>
+    {% endif %}
     {% if packages %}
       <div class="pkg-grid package-catalogue-grid">
         {% for package in packages %}{% include "lets_travel_core/includes/package_card.html" with package=package %}{% endfor %}
@@ -62,14 +65,26 @@
     {% else %}
       <div class="package-empty-state">
         <span class="package-empty-state__mark" aria-hidden="true">✦</span>
-        <h3>{% if has_filters %}No matching packages{% else %}No active packages published here yet{% endif %}</h3>
+        <span class="eyebrow">Planned around you</span>
+        <h2{% if catalogue_is_empty %} id="package-results-title"{% endif %}>{% if not catalogue_is_empty %}No matching packages{% elif planner_style %}{{ selected_category_label }} trips, planned individually{% elif package_region == 'pakistan' %}Pakistan trips, planned individually{% elif package_region == 'international' %}International trips, planned individually{% else %}Every trip planned individually{% endif %}</h2>
         <p>{{ empty_copy }}</p>
+        <ol class="package-empty-steps">
+          <li><strong>Tell us your plans</strong><span>Six short steps: place, dates, travellers, style, budget and contact.</span></li>
+          <li><strong>We check the options</strong><span>Our Karachi team looks at current prices and availability.</span></li>
+          <li><strong>You decide</strong><span>Nothing is booked until you agree the details with us.</span></li>
+        </ol>
         <div class="package-empty-state__actions">
-          <a class="btn btn--cyan" href="{% url 'home' %}#contact">Ask about a custom trip</a>
-          {% if has_filters %}<a class="btn btn--outline-cyan" href="{% if package_region == 'pakistan' %}{% url 'pakistan_packages' %}{% elif package_region == 'international' %}{% url 'international_packages' %}{% else %}{% url 'package_catalogue' %}{% endif %}">Clear filters</a>{% endif %}
+          <a class="btn btn--cyan" href="{% url 'custom_trip_wizard' %}{% if planner_style %}?style={{ planner_style }}{% endif %}">Plan my trip <span aria-hidden="true">→</span></a>
+          <a class="btn btn--outline-navy" href="{{ brand.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+          {% if has_filters and not catalogue_is_empty %}<a class="btn btn--outline-navy" href="{% if package_region == 'pakistan' %}{% url 'pakistan_packages' %}{% elif package_region == 'international' %}{% url 'international_packages' %}{% else %}{% url 'package_catalogue' %}{% endif %}">Clear filters</a>{% endif %}
         </div>
-        <p class="package-empty-state__note">Package details and availability must be reconfirmed during an enquiry.</p>
       </div>
+      {% if suggested_destinations %}
+      <div class="package-suggestions">
+        <div class="section-header"><div><span class="eyebrow eyebrow--rule">Need ideas?</span><h2>Places to start with</h2></div><a class="btn btn--outline-navy" href="{% if package_region == 'pakistan' %}{% url 'pakistan_tours' %}{% elif package_region == 'international' %}{% url 'international_tours' %}{% else %}{% url 'destinations' %}{% endif %}">See all <span aria-hidden="true">→</span></a></div>
+        <div class="destination-card-grid">{% for destination in suggested_destinations %}{% include "lets_travel_core/includes/destination_card.html" with destination=destination %}{% endfor %}</div>
+      </div>
+      {% endif %}
     {% endif %}
   </div>
 </section>

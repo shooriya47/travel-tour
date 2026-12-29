@@ -6,17 +6,13 @@
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'lets_travel_core/custom_trip.css' %}">
 {% breadcrumb_schema request "Home" "/" "Plan Your Trip" "" as bc_schema %}
-{{ bc_schema|json_script:"breadcrumb-jsonld" }}
+{{ bc_schema|json_ld }}
 {% endblock %}
 
 {% block content %}
 <section class="wizard-hero">
     <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="{% url 'home' %}">Home</a>
-            <span aria-hidden="true">/</span>
-            <span class="breadcrumb__current" aria-current="page">Plan Your Trip</span>
-        </nav>
+        {% include "lets_travel_core/includes/breadcrumb.html" with page_label="Plan Your Trip" only %}
         <span class="eyebrow eyebrow--light eyebrow--rule">Custom Holiday Planner</span>
         <h1>Plan Your <span class="accent">Custom Trip.</span></h1>
         <p>Tell us where you want to go, when you'd like to travel, and how you prefer to journey. Our Karachi team reviews every request personally and prepares a tailored quotation.</p>
