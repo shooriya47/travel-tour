@@ -3,6 +3,7 @@
 import hashlib
 import ipaddress
 import logging
+import os
 import smtplib
 import time
 from io import BytesIO
@@ -29,6 +30,13 @@ MAX_IMAGE_UPLOAD_BYTES = 2 * 1024 * 1024  # 2 MiB
 def get_client_ip(request) -> str:
     """Return client IP safely without blindly trusting spoofed headers."""
     if getattr(settings, "IS_PRODUCTION", False):
+        # Vercel sets X-Real-IP itself and discards any value the visitor sends.
+        # Without it, every visitor would share one proxy address and one rate limit.
+        if os.environ.get("VERCEL"):
+            try:
+                return str(ipaddress.ip_address(request.META.get("HTTP_X_REAL_IP", "").strip()))
+            except ValueError:
+                pass
         peer = request.META.get("REMOTE_ADDR", "unknown")
         trusted_networks = getattr(settings, "TRUSTED_PROXY_CIDRS", [])
         try:

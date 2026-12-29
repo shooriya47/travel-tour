@@ -57,7 +57,7 @@ SITE_BASE_URL = (
     os.environ.get("DJANGO_SITE_BASE_URL", "").strip().rstrip("/")
     or (OFFICIAL_SITE_BASE_URL if IS_PRODUCTION else "")
 )
-PREPEND_WWW = IS_PRODUCTION
+PREPEND_WWW = _env_bool("DJANGO_PREPEND_WWW", IS_PRODUCTION)
 if IS_PRODUCTION and SITE_BASE_URL:
     parsed_site = urlsplit(SITE_BASE_URL)
     if parsed_site.scheme != "https" or not parsed_site.netloc or parsed_site.path not in ("", "/"):

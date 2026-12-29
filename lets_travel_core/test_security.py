@@ -39,6 +39,14 @@ class SecurityRegressionTests(TestCase):
         with override_settings(IS_PRODUCTION=True, TRUSTED_PROXY_CIDRS=[]):
             self.assertEqual(get_client_ip(request), "198.51.100.9")
 
+    def test_vercel_visitor_address_is_used_only_on_vercel(self):
+        request = RequestFactory().get("/", REMOTE_ADDR="127.0.0.1", HTTP_X_REAL_IP="203.0.113.7")
+        with override_settings(IS_PRODUCTION=True, TRUSTED_PROXY_CIDRS=[]):
+            with patch.dict(os.environ, {"VERCEL": "1"}):
+                self.assertEqual(get_client_ip(request), "203.0.113.7")
+            with patch.dict(os.environ, {"VERCEL": ""}):
+                self.assertEqual(get_client_ip(request), "127.0.0.1")
+
     def test_proxy_chain_uses_configured_trusted_network(self):
         request = RequestFactory().get("/", REMOTE_ADDR="10.0.0.2", HTTP_X_FORWARDED_FOR="203.0.113.5, 10.0.0.1")
         with override_settings(IS_PRODUCTION=True, TRUSTED_PROXY_CIDRS=["10.0.0.0/8"]):
