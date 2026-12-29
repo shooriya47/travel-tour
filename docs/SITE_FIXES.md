@@ -41,6 +41,15 @@
 
 ## Putting it live
 
+Quick way, in the cPanel Terminal (Spaceship: Hosting Manager, Manage, Files and Storage, Access Terminal):
+
+```
+curl -fsSL https://raw.githubusercontent.com/shooriya47/travel-tour/main/deploy/update_spaceship.sh | bash
+```
+
+It backs up first, stops if the server's code was edited by hand, checks the live site and restores the old version if
+that check fails. For a later release, change `RELEASE` in the script and the `?v=` number on the CSS and JS links.
+
 The domain stays on Spaceship (cPanel), so www.letstravels.com changes only when the files there are updated. A push to
 `main` updates the preview at https://travel-tour-plum.vercel.app, which has its own database. Without a terminal, the destination text can be updated in
 Django Admin: Destinations, select all, "Use the new website text". On a cPanel host:

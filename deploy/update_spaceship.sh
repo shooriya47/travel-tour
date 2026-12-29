@@ -268,6 +268,7 @@ def update():
                 (ROOT / name).unlink(missing_ok=True)
             else:
                 shutil.copy2(BACKUP / "old" / name, ROOT / name)
+                os.utime(ROOT / name)  # newer than the collected copy, so collectstatic replaces it
         kept = BACKUP / "served-static"
         if kept.is_dir():
             for item in kept.rglob("*"):
