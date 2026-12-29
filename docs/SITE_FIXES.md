@@ -25,7 +25,7 @@
 | 14 | Structured data | Present, but output as `application/json`, which search engines ignore | Correct `application/ld+json`, with the licence number added. Breadcrumb data had the same fault and is fixed |
 | 15 | Empty `<img src="">` | Not found in the code or on any rendered page | A test now guards against it |
 | 16 | Keyboard and screen readers | Dropdowns did not report open or closed, and Escape did nothing | Enter, Space, arrow keys and Escape work. States and labels are announced |
-| 17 | Repeated notices | Up to four per page | One per page |
+| 17 | Repeated notices | Two or three per page | One per page |
 
 ## Putting it live
 
