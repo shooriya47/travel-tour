@@ -8,8 +8,9 @@
 # changing anything if the server's code was edited by hand, checks the live site
 # afterwards, and puts the old version back by itself if that check fails.
 
-RELEASE="729b90574118e505da1bfee083d2797902792969"
-BASELINE="cb875ace167c41d238f2f025c2ad0c8909cf6ada"
+RELEASE="faace5d9ec3d046741c10a3d94335dba985851a1"
+# Versions the server may be on now, oldest first. A file that matches one of them was not edited by hand.
+BASELINES="cb875ace167c41d238f2f025c2ad0c8909cf6ada 729b90574118e505da1bfee083d2797902792969"
 
 main() {
   local home="${LTT_HOME:-$HOME}" found=() ht root
@@ -39,7 +40,7 @@ main() {
   local work
   work=$(mktemp -d) || return 1
   write_updater > "$work/updater.py"
-  "$python" "$work/updater.py" "$home" "$root" "$(dirname "$ht")" "$python" "$work" "$RELEASE" "$BASELINE"
+  "$python" "$work/updater.py" "$home" "$root" "$(dirname "$ht")" "$python" "$work" "$RELEASE" "$BASELINES"
   local result=$?
   rm -rf -- "$work"
   return $result
@@ -60,18 +61,18 @@ import time
 from pathlib import Path
 
 HOME, ROOT, DOCROOT, PYTHON, WORK = (Path(value) for value in sys.argv[1:6])
-RELEASE, BASELINE = sys.argv[6:8]
+RELEASE, BASELINES = sys.argv[6], sys.argv[7].split()
 SITE = os.environ.get("LTT_SITE", "https://www.letstravels.com").rstrip("/")
 SOURCE = "https://codeload.github.com/shooriya47/travel-tour/tar.gz/"
 STAMP = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
 BACKUP = HOME / "letstravel-backups" / STAMP
 SETTINGS = "travel_config/settings.py"
 TEXT = {".py", ".html", ".css", ".js", ".txt", ".md", ".json"}
-MARKER = b'id="finder-tab-flights"'
+MARKER = b"logo-wide-dark-bg.webp"
 PAGES = ["/", "/destinations/", "/destinations/hunza/", "/countries/", "/flights/", "/visas/", "/hotels/",
          "/umrah/", "/esims/", "/b2b/", "/tour-packages/", "/plan-your-trip/", "/privacy-policy/",
          "/terms-and-conditions/"]
-ASSETS = ["style.css", "header.css", "destination_catalogue.css", "main.js"]
+ASSETS = ["style.css", "header.css", "destination_catalogue.css", "visa.css", "main.js"]
 
 RUNNER = WORK / "runner.py"
 RUNNER.write_text('''
@@ -201,18 +202,22 @@ def update():
     say(f"     Database: {info['engine']}, destinations: {info['destinations']}, production: {info['production']}")
     reachable = fetch("/")[0] == "200"
 
-    release, baseline = download(RELEASE), download(BASELINE)
+    release, baselines = download(RELEASE), [download(commit) for commit in BASELINES]
+    names = sorted(filter(wanted, listing(release)))
+    # The version the server is on now is the one most of its files match
+    current = max(baselines, key=lambda tree: sum(content(ROOT / name) == content(tree / name) for name in names))
     changed, edited, keep_settings = [], [], False
-    for name in sorted(filter(wanted, listing(release))):
-        new, old, live = content(release / name), content(baseline / name), content(ROOT / name)
-        if new == old or live == new:
+    for name in names:
+        new, old, live = content(release / name), content(current / name), content(ROOT / name)
+        known = [content(baseline / name) for baseline in baselines]
+        if live == new or (live is None and new == old):
             continue
-        if live is None or live == old:
+        if live is None or live in known:
             changed.append(name)
         elif name == SETTINGS:
             keep_settings = True  # hosting-specific settings stay; the new version does not need changes there
-        else:
-            edited.append(name)
+        elif new != old:
+            edited.append(name)  # a hand-edited file that this release does not change is simply left alone
     if edited and os.environ.get("LTT_FORCE") != "1":
         raise Stop("In files mein server par alag se tabdeeli hui hai, is liye main ne unhein nahi chhera:\n  "
                    + "\n  ".join(edited))
@@ -281,12 +286,13 @@ def update():
         restart()
         raise Stop(f"{error}\n\nPURANI WEBSITE WAPAS LAG GAYI HAI.")
 
-    say("6/6  Destinations ka naya text laga rahi hoon...")
-    try:
-        say("     " + django("refresh_destination_copy", "--apply").strip().splitlines()[-1])
-        restart()
-    except Stop as error:
-        say(f"     Text nahi badla, baqi site theek hai. {error}")
+    say("6/6  Visa list aur destinations ka text laga rahi hoon...")
+    for command in (("load_visa_countries", "--apply", "--only-when-empty"), ("refresh_destination_copy", "--apply")):
+        try:
+            say("     " + django(*command).strip().splitlines()[-1])
+        except Stop as error:
+            say(f"     Yeh hissa nahi chala, baqi site theek hai. {error}")
+    restart()
     say(f"\nHO GAYA! Nayi website live hai: {SITE}")
     say(f"Backup: {BACKUP}")
 
