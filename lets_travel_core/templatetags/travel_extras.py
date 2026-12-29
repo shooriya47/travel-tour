@@ -1,9 +1,26 @@
+import json
+
 from django import template
 from django.contrib.staticfiles.finders import find
+from django.core.serializers.json import DjangoJSONEncoder
+from django.utils.safestring import mark_safe
 
 from lets_travel_core.security import is_safe_url
 
 register = template.Library()
+
+_JSON_LD_ESCAPES = {ord("<"): "\\u003C", ord(">"): "\\u003E", ord("&"): "\\u0026"}
+
+
+@register.filter
+def json_ld(value):
+    """Render a dict as schema.org JSON-LD.
+
+    Django's json_script outputs type="application/json", which search engines
+    ignore as structured data. This uses the same escaping with the right type.
+    """
+    data = json.dumps(value, cls=DjangoJSONEncoder).translate(_JSON_LD_ESCAPES)
+    return mark_safe(f'<script type="application/ld+json">{data}</script>')
 
 
 @register.filter

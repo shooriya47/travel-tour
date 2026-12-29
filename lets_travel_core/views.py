@@ -18,6 +18,7 @@ from .forms import (
 from .models import (
     Country,
     CustomerReview,
+    CustomTripEnquiry,
     Destination,
     TourPackage,
     VisaCountry,
@@ -184,6 +185,9 @@ def custom_trip_wizard(request):
             dest = Destination.objects.filter(slug=preselect, is_active=True).first()
             if dest:
                 initial["destinations"] = [str(dest.pk)]
+        style = request.GET.get("style", "").strip().lower()
+        if style in CustomTripEnquiry.TravelStyle.values:
+            initial["travel_style"] = style
         form = CustomTripEnquiryForm(initial=initial)
 
     return render(
@@ -204,6 +208,10 @@ def enquiry_success(request):
 
 def privacy_policy(request):
     return render(request, "lets_travel_core/privacy_policy.html")
+
+
+def terms_and_conditions(request):
+    return render(request, "lets_travel_core/terms_and_conditions.html")
 
 
 def custom_404(request, exception=None):
@@ -462,22 +470,40 @@ def _package_catalogue_context(request, region=""):
 
     if region == Destination.Region.PAKISTAN:
         page_title = "Pakistan tour packages"
-        page_heading = "Pakistan journeys, when available"
-        page_intro = "Browse published Pakistan package information. Destination inspiration pages do not represent confirmed tours."
-        empty_copy = "There are no active Pakistan tour packages published right now. Ask us about a custom trip and we can discuss your request."
+        page_heading = "Pakistan journeys"
+        page_intro = "Mountain valleys, heritage cities and family breaks across Pakistan, arranged from our Karachi office."
+        empty_copy = "We have no ready-made Pakistan packages online right now, so we plan each trip individually. Share your dates, budget and group size, and our Karachi team will prepare a quotation for you."
     elif region == Destination.Region.INTERNATIONAL:
         page_title = "International tour packages"
         page_heading = "International journeys"
-        page_intro = "Explore the international package information currently published by Let's Travel & Tours. Details are enquiry based and must be reconfirmed."
-        empty_copy = "There are no active international packages matching these filters. Contact us to discuss a custom trip."
+        page_intro = "City breaks, beach holidays and cultural trips abroad, arranged from our Karachi office."
+        empty_copy = "We have no ready-made international packages online right now, so we plan each trip individually. Share your dates, budget and group size, and our Karachi team will prepare a quotation for you."
     else:
         page_title = "Tour packages"
-        page_heading = "Published tour packages"
-        page_intro = "Browse the active package information available today. Published details are enquiry based and must be reconfirmed."
-        empty_copy = "There are no active packages matching these filters. Contact us to discuss a custom trip."
+        page_heading = "Tour packages"
+        page_intro = "Choose a published package, or let our Karachi team build a trip around your dates and budget."
+        empty_copy = "We have no ready-made packages online right now, so we plan each trip individually. Share your dates, budget and group size, and our Karachi team will prepare a quotation for you."
+
+    category_label = dict(TourPackage.Category.choices).get(selected_category, "")
+    has_filters = bool(query or selected_category or selected_country or selected_destination)
+    # active_categories holds one entry per category in use, so empty means no packages at all.
+    catalogue_is_empty = not active_categories
+    if not catalogue_is_empty and has_filters:
+        empty_copy = "Try clearing a filter, or tell us what you have in mind and our Karachi team will prepare a quotation for you."
+
+    suggested_destinations = []
+    if not package_list:
+        suggestions = active_destinations_queryset()
+        if region:
+            suggestions = suggestions.filter(region=region)
+        suggested_destinations = list(suggestions[:3])
 
     return {
         "packages": package_list,
+        "catalogue_is_empty": catalogue_is_empty,
+        "selected_category_label": category_label,
+        "planner_style": selected_category if selected_category in CustomTripEnquiry.TravelStyle.values else "",
+        "suggested_destinations": suggested_destinations,
         "page_title": page_title,
         "page_heading": page_heading,
         "page_intro": page_intro,
@@ -495,7 +521,7 @@ def _package_catalogue_context(request, region=""):
         ],
         "package_countries": countries,
         "destination_options": sorted(destination_options.items(), key=lambda item: item[1].casefold()),
-        "has_filters": bool(query or selected_category or selected_country or selected_destination),
+        "has_filters": has_filters,
     }
 
 
@@ -527,6 +553,9 @@ def international_packages(request):
 # SHARED ENQUIRY VIEW HELPER
 # ==========================================
 
+ENQUIRY_LABELS = {"esim": "eSIM", "b2b_business_partnership": "B2B Business Partnership"}
+
+
 def _handle_enquiry(request, form_class, template_name, scope, extra_context=None):
     status_code = 200
     if request.method == "POST":
@@ -536,7 +565,7 @@ def _handle_enquiry(request, form_class, template_name, scope, extra_context=Non
         form = form_class(request.POST)
         if form.is_valid():
             enquiry = form.save()
-            _send_enquiry_emails(scope.replace("_", " ").title(), enquiry)
+            _send_enquiry_emails(ENQUIRY_LABELS.get(scope, scope.replace("_", " ").title()), enquiry)
             return redirect("enquiry_success")
         status_code = 400
     else:

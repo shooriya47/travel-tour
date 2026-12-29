@@ -379,7 +379,7 @@ class TravelEnquiry(ConsentFieldsMixin):
         FLIGHTS = "flights", "Flights"
         VISAS = "visas", "Visas"
         HOTELS = "hotels", "Hotels"
-        ESIMS = "esims", "Worldwide E-Sims"
+        ESIMS = "esims", "Worldwide eSIMs"
         UMRAH = "umrah", "Umrah"
         HOLIDAYS = "holidays", "Holidays"
         B2B = "b2b", "B2B Services"
@@ -707,8 +707,8 @@ class ESimEnquiry(ConsentFieldsMixin):
 
     class Meta:
         ordering = ["-created_at"]
-        verbose_name = "E-SIM enquiry"
-        verbose_name_plural = "E-SIM enquiries"
+        verbose_name = "eSIM enquiry"
+        verbose_name_plural = "eSIM enquiries"
 
     def __str__(self):
         return f"{self.full_name} - {self.destination_country}"

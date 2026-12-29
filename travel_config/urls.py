@@ -2,6 +2,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
+from django.views.generic import RedirectView
 
 from lets_travel_core import seo, views
 
@@ -41,6 +42,11 @@ urlpatterns = [
         name="package_detail",
     ),
     path("privacy-policy/", views.privacy_policy, name="privacy_policy"),
+    path("terms-and-conditions/", views.terms_and_conditions, name="terms_and_conditions"),
+
+    # Friendly URLs for homepage sections
+    path("about/", RedirectView.as_view(url="/#about", permanent=True), name="about"),
+    path("contact/", RedirectView.as_view(url="/#contact", permanent=True), name="contact"),
 
     # Service Enquiry Pages (all existing URL names preserved)
     path("flights/", views.flight_enquiry, name="flight_enquiry"),

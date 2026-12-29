@@ -25,6 +25,15 @@ from .models import (
 class EnquiryConsentFormMixin(forms.ModelForm):
     """Shared privacy acknowledgement (required) and optional marketing consent."""
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Positive integer model fields force min="0" over the widget's own value,
+        # so put back the minimum each form declares (e.g. at least 1 traveller).
+        for name, widget in (getattr(self._meta, "widgets", None) or {}).items():
+            minimum = getattr(widget, "attrs", {}).get("min")
+            if minimum is not None and name in self.fields:
+                self.fields[name].widget.attrs["min"] = minimum
+
     privacy_acknowledged = forms.BooleanField(
         required=True,
         label="I acknowledge the Privacy Policy and understand my details will be used to review and respond to this enquiry.",
@@ -101,6 +110,23 @@ class TravelEnquiryForm(EnquiryConsentFormMixin):
                 "maxlength": 2000,
             }),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Set per request so the earliest selectable date is always today.
+        self.fields["departure_date"].widget.attrs["min"] = timezone.localdate().isoformat()
+
+    def clean_departure_date(self):
+        departure_date = self.cleaned_data.get("departure_date")
+        if departure_date and departure_date < timezone.localdate():
+            raise ValidationError("Departure date cannot be in the past.")
+        return departure_date
+
+    def clean_number_of_travellers(self):
+        travellers = self.cleaned_data["number_of_travellers"]
+        if travellers < 1:
+            raise ValidationError("Please include at least 1 traveller.")
+        return travellers
 
     def clean_phone(self):
         phone = self.cleaned_data["phone"].strip()

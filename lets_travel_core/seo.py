@@ -19,11 +19,11 @@ def robots_txt(request):
         if getattr(settings, "SITE_BASE_URL", "")
         else request.build_absolute_uri(reverse("sitemap_xml"))
     )
-    admin_prefix = "/" + settings.ADMIN_URL.lstrip("/")
+    # The admin path is deliberately absent: robots.txt is public, so listing it
+    # would reveal it. SecurityHeadersMiddleware sends X-Robots-Tag there instead.
     lines = [
         "User-agent: *",
         "Allow: /",
-        f"Disallow: {admin_prefix}",
         "Disallow: /enquiry/",
         f"Sitemap: {sitemap_url}",
     ]
@@ -69,6 +69,7 @@ def sitemap_xml(request):
         ("b2b_enquiry", "monthly", "0.6"),
         ("aviation_consultancy_enquiry", "monthly", "0.6"),
         ("privacy_policy", "yearly", "0.3"),
+        ("terms_and_conditions", "yearly", "0.3"),
     ]
     for name, freq, prio in static_routes:
         entries.append(_url_entry(absolute(reverse(name)), changefreq=freq, priority=prio))
@@ -142,9 +143,15 @@ def build_agency_schema(request, brand: dict) -> dict:
         "name": brand["name"],
         "url": origin,
         "logo": logo_url,
+        "image": logo_url,
         "telephone": brand["phone_display"],
         "email": brand["email"],
         "slogan": brand["tagline"],
+        "identifier": {
+            "@type": "PropertyValue",
+            "name": "Government licence number",
+            "value": brand["license"],
+        },
         "address": {
             "@type": "PostalAddress",
             "streetAddress": brand["street_address"],

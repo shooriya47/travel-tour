@@ -31,7 +31,10 @@ class SecurityHeadersMiddleware:
         # Keep Django Admin functional without overly restricting admin inline assets
         from django.conf import settings
         admin_prefix = "/" + settings.ADMIN_URL.lstrip("/")
-        if not request.path.startswith(admin_prefix):
+        if request.path.startswith(admin_prefix):
+            # Keep staff pages out of search without advertising the path in robots.txt
+            response["X-Robots-Tag"] = "noindex, nofollow"
+        else:
             response.setdefault("Content-Security-Policy", self.CONTENT_SECURITY_POLICY)
 
         response.setdefault("Permissions-Policy", self.PERMISSIONS_POLICY)
